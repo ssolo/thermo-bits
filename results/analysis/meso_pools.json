@@ -1,0 +1,44 @@
+{
+ "warm": {
+  "n": 6693,
+  "phyla": 88,
+  "orders": 868,
+  "T": 35.39983564918572,
+  "Tmin": 32.95,
+  "Tmax": 37.94
+ },
+ "cool": {
+  "n": 1122,
+  "phyla": 22,
+  "orders": 142,
+  "T": 25.492540106951868,
+  "Tmin": 20.0,
+  "Tmax": 27.04
+ },
+ "between": {
+  "n": 10240,
+  "phyla": 63,
+  "orders": 782,
+  "T": 30.227108398437498,
+  "Tmin": 27.05,
+  "Tmax": 32.94
+ },
+ "above_40_below_50": {
+  "n": 0,
+  "phyla": 0,
+  "orders": 0,
+  "T": null,
+  "Tmin": null,
+  "Tmax": null
+ },
+ "phyla_both": 22,
+ "orders_both": 99,
+ "warm_in_shared": {
+  "n": 4346,
+  "orders": 533
+ },
+ "cool_in_shared": {
+  "n": 1122,
+  "orders": 142
+ }
+}

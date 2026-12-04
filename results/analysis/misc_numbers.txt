@@ -1,0 +1,38 @@
+entropy per residue zero at 20.5 C; at 35, 49, 65, 79 C: ['3.0', '5.7', '8.8', '11.3'] J/(K mol)
+unfolding entropy of 140 residues at 49 and 79 C: 0.192 and 0.377 kcal/(mol K)
+L 140, growth at 35 and 65 C, Tm = Tg +  0 K: ddG 5.94 kcal/mol, 5.92 bits at gamma 0.69
+L 140, growth at 35 and 65 C, Tm = Tg + 14 K: ddG 8.58 kcal/mol, 8.54 bits at gamma 0.69
+L 140, growth at 35 and 65 C, Tm = Tg + 25 K: ddG 10.58 kcal/mol, 10.54 bits at gamma 0.69
+bits per kcal/mol at gamma 0.69: 0.995; 2h/sigma^2 with h 1, sigma 1.7: 0.692; with sigma^2 3: 0.667
+mesophiles at 25 against 35 C, L 135, Tm = Tg + 14 K: ddG 1.54 kcal/mol, 1.53 bits; Tm = Tg: 0.64 bits; Tg + 25: 2.21 bits
+mesophiles at 25 against 35 C, L 140, Tm = Tg + 14 K: ddG 1.60 kcal/mol, 1.59 bits; Tm = Tg: 0.66 bits; Tg + 25: 2.30 bits
+3.70 bits: one sequence in 13
+7.93 bits: one sequence in 244
+8.68 bits: one sequence in 409
+12.84 bits: one sequence in 7355
+kT at 65 C 0.672 kcal/mol; at 35 C 0.612
+gamma 0.57: population factor for 7.93 bits 1.71e+06; tenfold N adds 0.88 nats = 1.27 bits; with 0.485 bits/K: tenfold per 2.6 K
+            hottest window, 12.84 bits: population factor 10^10.1 with kT at 65 C, 10^9.9 with kT at 72.9 C
+gamma 0.69: population factor for 7.93 bits 1.41e+05; tenfold N adds 1.07 nats = 1.54 bits; with 0.485 bits/K: tenfold per 3.2 K
+            hottest window, 12.84 bits: population factor 10^8.3 with kT at 65 C, 10^8.1 with kT at 72.9 C
+gamma 0.70: population factor for 7.93 bits 1.19e+05; tenfold N adds 1.08 nats = 1.56 bits; with 0.485 bits/K: tenfold per 3.2 K
+            hottest window, 12.84 bits: population factor 10^8.2 with kT at 65 C, 10^8.0 with kT at 72.9 C
+gamma 1.00: population factor for 7.93 bits 3.58e+03; tenfold N adds 1.55 nats = 2.23 bits; with 0.485 bits/K: tenfold per 4.6 K
+            hottest window, 12.84 bits: population factor 10^5.8 with kT at 65 C, 10^5.6 with kT at 72.9 C
+gamma 1.07: population factor for 7.93 bits 2.09e+03; tenfold N adds 1.66 nats = 2.39 bits; with 0.485 bits/K: tenfold per 4.9 K
+            hottest window, 12.84 bits: population factor 10^5.4 with kT at 65 C, 10^5.3 with kT at 72.9 C
+kT ln 40 at 65 C: 2.48 kcal/mol; kT ln 3500: 5.48; kT ln 1e5: 7.74
+7.93 bits, L 139.5: steepening from the site variance (1.05 nats^2 per column): 0.038
+8.68 bits, L 140.4: steepening from the site variance (1.05 nats^2 per column): 0.041
+11.27 bits, L 146.7: steepening from the site variance (1.05 nats^2 per column): 0.051
+12.84 bits, L 151.1: steepening from the site variance (1.05 nats^2 per column): 0.056
+eps = ddG/(hL), windows: [0.032, 0.043, 0.054, 0.068, 0.084] ; times 0.73 and 0.85 (share returned by the tilt estimator): [0.023, 0.031, 0.04, 0.05, 0.061] [0.027, 0.036, 0.046, 0.058, 0.071]
+eps for L 140, 35 and 65 C, Tm = Tg + 14 K: 0.061
+gamma from the site variance: 1.05 per kcal/mol (h = 1), bits per kcal/mol 1.51
+ratio of excess hottest/coolest: 3.47; predicted 2.94
+marker rate ratio per window: [0.883, 0.843, 0.796, 0.812, 0.819] | tree length per RED: [0.927, 0.901, 0.889, 0.927, 0.865]
+reduction of the accepted fraction (model, additive sites): [0.023, 0.03, 0.038, 0.048, 0.058] | observed 1 - tree length per RED: [0.073, 0.099, 0.111, 0.073, 0.135]
+one sequence in (windows): ['13', '43', '409', '2467', '7355'] | lower and upper end of the hottest window: 755, 71962
+distance in growth temperature, hottest over coolest window (own classes): 2.02
+model minus measured per window (gamma 0.69, Tm = Tg + 14 K): [0.58, 0.37, -1.08, -1.33, -0.26]
+share of the observed reduction of the tree length per RED given by the model: [0.31, 0.31, 0.35, 0.66, 0.43] | of the raw tree length: [0.43, 0.37, 0.38, 0.55, 0.39]

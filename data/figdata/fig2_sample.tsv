@@ -1,0 +1,17 @@
+acc	class	phylum	order	genus	ogt
+RS_GCF_004345675.1	thermophile	Bacillota	Thermoanaerobacterales	Thermoanaerobacter	65.0
+RS_GCF_001548275.1	thermophile	Desulfobacterota	Thermodesulfobacteriales	Caldimicrobium	75.0
+RS_GCF_001543895.1	thermophile	Actinomycetota	Streptomycetales	Carbonactinospora	65.0
+RS_GCF_001306175.1	thermophile	Chloroflexota	Ardenticatenales	Ardenticatena	62.5
+RS_GCF_000024845.1	thermophile	Bacteroidota	Rhodothermales	Rhodothermus	65.0
+RS_GCF_000687145.1	thermophile	Acidobacteriota	Thermoanaerobaculales	Thermoanaerobaculum	60.0
+RS_GCF_003751635.1	thermophile	Pseudomonadota	DSM-100275	Inmirania	65.0
+RS_GCF_000184345.1	thermophile	Spirochaetota	Winmispirales	Winmispira	67.0
+RS_GCF_000372425.1	mesophile	Bacillota	Lactobacillales	Streptococcus	39.5
+RS_GCF_002093115.1	mesophile	Desulfobacterota	Desulfuromonadales	Geothermobacter_A	38.8
+RS_GCF_000239155.1	mesophile	Actinomycetota	Mycobacteriales	Actinoalloteichus_B	25.0
+RS_GCF_003966975.1	mesophile	Chloroflexota	Anaerolineales	Pelolinea	27.5
+RS_GCF_000746845.1	mesophile	Bacteroidota	Flavobacteriales	Altibacter	27.5
+RS_GCF_900188085.1	mesophile	Acidobacteriota	Terriglobales	Edaphobacter	20.0
+RS_GCF_003382285.1	mesophile	Pseudomonadota	Xanthomonadales	Lysobacter_J	30.0
+RS_GCF_000378205.1	mesophile	Spirochaetota	DSM-16054	Sediminispirochaeta	35.0

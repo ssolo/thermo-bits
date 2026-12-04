@@ -1,0 +1,21 @@
+== mid band: 335 families, 667 family draws, median n 20
+  counts                 band +14.96 (+13.25 to +16.67) | same 333 families in the main design +16.62 (+14.97 to +18.29) | band minus main  -1.63 ( -3.27 to  -0.06)
+  rate per class, RED    band  +7.94 ( +5.54 to +10.34) | same 333 families in the main design  +8.46 ( +6.56 to +10.43) | band minus main  -0.50 ( -3.05 to  +2.23)
+  marker branch lengths  band  +8.74 ( +6.37 to +11.08) | same 333 families in the main design +10.18 ( +8.19 to +12.19) | band minus main  -1.36 ( -4.04 to  +1.22)
+  IQ-TREE, RED scaled    band  +5.29 ( +2.91 to  +7.64) | same 333 families in the main design  +4.81 ( +2.97 to  +6.50) | band minus main  +0.54 ( -2.14 to  +3.36)
+  free branch lengths    band  +4.63 ( +2.29 to  +7.02) | same 333 families in the main design  +7.90 ( +6.07 to  +9.75) | band minus main  -3.18 ( -5.83 to  -0.57)
+  log2 rate ratio on RED (rf2)  -0.13 ( -0.20 to  -0.05)
+== fast band: 221 families, 442 family draws, median n 16
+  counts                 band +10.08 ( +7.98 to +12.26) | same 221 families in the main design +17.30 (+15.30 to +19.36) | band minus main  -7.22 ( -9.27 to  -5.26)
+  rate per class, RED    band  +4.15 ( -0.12 to  +8.13) | same 221 families in the main design  +7.79 ( +5.59 to  +9.92) | band minus main  -3.65 ( -8.08 to  +0.60)
+  marker branch lengths  band  +3.85 ( +0.19 to  +7.54) | same 221 families in the main design  +9.77 ( +7.68 to +11.71) | band minus main  -5.93 (-10.15 to  -1.90)
+  IQ-TREE, RED scaled    band  +2.08 ( -1.87 to  +5.83) | same 221 families in the main design  +4.07 ( +2.09 to  +6.07) | band minus main  -1.99 ( -5.99 to  +1.97)
+  free branch lengths    band  +5.68 ( +2.26 to  +8.81) | same 221 families in the main design  +7.11 ( +4.95 to  +9.12) | band minus main  -1.43 ( -4.96 to  +2.12)
+  log2 rate ratio on RED (rf2)  -0.13 ( -0.25 to  -0.03)
+== slow band: 572 families, 1130 family draws, median n 25
+  counts                 band +16.76 (+15.28 to +18.24) | same 546 families in the main design +15.48 (+14.23 to +16.81) | band minus main  +1.61 ( +0.51 to  +2.71)
+  rate per class, RED    band +10.77 ( +8.67 to +12.86) | same 546 families in the main design  +6.63 ( +4.81 to  +8.45) | band minus main  +4.14 ( +2.00 to  +6.29)
+  marker branch lengths  band +12.62 (+10.50 to +14.81) | same 546 families in the main design  +8.98 ( +7.13 to +10.81) | band minus main  +3.83 ( +1.67 to  +6.09)
+  IQ-TREE, RED scaled    band  +8.35 ( +6.35 to +10.38) | same 545 families in the main design  +4.18 ( +2.47 to  +5.79) | band minus main  +4.02 ( +1.96 to  +5.95)
+  free branch lengths    band  +9.00 ( +7.22 to +10.89) | same 545 families in the main design  +7.92 ( +6.38 to  +9.44) | band minus main  +1.06 ( -0.86 to  +2.84)
+  log2 rate ratio on RED (rf2)  -0.31 ( -0.37 to  -0.24)

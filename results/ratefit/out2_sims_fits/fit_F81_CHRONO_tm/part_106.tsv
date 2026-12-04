@@ -1,0 +1,3 @@
+cog	mode	exch	time	classes	n	nphyla	L	tree_t	tree_m	treeSub_t	treeSub_m	mu_t	mu_m	alpha	ll1	D_t	D_m	Dpost_t	Dpost_m	ll0	mu0	D0_t	D0_m	counts_t	counts_m	true_mu_t	true_mu_m	true_D_t	true_D_m	real_D_t	real_D_m
+COG1941	fit	F81	CHRONO	tm	32	16	235	91461.0931	87696.0013	12.7010	14.2322	0.00046237	0.00042605	6.626	-25280.775	406.136	381.955	406.018	381.775	-25281.605	0.00044289	404.288	383.706	543.887	537.856						
+COG1945	fit	F81	CHRONO	tm	32	17	144	91682.9728	86302.6739	12.7029	14.2097	0.00029877	0.00030845	6.935	-14496.469	220.174	199.278	219.924	198.952	-14496.572	0.00030388	220.741	198.629	336.220	332.272						

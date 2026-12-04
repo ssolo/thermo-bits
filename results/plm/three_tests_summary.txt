@@ -1,0 +1,22 @@
+Three tests of why the stability estimate (about 5 bits) falls short of the measured 13 to 15.6 extra bits. 21 Nov 2026.
+Numbers copied from the printed output of the scripts named; rerun them to regenerate.
+
+1. Calibration of the ProSST score against measured ddG (plm/tsu_prep.py, plm/tsu_calib.py; Tsuboyama et al. 2023, Zenodo 7992926)
+   298 domains scored of 360 in the set, 271,231 single substitutions; ddG = dG mutant - dG wild type
+   ddG mean -0.73, sd 1.00 kcal/mol, 77% destabilising; score mean -5.77, sd 3.49
+   pooled Pearson 0.616, Spearman 0.560; per domain median r 0.667
+   score = 2.145 x ddG - 4.20; ddG = 0.177 x score + 0.288; sd ratio 3.48 score units per kcal/mol
+   per domain slope 2.33 [1.92, 2.88], sd ratio 3.67; wild-type dG 1.5 to 4 only: 2.25, 0.172, 3.6
+   gamma = k x score units per kcal/mol with k = 0.25: 0.54 (score on ddG), 0.87 (sd ratio), 1.41 (ddG on score)
+   h / sigma^2 of the measured ddG distribution: 0.73 per kcal/mol (0.35 from h = 1, sigma = 1.7)
+
+2. Melting temperatures (meltome.py; Jarzab et al. 2020, Supplementary Tables 1 and 2): see meltome_summary.tsv
+   prokaryote lysates (7): median Tm = 0.84 x OGT + 22.3; mean offset 15.3 K; from 30 to 70 C slope about 1, offset about 14 K
+   theory.dG(35, 64, 140): 10.1 kcal/mol with offset 25 K, 8.4 with offset 15 K
+
+3. Per-site test (plm/site_test.py on the 756 families, 8 + 8; 121,907 columns)
+   extra bits per column 0.092, mean cost 5.91 score units, cost hot - meso +0.052
+   by cost decile (mean cost 3.35 to 11.22): 0.103 0.092 0.082 0.091 0.090 0.103 0.095 0.088 0.092 0.085 (se about 0.0065)
+   KL meso over the same deciles 2.25 to 2.94; share 4.6% to 2.9%
+   extra bits = -0.0011 [-0.0027, 0.0001] x cost + 0.0989 [0.0896, 0.1097]
+   by burial (structure/, contact number quintiles, n = 16, 50,545 columns, 404 families): 0.089 0.093 0.124 0.141 0.162

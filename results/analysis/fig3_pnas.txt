@@ -1,0 +1,14 @@
+dated      counts  +14.65 (+13.35 to +16.03)  609 families
+dated      iqfree   +8.57 ( +6.88 to +10.28)  609 families
+fast       counts  +10.08 ( +8.05 to +12.25)  221 families
+fast       iqfree   +5.68 ( +2.48 to  +8.94)  221 families
+largesmall counts   +6.83 ( +5.05 to  +8.58)  294 families
+largesmall iqfree   -0.05 ( -2.74 to  +2.65)  294 families
+main       counts  +15.05 (+13.72 to +16.32)  614 families
+main       iqfree   +7.93 ( +6.32 to  +9.62)  614 families
+mid        counts  +14.96 (+13.25 to +16.67)  335 families
+mid        iqfree   +4.63 ( +2.37 to  +7.06)  335 families
+mm         counts   +0.12 ( -0.62 to  +0.81)  674 families
+mm         iqfree   +0.62 ( -0.57 to  +1.82)  674 families
+slowfast   counts   +8.47 ( +7.50 to  +9.45)  764 families
+slowfast   iqfree   +6.72 ( +5.35 to  +8.13)  764 families

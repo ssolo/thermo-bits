@@ -1,0 +1,51 @@
+rows 1652488 families 848 draws 2000 kept (200 families or more) 2000
+sd over draws 4.04 bits; ranges: temperature 28.5 to 66.2, genome size 2.08 to 5.15 Mb, GC 40.4 to 65.8, dN/dS 0.0341 to 0.0832
+draws by window variable: gc_percentage 267 genome_size 284 lomega 589 none 299 ogt 561
+
+block          alone  unique in the four  unique in all
+temperature    0.711  0.263  0.012
+genome size    0.425  0.041  0.006
+GC             0.138  0.016  0.008
+dN/dS          0.360  0.037  0.001
+tree span      0.152  nan  0.022
+phylum mix     0.814  nan  0.102
+four variables R2 0.790, all blocks R2 0.938
+split-half r 0.896, reproducible share 0.945
+
+four variables:
+  bits per K                         +0.626 (+0.603 to +0.651)
+  bits per doubling of genome size   +9.081 (+8.431 to +9.817)
+  bits per point of GC               -0.222 (-0.249 to -0.196)
+  bits per (GC - 52)^2               +0.017 (+0.014 to +0.020)
+  bits per doubling of dN/dS         +4.155 (+3.880 to +4.464)
+
+four variables and tree span:
+  bits per K                         +0.666 (+0.643 to +0.686)
+  bits per doubling of genome size   +6.657 (+5.961 to +7.295)
+  bits per point of GC               -0.232 (-0.258 to -0.204)
+  bits per (GC - 52)^2               +0.009 (+0.006 to +0.011)
+  bits per doubling of dN/dS         +4.387 (+4.096 to +4.671)
+  bits per unit tree span            -11.349 (-13.010 to -9.794)
+
+all blocks:
+  bits per K                         +0.608 (+0.548 to +0.664)
+  bits per doubling of genome size   +6.969 (+5.975 to +7.872)
+  bits per point of GC               -0.560 (-0.645 to -0.482)
+  bits per (GC - 52)^2               +0.014 (+0.011 to +0.017)
+  bits per doubling of dN/dS         -2.066 (-2.740 to -1.393)
+  bits per unit tree span            -16.575 (-17.776 to -15.486)
+
+correlations of the sample means over draws:
+  ogt           +1.00 -0.86 -0.41 +0.53 +0.67 +0.84
+  size2         -0.86 +1.00 +0.66 -0.56 -0.71 -0.65
+  gc_percentage -0.41 +0.66 +1.00 -0.48 -0.48 -0.37
+  lomega        +0.53 -0.56 -0.48 +1.00 +0.47 +0.60
+  pd            +0.67 -0.71 -0.48 +0.47 +1.00 +0.39
+  bits          +0.84 -0.65 -0.37 +0.60 +0.39 +1.00
+
+subsets of draws, four variable model:
+  window on gc_percentage  n  267 R2 0.737  per K +1.392  per doubling of size -2.83  per doubling of dN/dS +4.30
+  window on genome_size    n  284 R2 0.705  per K +0.421  per doubling of size +0.15  per doubling of dN/dS +2.10
+  window on lomega         n  589 R2 0.805  per K +1.045  per doubling of size +33.95  per doubling of dN/dS +8.02
+  window on none           n  299 R2 0.050  per K +0.896  per doubling of size +6.65  per doubling of dN/dS +16.07
+  window on ogt            n  561 R2 0.969  per K +0.667  per doubling of size -4.41  per doubling of dN/dS -19.74

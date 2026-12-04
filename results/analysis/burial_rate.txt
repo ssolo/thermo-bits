@@ -1,0 +1,7 @@
+columns 59011, families 442 (files 420)
+  quintile 1 (contact number 9.3): stationary excess +0.0399 (+0.0244 to +0.0552) bits per column; entropy difference +0.1161 (+0.1024 to +0.1283)
+  quintile 2 (contact number 12.8): stationary excess +0.0385 (+0.0236 to +0.0535) bits per column; entropy difference +0.1241 (+0.1105 to +0.1362)
+  quintile 3 (contact number 16.3): stationary excess +0.0492 (+0.0301 to +0.0675) bits per column; entropy difference +0.1428 (+0.1272 to +0.1573)
+  quintile 4 (contact number 20.2): stationary excess +0.0507 (+0.0275 to +0.0726) bits per column; entropy difference +0.1298 (+0.1128 to +0.1459)
+  quintile 5 (contact number 25.4): stationary excess +0.0491 (+0.0210 to +0.0756) bits per column; entropy difference +0.1264 (+0.1081 to +0.1463)
+  buried minus exposed fifth: stationary +0.0091 (-0.0167 to +0.0335)

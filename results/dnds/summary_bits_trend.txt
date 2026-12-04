@@ -1,0 +1,32 @@
+tr_b1_n8                           fam  449 L  128 | KL   -1.5 ( -2.3 to  -0.7)  40% | Hdrop   -1.5 ( -2.3 to  -0.4) | per res -0.012 | ogt 31.3 31.7 ctl   +0.1 ( -0.0 to  +0.2)
+tr_b2_n8                           fam  764 L  122 | KL   -0.8 ( -1.3 to  -0.3)  45% | Hdrop   -0.4 ( -0.8 to  +0.1) | per res -0.007 | ogt 31.8 32.1 ctl   +0.0 ( -0.0 to  +0.1)
+tr_b4_n8                           fam  780 L  122 | KL   +1.1 ( +0.5 to  +1.4)  57% | Hdrop   +0.6 ( +0.1 to  +1.1) | per res +0.009 | ogt 32.3 32.1 ctl   -0.0 ( -0.1 to  +0.0)
+tr_b5_n8                           fam  704 L  123 | KL   +0.8 ( +0.1 to  +1.6)  55% | Hdrop   -0.2 ( -0.9 to  +0.7) | per res +0.009 | ogt 32.7 32.1 ctl   +0.0 ( -0.0 to  +0.0)
+tr_b6_n8                           fam  141 L  115 | KL   +3.0 ( +1.3 to  +5.2)  62% | Hdrop   +0.6 ( -1.7 to  +1.8) | per res +0.023 | ogt 33.2 31.8 ctl   -0.1 ( -0.2 to  -0.0)
+trs_b1_n8                          fam  202 L  125 | KL   -0.8 ( -2.2 to  +0.3)  46% | Hdrop   -0.6 ( -1.6 to  +0.7) | per res -0.007 | ogt 31.4 32.0 ctl   +0.1 ( -0.0 to  +0.1)
+trs_b2_n8                          fam  673 L  123 | KL   -0.6 ( -1.0 to  +0.1)  46% | Hdrop   -0.3 ( -0.8 to  +0.4) | per res -0.005 | ogt 32.0 32.4 ctl   -0.0 ( -0.1 to  +0.0)
+trs_b4_n8                          fam  716 L  123 | KL   +0.8 ( +0.1 to  +1.5)  54% | Hdrop   +0.5 ( -0.1 to  +1.3) | per res +0.007 | ogt 32.7 32.6 ctl   +0.0 ( -0.0 to  +0.1)
+trs_b5_n8                          fam  476 L  121 | KL   +1.4 ( +0.2 to  +2.4)  55% | Hdrop   +0.4 ( -0.3 to  +1.2) | per res +0.010 | ogt 32.8 32.4 ctl   -0.0 ( -0.1 to  +0.0)
+trs_b6_n8                          fam   35 L  113 | KL   +2.6 ( -1.7 to  +7.3)  54% | Hdrop   -2.9 ( -5.1 to  +5.9) | per res +0.030 | ogt 33.4 32.2 ctl   +0.1 ( -0.1 to  +0.3)
+ogt:20-40.01,omega:0-0.03 [('ogt', 20.0, 40.01), ('omega', 0.0, 0.03)] genomes 659
+ogt:20-40.01,omega:0.04-0.05 [('ogt', 20.0, 40.01), ('omega', 0.04, 0.05)] genomes 1915
+ogt:20-40.01,omega:0.03-0.04 [('ogt', 20.0, 40.01), ('omega', 0.03, 0.04)] genomes 1671
+ogt:20-40.01,omega:0.04-0.05 [('ogt', 20.0, 40.01), ('omega', 0.04, 0.05)] genomes 1915
+ogt:20-40.01,omega:0.05-0.065 [('ogt', 20.0, 40.01), ('omega', 0.05, 0.065)] genomes 2007
+ogt:20-40.01,omega:0.04-0.05 [('ogt', 20.0, 40.01), ('omega', 0.04, 0.05)] genomes 1915
+ogt:20-40.01,omega:0.065-0.09 [('ogt', 20.0, 40.01), ('omega', 0.065, 0.09)] genomes 1107
+ogt:20-40.01,omega:0.04-0.05 [('ogt', 20.0, 40.01), ('omega', 0.04, 0.05)] genomes 1915
+ogt:20-40.01,omega:0.09-9 [('ogt', 20.0, 40.01), ('omega', 0.09, 9.0)] genomes 510
+ogt:20-40.01,omega:0.04-0.05 [('ogt', 20.0, 40.01), ('omega', 0.04, 0.05)] genomes 1915
+ogt:20-40.01,omega:0-0.03,genome_size:2000000-5000000 [('ogt', 20.0, 40.01), ('omega', 0.0, 0.03), ('genome_size', 2000000.0, 5000000.0)] genomes 472
+ogt:20-40.01,omega:0.04-0.05,genome_size:2000000-5000000 [('ogt', 20.0, 40.01), ('omega', 0.04, 0.05), ('genome_size', 2000000.0, 5000000.0)] genomes 1313
+ogt:20-40.01,omega:0.03-0.04,genome_size:2000000-5000000 [('ogt', 20.0, 40.01), ('omega', 0.03, 0.04), ('genome_size', 2000000.0, 5000000.0)] genomes 1183
+ogt:20-40.01,omega:0.04-0.05,genome_size:2000000-5000000 [('ogt', 20.0, 40.01), ('omega', 0.04, 0.05), ('genome_size', 2000000.0, 5000000.0)] genomes 1313
+ogt:20-40.01,omega:0.05-0.065,genome_size:2000000-5000000 [('ogt', 20.0, 40.01), ('omega', 0.05, 0.065), ('genome_size', 2000000.0, 5000000.0)] genomes 1309
+ogt:20-40.01,omega:0.04-0.05,genome_size:2000000-5000000 [('ogt', 20.0, 40.01), ('omega', 0.04, 0.05), ('genome_size', 2000000.0, 5000000.0)] genomes 1313
+ogt:20-40.01,omega:0.065-0.09,genome_size:2000000-5000000 [('ogt', 20.0, 40.01), ('omega', 0.065, 0.09), ('genome_size', 2000000.0, 5000000.0)] genomes 711
+ogt:20-40.01,omega:0.04-0.05,genome_size:2000000-5000000 [('ogt', 20.0, 40.01), ('omega', 0.04, 0.05), ('genome_size', 2000000.0, 5000000.0)] genomes 1313
+ogt:20-40.01,omega:0.09-9,genome_size:2000000-5000000 [('ogt', 20.0, 40.01), ('omega', 0.09, 9.0), ('genome_size', 2000000.0, 5000000.0)] genomes 330
+ogt:20-40.01,omega:0.04-0.05,genome_size:2000000-5000000 [('ogt', 20.0, 40.01), ('omega', 0.04, 0.05), ('genome_size', 2000000.0, 5000000.0)] genomes 1313
+
+[exited with code 0]

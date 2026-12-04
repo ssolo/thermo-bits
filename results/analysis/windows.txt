@@ -1,0 +1,60 @@
+source deigo8, draws 71001 72001 73001 74001 75001 76001 77001 78001
+replay check (window, family-draws fitted, missing in replay, share with n_t equal, share with n_m equal):
+   ('50_55', 6586, 0, 1.0, 1.0)
+   ('55_60', 6226, 0, 1.0, 1.0)
+   ('60_65', 5247, 0, 1.0, 1.0)
+   ('65_70', 3160, 0, 1.0, 1.0)
+   ('70_200', 1256, 0, 1.0, 1.0)
+
+mesophile pool n 20395 mean 32.66 C | families: any window 835, all five 157, the four below 70 C 400
+
+window  fam draws/fam   L   n/class phyla_t | pool n phyla T | drawn T_t  T_m | excess free mean (95%) se median | by draw | common (95%) | four | counts | RED fit
+50_55    829 7.94  133.6  28.4  17.6 |  1531  97 52.30 | 52.29 33.59 |  3.70 ( 2.83 to  4.55) 0.44  3.86 |  3.89  2.61  4.02  3.23  3.95  3.59  4.43  3.81 |  4.16 ( 2.56 to  5.75) |  4.92 |   8.5 |   2.8
+55_60    783 7.95  136.0  26.5  14.3 |   996  86 57.23 | 57.16 33.76 |  5.44 ( 4.38 to  6.50) 0.52  4.82 |  6.16  5.70  6.28  5.21  4.33  4.92  5.27  5.58 |  4.99 ( 3.25 to  6.70) |  6.61 |  12.3 |   3.5
+60_65    668 7.85  140.4  24.0  11.0 |   495  56 61.99 | 61.86 33.83 |  8.68 ( 7.17 to 10.19) 0.78  7.60 |  8.93  7.83  8.40  9.30  8.48  8.43  8.86  9.26 |  6.56 ( 4.38 to  8.77) |  9.44 |  17.0 |   7.5
+65_70    400 7.90  146.7  23.0   8.9 |   158  31 66.98 | 67.07 34.04 | 11.27 ( 9.26 to 13.50) 1.07  7.80 | 10.64 10.69 12.03 11.65 11.02 12.15 10.46 10.22 |  9.56 ( 7.21 to 11.96) | 11.27 |  20.7 |  13.5
+70_200   157 8.00  151.1  13.8   5.8 |    86  19 73.81 | 72.90 35.10 | 12.84 ( 9.56 to 16.13) 1.67 12.64 | 15.32 16.13 11.66 10.63 10.59 14.15 11.10 13.16 | 12.84 ( 9.57 to 16.23) |   nan |  20.8 |  11.2
+
+prediction ddG (kcal/mol) per window, fitted gamma (95%), chi2 of the fit (4 d.f.), bits at gamma 0.69, chi2 at 0.69 (5 d.f.)
+Tm = Tg           drawn      ddG [2.7 3.8 5.1 6.9 9.1] | gamma 1.05 (0.92 to 1.18) chi2 4.7 | bits [2.7 3.8 5.1 6.9 9. ] chi2 33.4
+Tm = Tg           drawn+icpt ddG [ 3.5  4.8  6.4  8.3 10.6] | gamma 0.84 (0.74 to 0.94) chi2 7.3 | bits [ 3.5  4.8  6.3  8.3 10.6] chi2 15.0
+Tm = Tg           pool       ddG [2.8 3.9 5.3 7.  9.7] | gamma 1.01 (0.89 to 1.14) chi2 5.4 | bits [2.8 3.9 5.3 7.  9.6] chi2 30.5
+Tm = Tg+14        drawn      ddG [ 4.3  5.8  7.6 10.  12.6] | gamma 0.70 (0.61 to 0.78) chi2 7.9 | bits [ 4.3  5.8  7.6  9.9 12.6] chi2 7.9
+Tm = Tg+14        drawn+icpt ddG [ 5.   6.8  8.7 11.2 14. ] | gamma 0.61 (0.53 to 0.68) chi2 9.9 | bits [ 5.   6.7  8.7 11.2 13.9] chi2 14.4
+Tm = Tg+14        pool       ddG [ 4.5  6.   7.9 10.2 13.5] | gamma 0.67 (0.59 to 0.75) chi2 8.4 | bits [ 4.4  6.   7.9 10.2 13.5] chi2 8.6
+Tm = Tg+25        drawn      ddG [ 5.5  7.4  9.5 12.3 15.3] | gamma 0.56 (0.49 to 0.62) chi2 9.8 | bits [ 5.5  7.3  9.5 12.2 15.3] chi2 24.1
+Tm = Tg+25        drawn+icpt ddG [ 6.2  8.2 10.5 13.4 16.5] | gamma 0.50 (0.44 to 0.56) chi2 11.3 | bits [ 6.2  8.2 10.4 13.3 16.5] chi2 45.3
+Tm = Tg+25        pool       ddG [ 5.7  7.7  9.9 12.6 16.5] | gamma 0.53 (0.47 to 0.60) chi2 10.2 | bits [ 5.7  7.6  9.8 12.5 16.4] chi2 31.5
+Tm = 0.84Tg+22    drawn      ddG [ 3.7  5.   6.5  8.4 10.5] | gamma 0.82 (0.72 to 0.92) chi2 9.3 | bits [ 3.7  5.   6.4  8.3 10.5] chi2 15.3
+Tm = 0.84Tg+22    drawn+icpt ddG [ 4.3  5.8  7.4  9.4 11.6] | gamma 0.71 (0.63 to 0.80) chi2 11.2 | bits [ 4.3  5.7  7.3  9.4 11.6] chi2 11.5
+Tm = 0.84Tg+22    pool       ddG [ 3.9  5.2  6.7  8.6 11.3] | gamma 0.79 (0.69 to 0.88) chi2 9.8 | bits [ 3.8  5.2  6.7  8.5 11.2] chi2 13.3
+Tm = 0.62Tg+42.9  drawn      ddG [3.5 4.6 5.9 7.5 9.1] | gamma 0.89 (0.78 to 1.00) chi2 12.7 | bits [3.5 4.6 5.9 7.4 9.1] chi2 24.8
+Tm = 0.62Tg+42.9  drawn+icpt ddG [3.9 5.1 6.5 8.2 9.9] | gamma 0.80 (0.71 to 0.90) chi2 14.0 | bits [3.9 5.1 6.4 8.1 9.9] chi2 18.8
+Tm = 0.62Tg+42.9  pool       ddG [3.7 4.8 6.1 7.7 9.9] | gamma 0.85 (0.75 to 0.96) chi2 13.1 | bits [3.7 4.8 6.1 7.7 9.8] chi2 21.5
+residuals at gamma 0.69 (Tg+14, drawn): [-0.58 -0.37  1.08  1.33  0.26]
+chi2 at 0.69 without the coolest window (4 d.f.): 5.0
+gamma 1.5 (Tg+14, drawn): chi2 334
+gamma 2.2 (Tg+14, drawn): chi2 1152
+
+proportional to (T - 34.1): 0.261 bits/K chi2 23.8 (4 d.f.)
+straight line: slope 0.485 bits/K, zero at 45.0 C (se 1.4), chi2 2.6 (3 d.f.)
+within-family slope, 157 common families: 0.432 (0.288 to 0.585) bits/K
+
+window | tree length ratio free (95%) | per RED (95%) | markers per RED | RED spanned ratio
+50_55   | 0.947 (0.934 to 0.961) | 0.927 (0.914 to 0.940) | 0.883 | 1.022
+55_60   | 0.918 (0.903 to 0.932) | 0.901 (0.887 to 0.915) | 0.843 | 1.018
+60_65   | 0.899 (0.882 to 0.918) | 0.889 (0.872 to 0.907) | 0.796 | 1.011
+65_70   | 0.913 (0.887 to 0.939) | 0.927 (0.902 to 0.955) | 0.812 | 0.984
+70_200  | 0.850 (0.806 to 0.894) | 0.865 (0.823 to 0.909) | 0.819 | 0.983
+log tree length ratio per RED, hottest minus coolest: -0.070 (-0.121 to -0.016)
+
+accepted fraction, rare mutations and a hard wall: 0.556; additive sites: eps [0.032 0.043 0.054 0.068 0.084] ratio [0.977 0.97  0.962 0.952 0.942]
+share of the observed reduction: raw [0.43 0.37 0.38 0.55 0.39], per RED [0.31 0.31 0.35 0.66 0.43]
+reduction per bit: expected 0.0051 (L = 140; a = z H(z) = 0.71); observed raw [0.0142 0.0152 0.0116 0.0078 0.0117], per RED [0.0197 0.0182 0.0127 0.0064 0.0105]
+main     614 families, L 139.5, n 22.5, phyla 12.1: excess 7.93 (6.28 to 9.60); tree length ratio 0.910 (0.890 to 0.931); per RED 0.906 (0.886 to 0.927)
+control  672 families, L 135.8, n 21.5, phyla 11.5: excess 0.62 (-0.53 to 1.80); tree length ratio 0.999 (0.979 to 1.020); per RED 1.002 (0.982 to 1.021)
+dated    609 families, L 139.6, n 22.4, phyla 12.1: excess 8.57 (6.92 to 10.34); tree length ratio 0.943 (0.923 to 0.964); per RED 0.912 (0.893 to 0.931)
+
+hottest over coolest window: measured 3.47 (2.47 to 4.83), model 2.94, distance in temperature from the mesophiles 2.13; hottest minus coolest 9.15 (5.87 to 12.52) bits
+straight line: slope 0.485 (0.385 to 0.591; se 0.052) bits/K, zero at 45.0 C (42.0 to 47.3)
+family-draws fitted per window: [6586, 6226, 5247, 3160, 1256] (total 22475); sd between draws of the window mean: 0.56 0.64 0.50 0.74 2.18; draws 71001 and 72001 alone: 3.25 5.95 8.40 10.64 15.72

@@ -1,0 +1,14 @@
+families 756; cells with both classes >= 30 accepted: 3127
+matched within family and identity bin: relative tilt difference +0.0218 (+0.0118 to +0.0327)
+  identity 0.00 to 0.25: cells  359  k thermophiles 0.199  k mesophiles 0.202  relative +0.0339 (+0.0062 to +0.0665)
+  identity 0.25 to 0.30: cells  435  k thermophiles 0.239  k mesophiles 0.237  relative +0.0077 (-0.0057 to +0.0204)
+  identity 0.30 to 0.35: cells  485  k thermophiles 0.259  k mesophiles 0.260  relative +0.0150 (+0.0021 to +0.0286)
+  identity 0.35 to 0.40: cells  491  k thermophiles 0.276  k mesophiles 0.271  relative +0.0147 (+0.0022 to +0.0263)
+  identity 0.40 to 0.45: cells  425  k thermophiles 0.294  k mesophiles 0.287  relative +0.0160 (+0.0041 to +0.0284)
+  identity 0.45 to 0.50: cells  363  k thermophiles 0.305  k mesophiles 0.305  relative +0.0139 (-0.0018 to +0.0296)
+  identity 0.50 to 0.55: cells  257  k thermophiles 0.326  k mesophiles 0.324  relative +0.0337 (+0.0148 to +0.0534)
+  identity 0.55 to 0.60: cells  165  k thermophiles 0.344  k mesophiles 0.324  relative +0.0551 (+0.0300 to +0.0829)
+  identity 0.60 to 0.70: cells  120  k thermophiles 0.365  k mesophiles 0.344  relative +0.0529 (+0.0200 to +0.0844)
+  identity 0.70 to 1.00: cells   27  k thermophiles 0.408  k mesophiles 0.396  relative +0.1204 (-0.0011 to +0.2107)
+unmatched (all pairs of a family): median k thermophiles 0.266, mesophiles 0.253, difference +0.0117 (+0.0093 to +0.0139)
+mean identity of the accepted substitutions: thermophiles 0.340, mesophiles 0.307

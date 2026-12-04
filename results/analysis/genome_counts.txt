@@ -1,0 +1,25 @@
+genomes 25119, bacterial 23661, with a predicted growth temperature 23661 (min 20.0, max 83.7 C)
+    below to     20 C:      0 genomes,   0 phyla
+       20 to     30 C:   5577 genomes,  40 phyla
+       30 to     35 C:   8554 genomes,  76 phyla
+       35 to  40.05 C:   6264 genomes,  94 phyla
+    40.05 to     50 C:      0 genomes,   0 phyla
+       50 to   52.5 C:    829 genomes,  72 phyla
+     52.5 to     55 C:    702 genomes,  79 phyla
+       55 to     60 C:    996 genomes,  86 phyla
+       60 to     65 C:    495 genomes,  56 phyla
+       65 to     70 C:    158 genomes,  31 phyla
+       70 to  above C:     86 genomes,  19 phyla
+mesophile pool, 20 to 40 C: 20395 genomes, 105 phyla, mean 32.66 C
+50 C and above: 3266 genomes, 126 phyla, mean 56.55 C
+60 C and above: 739 genomes, 62 phyla, mean 64.44 C
+60 to 65 C: 495 genomes, 56 phyla, mean 61.99 C
+
+source deigo8, draws 71001 72001 73001 74001 75001 76001 77001 78001 (family-draws fitted only)
+window: thermophile genomes drawn (distinct, all draws), their phyla, mean T | mesophile genomes drawn, their phyla, mean T | phyla of either class
+   50_55    1473  72 52.27 |  17544  72 32.80 |  72   (families 829)
+   55_60     912  52 57.21 |  15665  52 32.80 |  52   (families 783)
+   60_65     434  33 62.00 |  14341  33 32.84 |  33   (families 668)
+   65_70     124  19 67.04 |   9753  19 33.38 |  19   (families 400)
+   70_200     48  11 73.21 |   3641  11 35.62 |  11   (families 157)
+all windows: thermophile genomes 2991, mesophile genomes 19132, phyla of the thermophiles 77, of the mesophiles 77, of either 77

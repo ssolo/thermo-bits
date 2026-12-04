@@ -1,0 +1,3 @@
+cog	mode	exch	time	classes	n	nphyla	L	tree_t	tree_m	treeSub_t	treeSub_m	mu_t	mu_m	alpha	ll1	D_t	D_m	Dpost_t	Dpost_m	ll0	mu0	D0_t	D0_m	counts_t	counts_m	true_mu_t	true_mu_m	true_D_t	true_D_m	real_D_t	real_D_m
+COG3850	fit	LG	CHRONO	tm	10	5	62	31208.8702	30484.4906	4.6583	4.5374	0.0045774	0.00064661	3.686	-2707.303	53.668	37.919	52.933	37.044	-2717.440	0.0018861	49.786	53.336	112.465	114.239						
+COG3852	fit	LG	CHRONO	tm	11	6	105	34393.5739	33786.2969	3.9208	5.2342	0.01411	0.072572	2.557	-4568.847	128.745	115.752	128.264	115.182	-4568.851	0.20359	128.696	115.752	212.379	201.466						

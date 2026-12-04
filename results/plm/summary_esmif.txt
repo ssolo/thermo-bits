@@ -1,0 +1,40 @@
+==== 1. measured stability changes (Tsuboyama 2023)
+/saion_work/SzollosiU/gergely-szollosi/thermo_plm/sets/tsu: ProSST 360, ESM-IF1 360, both 360
+domains 298, substitutions 271231
+  prosst   score mean -5.77 sd 3.49 | pooled Pearson 0.616 Spearman 0.560 | per domain median Pearson 0.667 Spearman 0.620 (298 domains) | score = 2.145 x ddG -4.20; sd ratio 3.48 score units per kcal/mol
+  if_full  score mean -5.59 sd 4.92 | pooled Pearson 0.592 Spearman 0.553 | per domain median Pearson 0.635 Spearman 0.612 (298 domains) | score = 2.912 x ddG -3.46; sd ratio 4.92 score units per kcal/mol
+  if_site  score mean -5.28 sd 4.81 | pooled Pearson 0.586 Spearman 0.544 | per domain median Pearson 0.628 Spearman 0.598 (298 domains) | score = 2.818 x ddG -3.22; sd ratio 4.81 score units per kcal/mol
+  between models prosst, if_full: Pearson 0.736
+  between models prosst, if_site: Pearson 0.725
+  between models if_full, if_site: Pearson 0.982
+  mean of standardised scores prosst + if_full: pooled Pearson 0.648 Spearman 0.596
+  mean of standardised scores prosst + if_site: pooled Pearson 0.647 Spearman 0.593
+  partial correlation with ddG: prosst given if_full 0.330, if_full given prosst 0.260
+==== 2. thermophiles against mesophiles
+/saion_work/SzollosiU/gergely-szollosi/thermo_plm/sets/plm: ProSST 12096, ESM-IF1 12096, both 12096
+proteins 12096, families with at least 4 + 4: 756
+quantity         hot      meso   difference per family, median [95% interval], share positive
+L            176.062   178.500   -0.312 [-1.000, +0.000]  46%
+conf          88.726    87.625   +0.626 [+0.475, +0.869]  62%
+I_prosst     193.196   185.245   +7.639 [+6.174, +8.689]  69%
+I_if         396.615   382.582   +10.535 [+8.547, +12.214]  70%
+h_prosst       5.772     5.707   +0.057 [+0.046, +0.070]  66%
+h_if_full      6.886     6.675   +0.196 [+0.157, +0.230]  72%
+h_if_site      6.534     6.337   +0.186 [+0.155, +0.208]  72%
+v_prosst      11.748    11.753   +0.006 [-0.051, +0.070]  50%
+v_if_full     29.886    29.521   +0.239 [+0.109, +0.359]  55%
+v_if_site     28.226    27.783   +0.374 [+0.213, +0.516]  58%
+across families, difference in I: ProSST against ESM-IF1 Pearson 0.575; difference in h: 0.614
+across proteins: I per residue ProSST against ESM-IF1 Pearson 0.317; h 0.571
+across substitutions (400 proteins, 1329487): ProSST against ESM-IF1 whole sequence Pearson 0.673
+substitutions between sequences of the same class, scored in the first sequence
+  prosst   hot   seen 3868294  mean score seen -3.729, proposed -5.431, variance proposed 10.962  tilt k 0.243  1/k 4.117  bits per substituted site 0.256
+  prosst   meso  seen 4007500  mean score seen -3.741, proposed -5.416, variance proposed 11.136  tilt k 0.233  1/k 4.294  bits per substituted site 0.242
+  prosst   tilt per family: hot 0.262 meso 0.251, difference +0.010 [+0.008, +0.014], 64% positive (756 families)
+  if_full  hot   seen 3868294  mean score seen -3.715, proposed -6.131, variance proposed 28.219  tilt k 0.105  1/k 9.489  bits per substituted site 0.170
+  if_full  meso  seen 4007500  mean score seen -3.693, proposed -6.040, variance proposed 28.284  tilt k 0.102  1/k 9.825  bits per substituted site 0.160
+  if_full  tilt per family: hot 0.117 meso 0.111, difference +0.004 [+0.002, +0.006], 57% positive (756 families)
+  if_site  hot   seen 3868294  mean score seen -3.444, proposed -5.808, variance proposed 26.556  tilt k 0.111  1/k 9.043  bits per substituted site 0.174
+  if_site  meso  seen 4007500  mean score seen -3.426, proposed -5.716, variance proposed 26.536  tilt k 0.107  1/k 9.375  bits per substituted site 0.163
+  if_site  tilt per family: hot 0.124 meso 0.117, difference +0.004 [+0.003, +0.006], 58% positive (756 families)
+ANALYZE_DONE

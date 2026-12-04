@@ -1,0 +1,79 @@
+# thermo-bits
+
+Data, code and notebook for
+
+> G. J. Szöllősi, *The information that selection maintains in bacterial proteins rises with growth temperature* (manuscript, December 2026).
+
+We measure how much more information selection maintains in the protein families of thermophile bacteria than in
+those of mesophiles, in five windows of growth temperature, and compare it with a model of protein stability. This
+repository holds every table behind the figures, the scripts that draw them, the cluster pipeline that produced the
+tables from GTDB, the growth temperature predictor, and a master table of all genomes with their inferred
+temperatures and genome features.
+
+## Where to start
+
+- `notebooks/thermo_bits.ipynb`: the paper figure by figure, with explanations and references to the main text and
+  the SI Appendix; it reruns every figure script and one tree fit as a worked example.
+- `DATA.md`: sources of all data (GTDB release 232, eggNOG 5 orthologous groups, measured and predicted growth
+  temperatures) and the columns of the master table.
+- `data/genomes/master_genomes.tsv.gz`: 124,743 genomes (120,297 bacteria, 4,446 archaea) with taxonomy, quality,
+  predicted and measured growth temperature, class in each family set, and the genome features used as covariates.
+
+## Three levels of reproduction
+
+1. **Figures and tables from the derived results** (a laptop, about three minutes):
+
+       pip install -r requirements.txt
+       bash run_all.sh
+
+   regenerates `results/analysis`, the generated SI tables (`tables/`) and all 13 figures (`figures/`) from `data/`
+   and `results/`. `docs/provenance_map.tsv` maps every figure and table to its script and inputs.
+
+2. **Measurements from the sequences** (a cluster): the raw sequences and alignments of the three family sets are
+   in the data archive (below). `code/pipeline/04_alignment` to `09_dnds` align them (MAFFT), evaluate the counts,
+   and fit the substitution models (IQ-TREE with LG, the bank of 64 profiles and four gamma categories on the fixed
+   GTDB topology; our model with a rate per class on RED). The notebook runs one such fit on a laptop.
+
+3. **Everything from GTDB**: `code/pipeline/01_genomes` to `03_families` select genomes and families from the GTDB
+   proteome database and predict growth temperatures (`02_ogt`, with the training script of the predictor). Each
+   directory has a README with inputs, outputs and command lines; `code/pipeline/config.sh` holds all site-specific
+   paths. Third-party inputs that we do not redistribute are listed in `data/THIRD_PARTY.md`.
+
+## Layout
+
+| path | content |
+|---|---|
+| `code/analysis`, `code/figures` | analysis layer and figure scripts, run by `run_all.sh` |
+| `code/pipeline/01_genomes` ... `09_dnds` | cluster pipeline in order (SLURM launchers and Python) |
+| `data/` | master table of genomes and its sources, family lists, profile bank (`bank64.*`), GTDB tree in RED units (`red_tree.npz`), covariates, inputs of the figures |
+| `results/` | cluster outputs read by the analysis (per family, class and draw) and the products of `code/analysis` |
+| `figures/`, `tables/` | the figures and generated tables as in the paper |
+| `notebooks/` | the notebook and its generator |
+| `docs/` | software versions, provenance map, report of the port from the working project |
+
+## Data archive
+
+Too large for the repository, attached to the release:
+
+| file | content |
+|---|---|
+| `thermo_bits_sequences_predicted_bacteria.tar.xz` | 866 families, 982,561 sequences of 23,657 genomes: FASTA and MAFFT alignments |
+| `thermo_bits_sequences_measured_bacteria.tar.xz` | 507 families, 239,424 sequences of 2,739 genomes with measured temperatures |
+| `thermo_bits_sequences_archaea.tar.xz` | 513 families, 119,742 sequences of 562 genomes |
+| `family_members_<set>.tsv.gz` | for every sequence: family, genome, GTDB protein identifier, contig, coordinates, strand, length, MD5, eggNOG groups, KEGG orthologue, Pfam domains |
+| `ogt_model.tar.xz` | the fitted growth temperature predictor and the tables of its held-out splits |
+
+FASTA headers read `>genome|temperature|class|phylum|order|genus`.
+
+## What is not here
+
+- The trees fitted by IQ-TREE were not kept, only tree lengths, gamma shapes, likelihoods and the information per
+  family, class and draw (`results/ratefit`), together with the genomes of every draw, so that each fit can be rerun.
+- Some SI tables were typed by hand from the printed output of summary scripts, and for a few intermediate tables
+  the script that wrote them was not found. `docs/provenance_map.tsv` and `docs/PORT_REPORT.md` list them.
+- `code/analysis/burial_eq5.py` gives 59,011 columns and 0.0302 (0.0195 to 0.0419) where the SI text has 58,960 and
+  0.031 (0.020 to 0.042). We have not resolved the difference.
+
+## Contact
+
+Gergely J. Szöllősi, Model-Based Evolutionary Genomics Unit, Okinawa Institute of Science and Technology.

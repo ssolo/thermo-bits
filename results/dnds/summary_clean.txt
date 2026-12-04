@@ -1,0 +1,100 @@
+pairs 132130 with fourfold site data 132130 genomes with metadata 132130 of 132130
+both temperatures 61235 | same class 55916 | both isolates 18668 | both measured 230 | contamination and completeness 42775 | Patescibacteriota or Omnitrophota 4223 | clean 15658
+clean pairs by class: <20 94; 20-40 15189; 40-50 204; 50-60 75; 60+ 96
+clean pairs 60+, phyla: Bacillota 41, Deinococcota 21, Thermotogota 10, Aquificota 7, Desulfobacterota 5, Chrysiogenota 2, Nitrospirota 2, Spirochaetota 2, Actinomycetota 1, Atribacterota 1, Bacteroidota 1, Caldisericota 1
+
+==== gene set core
+  A) all pairs, class by mean temperature, codeml dN/dS (as before) | pairs 40136
+     median by class: <20 0.0407 (n 262); 20-40 0.0429 (n 36619); 40-50 0.0568 (n 2231); 50-60 0.0650 (n 722); 60+ 0.0514 (n 302)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.0380 (n 7577) | 0.0775 (n 92) | 0.0761 (n 51); 0.2-0.4 0.0408 (n 10023) | 0.0688 (n 171) | 0.0523 (n 74); 0.4-0.8 0.0442 (n 11893) | 0.0641 (n 272) | 0.0518 (n 93); 0.8-1.2 0.0483 (n 7124) | 0.0598 (n 187) | 0.0436 (n 84)
+     regression: GC per 10 points +0.013 (-0.053 to +0.076); log2 genome size -0.054 (-0.159 to +0.060); log2 denominator +0.075 (+0.030 to +0.121); 60 up +0.316 (+0.137 to +0.453); 50-60 +0.536 (+0.418 to +0.644); 40-50 +0.346 (+0.198 to +0.512)
+     with order fixed effects (orders 929, with both 60+ and other pairs 43): GC per 10 points -0.019 (-0.058 to +0.023); log2 genome size -0.134 (-0.195 to -0.069); log2 denominator +0.069 (+0.039 to +0.094); 60 up -0.059 (-0.199 to +0.090); 50-60 +0.099 (+0.021 to +0.170); 40-50 +0.125 (+0.072 to +0.175)
+  B) clean pairs, codeml dN/dS | pairs 13172
+     median by class: <20 0.0377 (n 91); 20-40 0.0395 (n 12817); 40-50 0.0609 (n 141); 50-60 0.0451 (n 48); 60+ 0.0456 (n 75)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.0358 (n 3868) | 0.0643 (n 9) | 0.0650 (n 16); 0.2-0.4 0.0384 (n 4086) | 0.0553 (n 14) | 0.0476 (n 24); 0.4-0.8 0.0418 (n 3467) | 0.0413 (n 14) | 0.0402 (n 19); 0.8-1.2 0.0476 (n 1396) | 0.0407 (n 11) | 0.0406 (n 16)
+     regression: GC per 10 points +0.015 (-0.066 to +0.104); log2 genome size -0.006 (-0.179 to +0.115); log2 denominator +0.112 (+0.072 to +0.159); 60 up +0.247 (-0.007 to +0.477); 50-60 +0.279 (+0.062 to +0.497); 40-50 +0.675 (+0.329 to +0.876)
+     with order fixed effects (orders 178, with both 60+ and other pairs 7): GC per 10 points +0.018 (-0.076 to +0.113); log2 genome size -0.134 (-0.226 to -0.032); log2 denominator +0.144 (+0.111 to +0.177); 60 up -0.022 (-0.298 to +0.339); 50-60 -0.004 (-0.252 to +0.194); 40-50 +0.327 (-0.048 to +0.700)
+  C) all pairs with both genomes in one class, dN / d4 of low bias genes | pairs 42839
+     median by class: <20 0.0294 (n 134); 20-40 0.0438 (n 39742); 40-50 0.0744 (n 1801); 50-60 0.0827 (n 760); 60+ 0.0745 (n 402)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.0397 (n 6777) | 0.0868 (n 99) | 0.0823 (n 62); 0.2-0.4 0.0385 (n 11014) | 0.0841 (n 158) | 0.0788 (n 98); 0.4-0.8 0.0458 (n 13160) | 0.0783 (n 279) | 0.0709 (n 125); 0.8-1.2 0.0520 (n 8791) | 0.0852 (n 224) | 0.0703 (n 117)
+     regression: GC per 10 points +0.302 (+0.195 to +0.392); log2 genome size -0.298 (-0.470 to -0.115); log2 denominator +0.147 (+0.087 to +0.211); 60 up +0.743 (+0.552 to +0.930); 50-60 +0.830 (+0.651 to +1.014); 40-50 +0.666 (+0.385 to +0.979)
+     with order fixed effects (orders 993, with both 60+ and other pairs 50): GC per 10 points +0.326 (+0.218 to +0.425); log2 genome size -0.517 (-0.715 to -0.231); log2 denominator +0.108 (+0.076 to +0.144); 60 up +0.045 (-0.176 to +0.319); 50-60 +0.165 (+0.034 to +0.325); 40-50 +0.311 (+0.080 to +0.553)
+  D) clean pairs, dN / d4 of low bias genes | pairs 13763
+     median by class: <20 0.0274 (n 88); 20-40 0.0329 (n 13358); 40-50 0.1077 (n 175); 50-60 0.0571 (n 59); 60+ 0.0626 (n 83)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.0350 (n 3244) | 0.0733 (n 12) | 0.0631 (n 24); 0.2-0.4 0.0301 (n 4538) | 0.0601 (n 16) | 0.0610 (n 29); 0.4-0.8 0.0342 (n 3825) | 0.0539 (n 20) | 0.0683 (n 22); 0.8-1.2 0.0347 (n 1751) | 0.0518 (n 11) | 0.0565 (n 8)
+     regression: GC per 10 points +0.317 (+0.184 to +0.451); log2 genome size -0.355 (-0.699 to -0.105); log2 denominator +0.047 (-0.009 to +0.116); 60 up +0.932 (+0.544 to +1.222); 50-60 +0.911 (+0.516 to +1.303); 40-50 +1.591 (+0.764 to +1.941)
+     with order fixed effects (orders 182, with both 60+ and other pairs 9): GC per 10 points +0.379 (+0.228 to +0.519); log2 genome size -0.719 (-0.960 to -0.366); log2 denominator +0.078 (+0.037 to +0.124); 60 up +0.112 (-0.471 to +0.766); 50-60 +0.240 (-0.046 to +0.549); 40-50 +1.160 (+0.121 to +1.622)
+  E) clean pairs, dN / d4 of low bias genes, codon bias S as covariate | pairs 13763
+     median by class: <20 0.0274 (n 88); 20-40 0.0329 (n 13358); 40-50 0.1077 (n 175); 50-60 0.0571 (n 59); 60+ 0.0626 (n 83)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.0350 (n 3244) | 0.0733 (n 12) | 0.0631 (n 24); 0.2-0.4 0.0301 (n 4538) | 0.0601 (n 16) | 0.0610 (n 29); 0.4-0.8 0.0342 (n 3825) | 0.0539 (n 20) | 0.0683 (n 22); 0.8-1.2 0.0347 (n 1751) | 0.0518 (n 11) | 0.0565 (n 8)
+     regression: GC per 10 points +0.132 (+0.014 to +0.245); log2 genome size -0.255 (-0.513 to -0.036); log2 denominator +0.061 (+0.013 to +0.134); 60 up +0.590 (+0.207 to +0.877); 50-60 +0.628 (+0.310 to +0.924); 40-50 +1.036 (+0.427 to +1.331); codon bias S -0.716 (-1.065 to -0.456)
+     with order fixed effects (orders 182, with both 60+ and other pairs 9): GC per 10 points +0.138 (+0.008 to +0.287); log2 genome size -0.538 (-0.711 to -0.271); log2 denominator +0.091 (+0.051 to +0.138); 60 up -0.004 (-0.455 to +0.731); 50-60 +0.143 (-0.131 to +0.386); 40-50 +0.863 (+0.135 to +1.143); codon bias S -0.586 (-0.885 to -0.347)
+
+==== gene set ribo
+  A) all pairs, class by mean temperature, codeml dN/dS (as before) | pairs 38177
+     median by class: <20 0.0469 (n 193); 20-40 0.0453 (n 34352); 40-50 0.0541 (n 2520); 50-60 0.0597 (n 799); 60+ 0.0420 (n 313)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.0431 (n 8660) | 0.0662 (n 109) | 0.0606 (n 59); 0.2-0.4 0.0439 (n 9769) | 0.0668 (n 199) | 0.0457 (n 75); 0.4-0.8 0.0464 (n 10457) | 0.0609 (n 295) | 0.0427 (n 95); 0.8-1.2 0.0476 (n 5465) | 0.0537 (n 196) | 0.0353 (n 84)
+     regression: GC per 10 points -0.031 (-0.077 to +0.013); log2 genome size +0.000 (-0.065 to +0.065); log2 denominator +0.042 (+0.013 to +0.071); 60 up -0.003 (-0.183 to +0.148); 50-60 +0.338 (+0.204 to +0.448); 40-50 +0.225 (+0.034 to +0.352)
+     with order fixed effects (orders 954, with both 60+ and other pairs 46): GC per 10 points -0.092 (-0.131 to -0.046); log2 genome size +0.055 (-0.017 to +0.109); log2 denominator +0.063 (+0.039 to +0.088); 60 up -0.234 (-0.370 to -0.028); 50-60 +0.006 (-0.089 to +0.112); 40-50 +0.094 (+0.032 to +0.151)
+  B) clean pairs, codeml dN/dS | pairs 9641
+     median by class: <20 0.0414 (n 57); 20-40 0.0453 (n 9327); 40-50 0.0498 (n 131); 50-60 0.0431 (n 52); 60+ 0.0326 (n 74)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.0435 (n 3701) | 0.0458 (n 14) | 0.0468 (n 19); 0.2-0.4 0.0441 (n 3047) | 0.0353 (n 11) | 0.0324 (n 24); 0.4-0.8 0.0481 (n 1980) | 0.0412 (n 20) | 0.0299 (n 14); 0.8-1.2 0.0502 (n 599) | 0.0472 (n 7) | 0.0319 (n 17)
+     regression: GC per 10 points -0.036 (-0.100 to +0.004); log2 genome size +0.114 (-0.023 to +0.223); log2 denominator +0.099 (+0.052 to +0.144); 60 up -0.265 (-0.486 to +0.022); 50-60 -0.105 (-0.366 to +0.188); 40-50 +0.210 (-0.150 to +0.395)
+     with order fixed effects (orders 186, with both 60+ and other pairs 6): GC per 10 points -0.095 (-0.205 to -0.007); log2 genome size +0.113 (-0.019 to +0.245); log2 denominator +0.125 (+0.087 to +0.165); 60 up -0.353 (-0.586 to -0.230); 50-60 -0.374 (-0.582 to -0.216); 40-50 -0.072 (-0.270 to +0.248)
+  C) all pairs with both genomes in one class, dN / d4 of low bias genes | pairs 42793
+     median by class: <20 0.0139 (n 134); 20-40 0.0254 (n 39696); 40-50 0.0546 (n 1801); 50-60 0.0668 (n 760); 60+ 0.0556 (n 402)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.0214 (n 6756) | 0.0676 (n 99) | 0.0623 (n 62); 0.2-0.4 0.0209 (n 10991) | 0.0687 (n 158) | 0.0586 (n 98); 0.4-0.8 0.0273 (n 13158) | 0.0623 (n 279) | 0.0518 (n 125); 0.8-1.2 0.0328 (n 8791) | 0.0707 (n 224) | 0.0529 (n 117)
+     regression: GC per 10 points +0.365 (+0.225 to +0.492); log2 genome size -0.259 (-0.510 to -0.021); log2 denominator +0.256 (+0.173 to +0.345); 60 up +1.214 (+0.932 to +1.468); 50-60 +1.340 (+1.121 to +1.559); 40-50 +1.060 (+0.651 to +1.477)
+     with order fixed effects (orders 993, with both 60+ and other pairs 50): GC per 10 points +0.359 (+0.216 to +0.494); log2 genome size -0.509 (-0.796 to -0.085); log2 denominator +0.199 (+0.155 to +0.242); 60 up +0.154 (-0.102 to +0.467); 50-60 +0.317 (+0.137 to +0.531); 40-50 +0.474 (+0.136 to +0.858)
+  D) clean pairs, dN / d4 of low bias genes | pairs 13725
+     median by class: <20 0.0128 (n 88); 20-40 0.0174 (n 13320); 40-50 0.0715 (n 175); 50-60 0.0381 (n 59); 60+ 0.0453 (n 83)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.0184 (n 3227) | 0.0654 (n 12) | 0.0387 (n 24); 0.2-0.4 0.0155 (n 4519) | 0.0368 (n 16) | 0.0453 (n 29); 0.4-0.8 0.0184 (n 3823) | 0.0324 (n 20) | 0.0480 (n 22); 0.8-1.2 0.0194 (n 1751) | 0.0353 (n 11) | 0.0377 (n 8)
+     regression: GC per 10 points +0.364 (+0.210 to +0.544); log2 genome size -0.199 (-0.680 to +0.115); log2 denominator +0.131 (+0.032 to +0.236); 60 up +1.466 (+0.947 to +2.002); 50-60 +1.417 (+0.819 to +2.026); 40-50 +2.340 (+1.101 to +3.121)
+     with order fixed effects (orders 182, with both 60+ and other pairs 9): GC per 10 points +0.423 (+0.206 to +0.601); log2 genome size -0.699 (-1.085 to -0.162); log2 denominator +0.166 (+0.103 to +0.238); 60 up +0.106 (-0.325 to +1.207); 50-60 +0.293 (-0.034 to +1.016); 40-50 +1.714 (+0.328 to +2.443)
+  E) clean pairs, dN / d4 of low bias genes, codon bias S as covariate | pairs 13725
+     median by class: <20 0.0128 (n 88); 20-40 0.0174 (n 13320); 40-50 0.0715 (n 175); 50-60 0.0381 (n 59); 60+ 0.0453 (n 83)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.0184 (n 3227) | 0.0654 (n 12) | 0.0387 (n 24); 0.2-0.4 0.0155 (n 4519) | 0.0368 (n 16) | 0.0453 (n 29); 0.4-0.8 0.0184 (n 3823) | 0.0324 (n 20) | 0.0480 (n 22); 0.8-1.2 0.0194 (n 1751) | 0.0353 (n 11) | 0.0377 (n 8)
+     regression: GC per 10 points +0.112 (-0.058 to +0.273); log2 genome size -0.062 (-0.445 to +0.195); log2 denominator +0.151 (+0.076 to +0.252); 60 up +1.002 (+0.473 to +1.397); 50-60 +1.032 (+0.550 to +1.500); 40-50 +1.585 (+0.715 to +2.202); codon bias S -0.974 (-1.438 to -0.577)
+     with order fixed effects (orders 182, with both 60+ and other pairs 9): GC per 10 points +0.085 (-0.086 to +0.282); log2 genome size -0.445 (-0.736 to -0.089); log2 denominator +0.185 (+0.125 to +0.265); 60 up -0.057 (-0.521 to +1.229); 50-60 +0.156 (-0.225 to +0.604); 40-50 +1.297 (+0.223 to +1.808); codon bias S -0.823 (-1.234 to -0.469)
+
+==== gene set all
+  A) all pairs, class by mean temperature, codeml dN/dS (as before) | pairs 33626
+     median by class: <20 0.0534 (n 216); 20-40 0.0585 (n 30642); 40-50 0.0780 (n 1827); 50-60 0.0924 (n 655); 60+ 0.0843 (n 286)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.0773 (n 2706) | 0.1168 (n 69) | 0.1163 (n 41); 0.2-0.4 0.0591 (n 9314) | 0.1036 (n 166) | 0.0871 (n 75); 0.4-0.8 0.0563 (n 11256) | 0.0864 (n 236) | 0.0761 (n 102); 0.8-1.2 0.0568 (n 7365) | 0.0795 (n 184) | 0.0655 (n 68)
+     regression: GC per 10 points -0.024 (-0.106 to +0.042); log2 genome size -0.009 (-0.102 to +0.080); log2 denominator -0.154 (-0.198 to -0.116); 60 up +0.467 (+0.332 to +0.603); 50-60 +0.591 (+0.489 to +0.700); 40-50 +0.366 (+0.215 to +0.508)
+     with order fixed effects (orders 882, with both 60+ and other pairs 43): GC per 10 points -0.049 (-0.092 to -0.003); log2 genome size -0.135 (-0.196 to -0.056); log2 denominator -0.132 (-0.156 to -0.107); 60 up +0.021 (-0.119 to +0.192); 50-60 +0.094 (+0.006 to +0.164); 40-50 +0.089 (+0.026 to +0.158)
+  B) clean pairs, codeml dN/dS | pairs 12010
+     median by class: <20 0.0522 (n 79); 20-40 0.0550 (n 11675); 40-50 0.0859 (n 138); 50-60 0.0784 (n 45); 60+ 0.0814 (n 73)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.0697 (n 1160) | 0.1017 (n 6) | 0.1120 (n 11); 0.2-0.4 0.0556 (n 4221) | 0.0961 (n 17) | 0.0876 (n 24); 0.4-0.8 0.0524 (n 4199) | 0.0611 (n 11) | 0.0706 (n 24); 0.8-1.2 0.0529 (n 2094) | 0.0675 (n 11) | 0.0638 (n 14)
+     regression: GC per 10 points -0.040 (-0.136 to +0.056); log2 genome size +0.037 (-0.119 to +0.173); log2 denominator -0.143 (-0.195 to -0.089); 60 up +0.511 (+0.301 to +0.715); 50-60 +0.488 (+0.317 to +0.608); 40-50 +0.581 (+0.275 to +0.767)
+     with order fixed effects (orders 163, with both 60+ and other pairs 7): GC per 10 points -0.054 (-0.130 to +0.031); log2 genome size -0.146 (-0.263 to -0.057); log2 denominator -0.097 (-0.130 to -0.055); 60 up +0.149 (-0.040 to +0.417); 50-60 +0.140 (-0.064 to +0.226); 40-50 +0.257 (-0.155 to +0.717)
+  C) all pairs with both genomes in one class, dN / d4 of low bias genes | pairs 42840
+     median by class: <20 0.0705 (n 134); 20-40 0.0909 (n 39743); 40-50 0.1160 (n 1801); 50-60 0.1267 (n 760); 60+ 0.1231 (n 402)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.1007 (n 6777) | 0.1426 (n 99) | 0.1412 (n 62); 0.2-0.4 0.0873 (n 11015) | 0.1377 (n 158) | 0.1300 (n 98); 0.4-0.8 0.0885 (n 13160) | 0.1212 (n 279) | 0.1170 (n 125); 0.8-1.2 0.0908 (n 8791) | 0.1223 (n 224) | 0.1066 (n 117)
+     regression: GC per 10 points +0.217 (+0.146 to +0.280); log2 genome size -0.084 (-0.189 to +0.014); log2 denominator -0.018 (-0.054 to +0.014); 60 up +0.484 (+0.355 to +0.610); 50-60 +0.511 (+0.388 to +0.603); 40-50 +0.436 (+0.251 to +0.605)
+     with order fixed effects (orders 993, with both 60+ and other pairs 50): GC per 10 points +0.271 (+0.211 to +0.338); log2 genome size -0.234 (-0.343 to -0.087); log2 denominator -0.010 (-0.033 to +0.015); 60 up +0.054 (-0.110 to +0.226); 50-60 +0.081 (-0.012 to +0.181); 40-50 +0.195 (+0.055 to +0.355)
+  D) clean pairs, dN / d4 of low bias genes | pairs 13764
+     median by class: <20 0.0701 (n 88); 20-40 0.0833 (n 13359); 40-50 0.1430 (n 175); 50-60 0.1112 (n 59); 60+ 0.1261 (n 83)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.0986 (n 3244) | 0.1265 (n 12) | 0.1395 (n 24); 0.2-0.4 0.0791 (n 4539) | 0.1103 (n 16) | 0.1246 (n 29); 0.4-0.8 0.0769 (n 3825) | 0.1045 (n 20) | 0.1110 (n 22); 0.8-1.2 0.0733 (n 1751) | 0.0845 (n 11) | 0.0890 (n 8)
+     regression: GC per 10 points +0.214 (+0.136 to +0.305); log2 genome size -0.083 (-0.309 to +0.080); log2 denominator -0.085 (-0.124 to -0.044); 60 up +0.623 (+0.383 to +0.815); 50-60 +0.540 (+0.328 to +0.745); 40-50 +0.972 (+0.482 to +1.231)
+     with order fixed effects (orders 182, with both 60+ and other pairs 9): GC per 10 points +0.286 (+0.181 to +0.394); log2 genome size -0.355 (-0.509 to -0.134); log2 denominator -0.044 (-0.072 to -0.014); 60 up +0.060 (-0.268 to +0.411); 50-60 +0.087 (-0.128 to +0.280); 40-50 +0.626 (+0.039 to +0.914)
+  E) clean pairs, dN / d4 of low bias genes, codon bias S as covariate | pairs 13764
+     median by class: <20 0.0701 (n 88); 20-40 0.0833 (n 13359); 40-50 0.1430 (n 175); 50-60 0.1112 (n 59); 60+ 0.1261 (n 83)
+     by denominator band (20-40 | 50-60 | 60+): 0.1-0.2 0.0986 (n 3244) | 0.1265 (n 12) | 0.1395 (n 24); 0.2-0.4 0.0791 (n 4539) | 0.1103 (n 16) | 0.1246 (n 29); 0.4-0.8 0.0769 (n 3825) | 0.1045 (n 20) | 0.1110 (n 22); 0.8-1.2 0.0733 (n 1751) | 0.0845 (n 11) | 0.0890 (n 8)
+     regression: GC per 10 points +0.120 (+0.031 to +0.205); log2 genome size -0.032 (-0.221 to +0.108); log2 denominator -0.078 (-0.115 to -0.019); 60 up +0.450 (+0.230 to +0.607); 50-60 +0.396 (+0.182 to +0.580); 40-50 +0.690 (+0.281 to +0.908); codon bias S -0.362 (-0.535 to -0.246)
+     with order fixed effects (orders 182, with both 60+ and other pairs 9): GC per 10 points +0.153 (+0.065 to +0.260); log2 genome size -0.255 (-0.390 to -0.088); log2 denominator -0.037 (-0.062 to -0.000); 60 up -0.004 (-0.286 to +0.479); 50-60 +0.033 (-0.161 to +0.271); 40-50 +0.462 (+0.018 to +0.670); codon bias S -0.324 (-0.523 to -0.158)
+
+==== diagnostics, clean pairs with d4 of low bias genes in 0.1 to 1.2 (medians by class)
+  codon bias S                           <20 0.6854 (n 88); 20-40 0.4927 (n 13359); 40-50 0.0062 (n 175); 50-60 0.2087 (n 59); 60+ 0.0580 (n 83)
+  d4 ribosomal / d4 low bias             <20 0.1992 (n 88); 20-40 0.2735 (n 13359); 40-50 0.8098 (n 175); 50-60 0.6406 (n 59); 60+ 0.7772 (n 83)
+  d4 high bias / d4 low bias             <20 0.8439 (n 88); 20-40 0.8079 (n 13359); 40-50 0.9840 (n 172); 50-60 0.9718 (n 59); 60+ 0.9719 (n 83)
+  d4 core / d4 low bias                  <20 0.5042 (n 88); 20-40 0.5224 (n 13359); 40-50 0.8916 (n 175); 50-60 0.7841 (n 59); 60+ 0.8518 (n 83)
+  codeml dS core / d4 low bias           <20 0.7266 (n 88); 20-40 0.8496 (n 13359); 40-50 1.5192 (n 175); 50-60 1.1766 (n 59); 60+ 1.3492 (n 83)
+  codeml dS ribo / d4 low bias           <20 0.2868 (n 88); 20-40 0.4274 (n 13359); 40-50 1.3627 (n 175); 50-60 1.0324 (n 59); 60+ 1.1585 (n 83)
+  dN ribo / dN core                      <20 0.4642 (n 88); 20-40 0.5462 (n 13358); 40-50 0.7039 (n 175); 50-60 0.6790 (n 59); 60+ 0.6853 (n 83)
+  GC at fourfold sites, low bias genes   <20 0.4837 (n 88); 20-40 0.8479 (n 13359); 40-50 0.2193 (n 175); 50-60 0.6089 (n 59); 60+ 0.6719 (n 83)
+  genome size Mb                         <20 4.1574 (n 88); 20-40 4.6320 (n 13359); 40-50 1.3000 (n 175); 50-60 2.8036 (n 59); 60+ 2.3745 (n 83)
+  same for all pairs with both genomes in one class:
+  codon bias S                           <20 0.6941 (n 134); 20-40 0.3564 (n 39743); 40-50 0.0748 (n 1801); 50-60 -0.0584 (n 760); 60+ -0.0631 (n 402)
+  d4 ribosomal / d4 low bias             <20 0.1983 (n 134); 20-40 0.3881 (n 39743); 40-50 0.6593 (n 1801); 50-60 0.7764 (n 760); 60+ 0.8150 (n 402)
+  codeml dS core / d4 low bias           <20 0.7370 (n 134); 20-40 0.9972 (n 39743); 40-50 1.2527 (n 1801); 50-60 1.2845 (n 760); 60+ 1.4203 (n 402)

@@ -1,0 +1,19 @@
+proteins 12096, families with at least 4 + 4: 756
+quantity        hot      meso   difference per family, median [95% interval], share positive
+L           176.062   178.500   -0.312 [-1.000, +0.000]  46%
+conf         88.726    87.625   +0.626 [+0.470, +0.861]  62%
+I_seq       193.196   185.245   +7.639 [+6.199, +8.660]  69%
+I_shuf      -43.977   -39.874   -5.152 [-6.268, -4.146]  34%
+I_str       235.293   221.769   +11.569 [+10.317, +13.177]  75%
+nll_wt        0.452     0.468   -0.016 [-0.017, -0.013]  28%
+h             5.772     5.707   +0.057 [+0.046, +0.070]  66%
+v            11.748    11.753   +0.006 [-0.054, +0.073]  50%
+acc           0.352     0.334   +0.016 [+0.014, +0.018]  75%
+acc_shuf      0.100     0.098   +0.001 [+0.000, +0.003]  54%
+ogt          62.969    34.487   +28.587 [+28.400, +28.738]  100%
+substitutions between sequences of the same class, scored in the first sequence
+  hot   log ratio seen / proposed against score: slope 0.251 (all bins), 0.258 (score <= 0), quadratic term 0.0019
+  hot   seen 3868294  mean score seen -3.729, proposed -5.431, variance proposed 10.962  tilt k 0.243  1/k 4.117  bits per substituted site 0.256
+  meso  log ratio seen / proposed against score: slope 0.240 (all bins), 0.245 (score <= 0), quadratic term 0.0019
+  meso  seen 4007500  mean score seen -3.741, proposed -5.416, variance proposed 11.136  tilt k 0.233  1/k 4.294  bits per substituted site 0.242
+  tilt per family: hot 0.262 meso 0.251, difference +0.010 [+0.008, +0.014], 64% positive (756 families)

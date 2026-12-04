@@ -1,0 +1,6 @@
+header check (COG0290): 3091 sequences, 0 with a temperature that differs from the table at one decimal
+warm                 6693 genomes,  88 phyla,  868 orders, mean 35.40 C (32.95 to 37.94)
+cool                 1122 genomes,  22 phyla,  142 orders, mean 25.49 C (20.00 to 27.04)
+between             10240 genomes,  63 phyla,  782 orders, mean 30.23 C (27.05 to 32.94)
+above_40_below_50       0 genomes,   0 phyla,    0 orders
+phyla with both classes 22, orders with both 99; in these phyla: warm 4346 genomes of 533 orders, cool 1122 genomes of 142 orders

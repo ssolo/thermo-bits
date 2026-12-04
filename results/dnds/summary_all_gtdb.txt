@@ -1,0 +1,145 @@
+400
+0
+    400  COMPLETED 
+pairs 132130 with amino acid counts 132252
+pairs with covariates 132130
+pairs with both temperatures 61235 by class [('below 20', 243), ('20-40', 53534), ('40-50', 5203), ('50-60', 1623), ('60-70', 513), ('70 up', 119)]
+
+==== set all pairs with estimate 132130
+dS shares: <0.03 0.000, 0.03-0.1 0.002, 0.1-0.3 0.114, 0.3-1.2 0.392, 1.2-3 0.273, >=3 0.220
+median omega, dS 0.1 to 1.2, by temperature class: below 20 0.0536 (181); 20-40 0.0585 (30695); 40-50 0.0782 (1815); 50-60 0.0925 (655); 60-70 0.0848 (230); 70 up 0.0834 (50)
+same, genome size 1.5 to 3.5 Mb: below 20 0.0471 (19); 20-40 0.0598 (10221); 40-50 0.0753 (1110); 50-60 0.0932 (488); 60-70 0.0804 (188); 70 up 0.0785 (44)
+time dependence, median omega by dS band (mesophile 20-40 | 50-60 | 60 up):
+  dS 0.005-0.020: NA (0) | NA (0) | NA (0)
+  dS 0.020-0.050: 0.1885 (5) | NA (0) | NA (0)
+  dS 0.050-0.100: 0.1573 (112) | 0.2014 (2) | 0.2462 (1)
+  dS 0.100-0.200: 0.0773 (2707) | 0.1176 (67) | 0.1163 (41)
+  dS 0.200-0.400: 0.0591 (9328) | 0.1040 (166) | 0.0871 (73)
+  dS 0.400-0.800: 0.0563 (11277) | 0.0862 (238) | 0.0761 (99)
+  dS 0.800-1.200: 0.0568 (7382) | 0.0795 (184) | 0.0655 (67)
+  dS 1.200-2.000: 0.0552 (8462) | 0.0696 (238) | 0.0592 (105)
+by GC class, dS window (mesophile | 60 up): GC 0-40 0.0522 (4477) | 0.0746 (69); GC 40-55 0.0665 (8797) | 0.1083 (97); GC 55-65 0.0592 (8761) | 0.0758 (71); GC 65-100 0.0543 (8660) | 0.0618 (43)
+by genome size, dS window, mesophiles: 0.0-1.0 Mb 0.0673 (534); 1.0-1.5 Mb 0.0585 (668); 1.5-2.0 Mb 0.0604 (1497); 2.0-3.0 Mb 0.0595 (5572); 3.0-4.0 Mb 0.0590 (6587); 4.0-5.5 Mb 0.0570 (8153); 5.5-99.0 Mb 0.0581 (7684)
+dN and dS against tree distance, pairs with tree distance 0.05 to 0.2 and dS 0.1 to 1.2: median dN/tree, dS/tree
+  20-40: dN/tree 1.438, dS/tree 14.60, tree 0.060 (174)
+  40-50: dN/tree 1.316, dS/tree 12.53, tree 0.065 (166)
+  50-60: dN/tree 1.384, dS/tree 12.02, tree 0.066 (80)
+  60-70: dN/tree 1.529, dS/tree 12.60, tree 0.066 (20)
+regression of log2 omega (n 33445, R2 0.149, CI by resampling GTDB orders): GC per 10 points -0.025 (-0.092 to +0.044); log2 genome size -0.008 (-0.093 to +0.084); log2 dS -0.153 (-0.203 to -0.115); thermophile 60 up +0.474 (+0.332 to +0.598); 50-60 +0.592 (+0.497 to +0.689); 40-50 +0.367 (+0.224 to +0.508)
+same with GTDB order fixed effects (orders 882, with both thermophile and other pairs 41): GC per 10 points -0.049 (-0.087 to -0.003); log2 genome size -0.136 (-0.196 to -0.064); log2 dS -0.132 (-0.165 to -0.109); thermophile 60 up +0.022 (-0.126 to +0.182); 50-60 +0.095 (-0.001 to +0.179); 40-50 +0.089 (+0.033 to +0.173)
+
+==== set core pairs with estimate 132091
+dS shares: <0.03 0.000, 0.03-0.1 0.019, 0.1-0.3 0.177, 0.3-1.2 0.444, 1.2-3 0.227, >=3 0.132
+median omega, dS 0.1 to 1.2, by temperature class: below 20 0.0406 (223); 20-40 0.0429 (36678); 40-50 0.0569 (2219); 50-60 0.0650 (720); 60-70 0.0526 (237); 70 up 0.0473 (59)
+same, genome size 1.5 to 3.5 Mb: below 20 0.0364 (29); 20-40 0.0432 (12863); 40-50 0.0540 (1403); 50-60 0.0657 (543); 60-70 0.0514 (195); 70 up 0.0449 (53)
+time dependence, median omega by dS band (mesophile 20-40 | 50-60 | 60 up):
+  dS 0.005-0.020: NA (0) | NA (0) | NA (0)
+  dS 0.020-0.050: 0.0404 (86) | NA (0) | 0.2783 (1)
+  dS 0.050-0.100: 0.0385 (1712) | 0.1062 (18) | 0.0900 (8)
+  dS 0.100-0.200: 0.0380 (7586) | 0.0773 (93) | 0.0767 (50)
+  dS 0.200-0.400: 0.0408 (10048) | 0.0688 (171) | 0.0529 (72)
+  dS 0.400-0.800: 0.0442 (11913) | 0.0638 (274) | 0.0526 (90)
+  dS 0.800-1.200: 0.0483 (7129) | 0.0600 (182) | 0.0433 (84)
+  dS 1.200-2.000: 0.0478 (6845) | 0.0537 (248) | 0.0444 (99)
+by GC class, dS window (mesophile | 60 up): GC 0-40 0.0378 (5772) | 0.0477 (70); GC 40-55 0.0463 (10342) | 0.0720 (100); GC 55-65 0.0447 (10204) | 0.0507 (78); GC 65-100 0.0414 (10360) | 0.0398 (48)
+by genome size, dS window, mesophiles: 0.0-1.0 Mb 0.0558 (669); 1.0-1.5 Mb 0.0462 (853); 1.5-2.0 Mb 0.0436 (1834); 2.0-3.0 Mb 0.0429 (6903); 3.0-4.0 Mb 0.0433 (8679); 4.0-5.5 Mb 0.0422 (9936); 5.5-99.0 Mb 0.0422 (7804)
+dN and dS against tree distance, pairs with tree distance 0.05 to 0.2 and dS 0.1 to 1.2: median dN/tree, dS/tree
+  20-40: dN/tree 1.251, dS/tree 17.31, tree 0.057 (484)
+  40-50: dN/tree 1.157, dS/tree 14.13, tree 0.063 (243)
+  50-60: dN/tree 1.217, dS/tree 12.75, tree 0.062 (94)
+  60-70: dN/tree 1.199, dS/tree 12.71, tree 0.066 (20)
+regression of log2 omega (n 39913, R2 0.081, CI by resampling GTDB orders): GC per 10 points +0.012 (-0.062 to +0.078); log2 genome size -0.053 (-0.152 to +0.038); log2 dS +0.076 (+0.025 to +0.118); thermophile 60 up +0.325 (+0.155 to +0.471); 50-60 +0.538 (+0.409 to +0.679); 40-50 +0.347 (+0.185 to +0.488)
+same with GTDB order fixed effects (orders 929, with both thermophile and other pairs 41): GC per 10 points -0.019 (-0.061 to +0.027); log2 genome size -0.135 (-0.202 to -0.067); log2 dS +0.069 (+0.038 to +0.094); thermophile 60 up -0.059 (-0.210 to +0.112); 50-60 +0.104 (+0.006 to +0.196); 40-50 +0.127 (+0.070 to +0.188)
+
+==== set ribo pairs with estimate 130534
+dS shares: <0.03 0.012, 0.03-0.1 0.093, 0.1-0.3 0.222, 0.3-1.2 0.425, 1.2-3 0.157, >=3 0.093
+median omega, dS 0.1 to 1.2, by temperature class: below 20 0.0460 (168); 20-40 0.0453 (34397); 40-50 0.0541 (2510); 50-60 0.0597 (794); 60-70 0.0450 (244); 70 up 0.0331 (64)
+same, genome size 1.5 to 3.5 Mb: below 20 0.0447 (33); 20-40 0.0451 (12617); 40-50 0.0519 (1586); 50-60 0.0606 (611); 60-70 0.0429 (204); 70 up 0.0314 (58)
+time dependence, median omega by dS band (mesophile 20-40 | 50-60 | 60 up):
+  dS 0.005-0.020: 0.0441 (435) | NA (0) | NA (0)
+  dS 0.020-0.050: 0.0395 (3095) | 0.0498 (5) | 0.0893 (3)
+  dS 0.050-0.100: 0.0428 (5839) | 0.0839 (38) | 0.0671 (13)
+  dS 0.100-0.200: 0.0431 (8676) | 0.0664 (108) | 0.0606 (59)
+  dS 0.200-0.400: 0.0439 (9779) | 0.0668 (200) | 0.0472 (72)
+  dS 0.400-0.800: 0.0464 (10473) | 0.0611 (292) | 0.0428 (93)
+  dS 0.800-1.200: 0.0476 (5468) | 0.0536 (194) | 0.0353 (84)
+  dS 1.200-2.000: 0.0465 (4569) | 0.0514 (233) | 0.0348 (105)
+by GC class, dS window (mesophile | 60 up): GC 0-40 0.0446 (5840) | 0.0391 (73); GC 40-55 0.0483 (9803) | 0.0579 (99); GC 55-65 0.0444 (9280) | 0.0429 (83); GC 65-100 0.0440 (9474) | 0.0305 (53)
+by genome size, dS window, mesophiles: 0.0-1.0 Mb 0.0518 (857); 1.0-1.5 Mb 0.0473 (1006); 1.5-2.0 Mb 0.0461 (1726); 2.0-3.0 Mb 0.0450 (6512); 3.0-4.0 Mb 0.0447 (9102); 4.0-5.5 Mb 0.0440 (9228); 5.5-99.0 Mb 0.0469 (5966)
+dN and dS against tree distance, pairs with tree distance 0.05 to 0.2 and dS 0.1 to 1.2: median dN/tree, dS/tree
+  20-40: dN/tree 0.897, dS/tree 15.08, tree 0.061 (2152)
+  40-50: dN/tree 0.915, dS/tree 13.34, tree 0.064 (452)
+  50-60: dN/tree 1.087, dS/tree 14.01, tree 0.062 (133)
+  60-70: dN/tree 1.124, dS/tree 12.66, tree 0.062 (18)
+regression of log2 omega (n 38009, R2 0.031, CI by resampling GTDB orders): GC per 10 points -0.030 (-0.073 to +0.011); log2 genome size -0.000 (-0.060 to +0.064); log2 dS +0.042 (+0.010 to +0.071); thermophile 60 up +0.009 (-0.146 to +0.184); 50-60 +0.340 (+0.201 to +0.461); 40-50 +0.226 (+0.044 to +0.370)
+same with GTDB order fixed effects (orders 954, with both thermophile and other pairs 44): GC per 10 points -0.091 (-0.129 to -0.051); log2 genome size +0.053 (-0.018 to +0.108); log2 dS +0.063 (+0.035 to +0.086); thermophile 60 up -0.226 (-0.367 to -0.074); 50-60 +0.009 (-0.098 to +0.123); 40-50 +0.094 (+0.035 to +0.152)
+
+==== ribosomal protein genes against core genes in the same pairs (core dS 0.1 to 1.2)
+  below 20: omega ribo 0.0455, core 0.0412, dS ribo 0.164, core 0.394, dS ribo/core 0.417, dN ribo/core 0.495 (205)
+  20-40: omega ribo 0.0443, core 0.0437, dS ribo 0.251, core 0.446, dS ribo/core 0.585, dN ribo/core 0.582 (34544)
+  40-50: omega ribo 0.0560, core 0.0570, dS ribo 0.388, core 0.572, dS ribo/core 0.752, dN ribo/core 0.702 (2204)
+  50-60: omega ribo 0.0633, core 0.0650, dS ribo 0.429, core 0.519, dS ribo/core 0.839, dN ribo/core 0.793 (720)
+  60-70: omega ribo 0.0468, core 0.0528, dS ribo 0.428, core 0.490, dS ribo/core 0.889, dN ribo/core 0.782 (236)
+  70 up: omega ribo 0.0358, core 0.0473, dS ribo 0.400, core 0.449, dS ribo/core 0.896, dN ribo/core 0.706 (59)
+
+==== amino acid exchanges (all genes): share of differences with BLOSUM62 score above 0, by protein divergence band (20-40 | 50-60 | 60 up)
+  divergence 0.01-0.03: 0.4642 (4956) | 0.5093 (18) | 0.4493 (10)
+  divergence 0.03-0.06: 0.4525 (11594) | 0.4831 (154) | 0.4874 (99)
+  divergence 0.06-0.10: 0.4544 (10230) | 0.4810 (225) | 0.4801 (88)
+  divergence 0.10-0.15: 0.4505 (9013) | 0.4849 (254) | 0.5294 (113)
+  divergence 0.15-0.25: 0.4397 (11625) | 0.4773 (481) | 0.5075 (177)
+  divergence 0.25-0.40: 0.4155 (5769) | 0.4457 (431) | 0.4577 (118)
+exchanges (share of all differences, thermophile vs mesophile pairs, protein divergence 0.03 to 0.25), shares above 0.005 only
+  most enriched in thermophiles: KR 0.0717 vs 0.0308 (log2 +1.22, BLOSUM +2); EK 0.0264 vs 0.0135 (log2 +0.96, BLOSUM +1); ER 0.0073 vs 0.0038 (log2 +0.92, BLOSUM +0); FL 0.0243 vs 0.0142 (log2 +0.78, BLOSUM +0); EG 0.0152 vs 0.0100 (log2 +0.60, BLOSUM -2); HY 0.0090 vs 0.0060 (log2 +0.57, BLOSUM +2); LP 0.0058 vs 0.0039 (log2 +0.57, BLOSUM -3); LS 0.0059 vs 0.0041 (log2 +0.54, BLOSUM -2); GR 0.0091 vs 0.0065 (log2 +0.50, BLOSUM -2); IL 0.0398 vs 0.0289 (log2 +0.46, BLOSUM +2); IM 0.0121 vs 0.0092 (log2 +0.40, BLOSUM +1); QR 0.0208 vs 0.0161 (log2 +0.37, BLOSUM +1)
+  most depleted in thermophiles: AD 0.0046 vs 0.0118 (log2 -1.37, BLOSUM -2); AQ 0.0027 vs 0.0059 (log2 -1.13, BLOSUM -1); AP 0.0093 vs 0.0172 (log2 -0.89, BLOSUM -1); AK 0.0031 vs 0.0054 (log2 -0.79, BLOSUM -1); AG 0.0154 vs 0.0252 (log2 -0.71, BLOSUM +0); AE 0.0133 vs 0.0218 (log2 -0.71, BLOSUM -1); ST 0.0202 vs 0.0330 (log2 -0.71, BLOSUM +1); AS 0.0299 vs 0.0478 (log2 -0.68, BLOSUM +1); LQ 0.0033 vs 0.0051 (log2 -0.62, BLOSUM -2); NT 0.0052 vs 0.0078 (log2 -0.57, BLOSUM +0); KT 0.0050 vs 0.0075 (log2 -0.56, BLOSUM -1); ET 0.0034 vs 0.0050 (log2 -0.55, BLOSUM -1)
+  mean BLOSUM62 score of a difference: thermophile 0.460, mesophile 0.310
+bd/res_m_low_vs_high_n8.tsv
+bd/res_m_low_vs_high_s2_n8.tsv
+bd/res_m_low_vs_high_s_n8.tsv
+bd/res_m_low_vs_mid_n8.tsv
+bd/res_m_low_vs_vhigh_n8.tsv
+bd/res_t_low_vs_high_n4.tsv
+bd/res_t_low_vs_high_n6.tsv
+bd/res_tm_any_n4.tsv
+bd/res_tm_any_n6.tsv
+bd/res_tm_any_n8.tsv
+bd/res_tm_hi_n4.tsv
+bd/res_tm_hi_n6.tsv
+bd/res_tm_lo_n4.tsv
+bd/res_tm_lo_n6.tsv
+bd/res_tr_b1_n8.tsv
+bd/res_tr_b2_n8.tsv
+bd/res_tr_b4_n8.tsv
+bd/res_tr_b5_n8.tsv
+bd/res_tr_b6_n8.tsv
+bd/res_trs_b1_n8.tsv
+bd/res_trs_b2_n8.tsv
+bd/res_trs_b4_n8.tsv
+bd/res_trs_b5_n8.tsv
+bd/res_trs_b6_n8.tsv
+m_low_vs_high_n8                   fam  637 L  124 | KL   -1.8 ( -2.5 to  -0.9)  41% | Hdrop   +0.5 ( -0.7 to  +1.2) | per res -0.016 | ogt 31.6 33.0 ctl   +0.0 ( -0.0 to  +0.0)
+m_low_vs_high_s2_n8                fam  133 L  117 | KL   -2.6 ( -4.6 to  -1.0)  38% | Hdrop   -1.0 ( -2.3 to  +1.2) | per res -0.025 | ogt 30.9 32.2 ctl   -0.0 ( -0.1 to  +0.0)
+m_low_vs_high_s_n8                 fam   55 L  127 | KL   -1.0 ( -5.3 to  +1.6)  44% | Hdrop   -1.7 ( -5.0 to  +0.4) | per res -0.005 | ogt 33.0 33.8 ctl   +0.0 ( -0.1 to  +0.0)
+m_low_vs_mid_n8                    fam  772 L  123 | KL   -0.8 ( -1.2 to  -0.3)  43% | Hdrop   -0.6 ( -1.0 to  -0.0) | per res -0.007 | ogt 31.8 32.2 ctl   +0.0 ( -0.0 to  +0.0)
+m_low_vs_vhigh_n8                  fam    6 L  110 | KL   -7.7 (-11.7 to  +7.6)  33% | Hdrop   -0.1 (-10.0 to  +9.9) | per res -0.061 | ogt 30.8 32.1 ctl   +0.0 ( -0.1 to  +0.3)
+t_low_vs_high_n4                   fam  506 L  144 | KL   -1.6 ( -2.1 to  -0.8)  40% | Hdrop   -0.1 ( -0.7 to  +0.4) | per res -0.012 | ogt 65.3 63.7 ctl   +0.0 ( -0.0 to  +0.1)
+t_low_vs_high_n6                   fam  435 L  141 | KL   -1.3 ( -2.2 to  -0.5)  42% | Hdrop   +0.3 ( -0.9 to  +1.0) | per res -0.010 | ogt 65.3 63.7 ctl   -0.1 ( -0.1 to  +0.0)
+tm_any_n4                          fam  720 L  134 | KL   +6.7 ( +5.7 to  +7.5)  80% | Hdrop   +8.8 ( +8.0 to  +9.5) | per res +0.051 | ogt 63.3 34.5 ctl   -0.0 ( -0.1 to  +0.0)
+tm_any_n6                          fam  627 L  133 | KL   +9.1 ( +8.3 to +10.3)  86% | Hdrop  +11.3 (+10.5 to +12.3) | per res +0.071 | ogt 63.4 34.5 ctl   +0.1 ( -0.0 to  +0.1)
+tm_any_n8                          fam  542 L  131 | KL  +10.6 ( +9.2 to +12.1)  87% | Hdrop  +12.5 (+11.5 to +13.6) | per res +0.084 | ogt 63.4 34.5 ctl   +0.0 ( -0.0 to  +0.1)
+tm_hi_n4                           fam  512 L  142 | KL   +8.7 ( +7.6 to  +9.6)  82% | Hdrop  +10.8 ( +9.9 to +11.6) | per res +0.066 | ogt 62.8 35.2 ctl   -0.0 ( -0.1 to  +0.0)
+tm_hi_n6                           fam  401 L  140 | KL  +11.7 (+10.5 to +12.9)  86% | Hdrop  +13.6 (+12.4 to +15.0) | per res +0.092 | ogt 62.8 35.2 ctl   -0.0 ( -0.1 to  +0.0)
+tm_lo_n4                           fam  566 L  142 | KL   +6.6 ( +5.5 to  +7.5)  78% | Hdrop  +10.2 ( +9.4 to +11.3) | per res +0.049 | ogt 64.1 34.3 ctl   +0.0 ( -0.1 to  +0.1)
+tm_lo_n6                           fam  472 L  138 | KL   +9.1 ( +8.0 to +10.2)  83% | Hdrop  +12.8 (+11.6 to +14.7) | per res +0.069 | ogt 64.0 34.3 ctl   +0.0 ( -0.1 to  +0.1)
+tr_b1_n8                           fam  449 L  128 | KL   -1.5 ( -2.2 to  -0.7)  40% | Hdrop   -1.5 ( -2.3 to  -0.4) | per res -0.012 | ogt 31.3 31.7 ctl   +0.1 ( -0.0 to  +0.2)
+tr_b2_n8                           fam  764 L  122 | KL   -0.8 ( -1.3 to  -0.3)  45% | Hdrop   -0.4 ( -0.8 to  +0.1) | per res -0.007 | ogt 31.8 32.1 ctl   +0.0 ( -0.0 to  +0.1)
+tr_b4_n8                           fam  780 L  122 | KL   +1.1 ( +0.5 to  +1.4)  57% | Hdrop   +0.6 ( +0.2 to  +1.1) | per res +0.009 | ogt 32.3 32.1 ctl   -0.0 ( -0.1 to  +0.0)
+tr_b5_n8                           fam  704 L  123 | KL   +0.8 ( +0.1 to  +1.6)  55% | Hdrop   -0.2 ( -0.9 to  +0.7) | per res +0.009 | ogt 32.7 32.1 ctl   +0.0 ( -0.0 to  +0.0)
+tr_b6_n8                           fam  141 L  115 | KL   +3.0 ( +1.3 to  +5.0)  62% | Hdrop   +0.6 ( -2.1 to  +1.8) | per res +0.023 | ogt 33.2 31.8 ctl   -0.1 ( -0.2 to  -0.0)
+trs_b1_n8                          fam  202 L  125 | KL   -0.8 ( -2.3 to  +0.3)  46% | Hdrop   -0.6 ( -1.6 to  +0.7) | per res -0.007 | ogt 31.4 32.0 ctl   +0.1 ( -0.0 to  +0.1)
+trs_b2_n8                          fam  673 L  123 | KL   -0.6 ( -1.0 to  +0.1)  46% | Hdrop   -0.3 ( -0.8 to  +0.4) | per res -0.005 | ogt 32.0 32.4 ctl   -0.0 ( -0.1 to  +0.0)
+trs_b4_n8                          fam  716 L  123 | KL   +0.8 ( +0.0 to  +1.5)  54% | Hdrop   +0.5 ( -0.0 to  +1.2) | per res +0.007 | ogt 32.7 32.6 ctl   +0.0 ( -0.0 to  +0.1)
+trs_b5_n8                          fam  476 L  121 | KL   +1.4 ( +0.2 to  +2.4)  55% | Hdrop   +0.4 ( -0.3 to  +1.3) | per res +0.010 | ogt 32.8 32.4 ctl   -0.0 ( -0.1 to  +0.0)
+trs_b6_n8                          fam   35 L  113 | KL   +2.6 ( -3.1 to  +7.3)  54% | Hdrop   -2.9 ( -5.1 to  +5.9) | per res +0.030 | ogt 33.4 32.2 ctl   +0.1 ( -0.1 to  +0.3)
+
+[exited with code 0]

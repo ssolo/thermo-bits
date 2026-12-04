@@ -1,0 +1,3 @@
+cog	mode	exch	time	classes	n	nphyla	L	tree_t	tree_m	treeSub_t	treeSub_m	mu_t	mu_m	alpha	ll1	D_t	D_m	Dpost_t	Dpost_m	ll0	mu0	D0_t	D0_m	counts_t	counts_m	true_mu_t	true_mu_m	true_D_t	true_D_m	real_D_t	real_D_m
+COG0011	fit	LG	RED	tm	29	16	93	20.5826	20.8151	9.3500	11.7092	1.4535	1.5153	2.159	-9761.231	99.851	92.002	99.296	91.405	-9761.286	1.4792	100.451	91.726	187.028	179.904						
+COG0020	fit	LG	RED	tm	32	19	230	22.6584	21.9165	12.2617	14.4929	1.3305	1.3106	0.725	-21803.356	305.020	273.740	304.626	273.266	-21803.363	1.3237	304.643	274.412	567.565	554.176						

@@ -1,0 +1,67 @@
+control, two samples of mesophiles (mean, lo, hi, families):
+   counts        0.123 (-0.621 to 0.814) n 674
+   red          -0.632 (-2.076 to 0.825) n 674
+   free          0.623 (-0.572 to 1.823) n 672
+   l_markers     0.007 (0.002 to 0.012) n 674   ratio 1.007 (1.002 to 1.012)
+   l_red        -0.034 (-0.081 to 0.011) n 674   ratio 0.966 (0.922 to 1.011)
+   l_free        0.002 (-0.018 to 0.021) n 672   ratio 1.002 (0.983 to 1.021)
+   windows.json control: free [0.6232745535714281, -0.5346546688988099, 1.7977964471726187] per RED [1.0017627287613198, 0.9817725964774389, 1.021244126232266]
+   log2 of the rate ratio of the two samples (rate per class on RED): mean over families -0.049, mean over family-draws -0.045, median over families -0.008
+
+windows: nphyla [17.6, 14.3, 11.0, 8.9, 5.8] nph_t [13.8, 12.0, 9.8, 8.6, 5.8] nph_m [13.2, 11.5, 9.5, 8.2, 5.3]
+medians [3.86, 4.82, 7.6, 7.8, 12.64] se [0.44, 0.52, 0.78, 1.07, 1.67]
+
+wall model, h 1.0 sigma 1.7 gamma 0.6920
+  upper limit 20: mesophile rho 0.8167, their Eq. 7 0.8235, mean margin Z 4.16 R 1.44, accepted R 0.5564
+    50_55    ddG 4.29 full 4.29 Z 4.09 R 4.287 rateZ 0.984 rateR 1.0000 eq7 0.964 marginZ 3.83
+    55_60    ddG 5.84 full 5.83 Z 5.54 R 5.829 rateZ 0.975 rateR 0.9999 eq7 0.942 marginZ 3.66
+    60_65    ddG 7.63 full 7.62 Z 7.20 R 7.619 rateZ 0.961 rateR 0.9997 eq7 0.906 marginZ 3.43
+    65_70    ddG 9.98 full 9.97 Z 9.36 R 9.967 rateZ 0.933 rateR 0.9984 eq7 0.826 marginZ 3.07
+    70_200   ddG 12.64 full 12.62 Z 11.79 R 12.633 rateZ 0.875 rateR 0.9901 eq7 0.627 marginZ 2.53
+  upper limit 40: mesophile rho 0.8344, their Eq. 7 0.8595, mean margin Z 4.74 R 1.45, accepted R 0.5564
+    50_55    ddG 4.29 full 4.29 Z 4.25 R 4.287 rateZ 0.998 rateR 1.0000 eq7 0.996 marginZ 4.68
+    55_60    ddG 5.84 full 5.83 Z 5.77 R 5.829 rateZ 0.997 rateR 1.0000 eq7 0.995 marginZ 4.65
+    60_65    ddG 7.63 full 7.62 Z 7.54 R 7.619 rateZ 0.996 rateR 1.0000 eq7 0.993 marginZ 4.62
+    65_70    ddG 9.98 full 9.97 Z 9.85 R 9.965 rateZ 0.994 rateR 1.0000 eq7 0.989 marginZ 4.57
+    70_200   ddG 12.64 full 12.62 Z 12.46 R 12.624 rateZ 0.992 rateR 1.0000 eq7 0.984 marginZ 4.49
+
+stability difference, 140 residues, growth at 35 and 65 C (kcal/mol; bits at gamma 0.69; with the intercepts of ghosh2010):
+   Tm = Tg              Tm 35.0 and 65.0 C: ddG 5.94 kcal/mol, 5.92 bits | with intercepts 7.22
+   Tm = Tg + 14         Tm 49.0 and 79.0 C: ddG 8.58 kcal/mol, 8.54 bits | with intercepts 9.70
+   Tm = Tg + 25         Tm 60.0 and 90.0 C: ddG 10.58 kcal/mol, 10.54 bits | with intercepts 11.58
+   Tm = 0.84 Tg + 22    Tm 51.4 and 76.6 C: ddG 7.22 kcal/mol, 7.18 bits | with intercepts 8.15
+   Tm = 0.62 Tg + 42.9  Tm 64.6 and 83.2 C: ddG 6.45 kcal/mol, 6.42 bits | with intercepts 7.07
+   Tm = 1.03 Tg + 12    Tm 48.1 and 79.0 C: ddG 8.74 kcal/mol, 8.71 bits | with intercepts 9.90
+entropy of unfolding per residue, J/(K mol): 25 C 0.95, 35 C 3.00, 49 C 5.75, 65 C 8.76, 79 C 11.27
+entropy of unfolding of 140 residues, kcal/(mol K): 49 C 0.192, 79 C 0.377
+zero of the entropy: 20.5 C
+tilt sample (63.0 and 34.5 C, L 140, Tm = Tg + 14): ddG 7.94 kcal/mol, eps = ddG/(hL) = 0.0567; returned 73 to 85%: 0.0414 to 0.0482
+kT (kcal/mol): 35 C 0.612, 37 C 0.616, 65 C 0.672; k (65 - 35) ln(2Nc) for 2Nc 1e4 and 1e8: 0.55 and 1.10 kcal/mol
+
+rigid shift between the melting temperatures of the fits of Sawle and Ghosh (55.9 and 81.7 C), L 140: 8.14 kcal/mol
+two-state form, constant of D at 65 C minus that at 35 C (D = gamma (dG_T + kT ln 2Nc) + const):
+   gamma 0.69: gamma kT 0.423 and 0.464, difference -0.0404 nats = -0.058 bits
+   gamma 1.00: gamma kT 0.612 and 0.672, difference -0.0692 nats = -0.100 bits
+accepted fraction K/m for rare mutations, and d ln(K/m) / d eps for h -> h (1 + eps) at fixed sigma:
+   h 1.00 sigma 1.70 gamma 0.692: hard wall 0.5564, -0.710 | site-wise fixation 0.7976, -0.444 | two-state at 35, 37, 65 C 0.6486 0.6490 0.6543, 65 C over 35 C 1.0087
+   h 1.00 sigma 1.73 gamma 0.667: hard wall 0.5637, -0.692 | site-wise fixation 0.8042, -0.429 | two-state at 35, 37, 65 C 0.6545 0.6548 0.6600, 65 C over 35 C 1.0085
+   h 0.73 sigma 1.00 gamma 1.460: hard wall 0.4654, -0.959 | site-wise fixation 0.7081, -0.674 | two-state at 35, 37, 65 C 0.5926 0.5930 0.5984, 65 C over 35 C 1.0098
+
+stability kept at the growth temperature, L 140, melting 14 K above: 2.053 at 35 C, 4.695 at 65 C, difference 2.641 kcal/mol
+exact values: dehouck 6.4469, meltome fit 7.2155, without psychrophile 8.7449, Tg 5.9425, Tg+14 8.5839, Tg+25 10.5833 kcal/mol
+gamma 0.69: digamma(gamma kT) -2.405 at 35 C, -2.155 at 65 C; kT(65)/kT(35) - 1 = 0.0974
+   Fig. 1A sequences: ln(Nc_t / Nc_m) = 3.884, i.e. 48.6-fold
+   equally stable at the growth temperatures, 2.05 kcal/mol: Nc_t / Nc_m = 0.95; at equal Nc the thermophile keeps 0.03 kcal/mol more
+   equally stable at the growth temperatures, 5.00 kcal/mol: Nc_t / Nc_m = 0.62; at equal Nc the thermophile keeps 0.32 kcal/mol more
+   equally stable at the growth temperatures, 7.00 kcal/mol: Nc_t / Nc_m = 0.47; at equal Nc the thermophile keeps 0.51 kcal/mol more
+   equally stable at the growth temperatures, 10.00 kcal/mol: Nc_t / Nc_m = 0.30; at equal Nc the thermophile keeps 0.81 kcal/mol more
+   2Nc 1e+04: required stability kT ln 2Nc 5.64 at 35 C, 6.19 at 65 C; mean stability kept 7.11 and 7.64 kcal/mol
+   2Nc 1e+08: required stability kT ln 2Nc 11.28 at 35 C, 12.38 at 65 C; mean stability kept 12.75 and 13.83 kcal/mol
+gamma 1.00: digamma(gamma kT) -1.496 at 35 C, -1.302 at 65 C; kT(65)/kT(35) - 1 = 0.0974
+   Fig. 1A sequences: ln(Nc_t / Nc_m) = 3.828, i.e. 46.0-fold
+   equally stable at the growth temperatures, 2.05 kcal/mol: Nc_t / Nc_m = 0.90; at equal Nc the thermophile keeps 0.07 kcal/mol more
+   equally stable at the growth temperatures, 5.00 kcal/mol: Nc_t / Nc_m = 0.59; at equal Nc the thermophile keeps 0.36 kcal/mol more
+   equally stable at the growth temperatures, 7.00 kcal/mol: Nc_t / Nc_m = 0.44; at equal Nc the thermophile keeps 0.55 kcal/mol more
+   equally stable at the growth temperatures, 10.00 kcal/mol: Nc_t / Nc_m = 0.29; at equal Nc the thermophile keeps 0.84 kcal/mol more
+   2Nc 1e+04: required stability kT ln 2Nc 5.64 at 35 C, 6.19 at 65 C; mean stability kept 6.56 and 7.06 kcal/mol
+   2Nc 1e+08: required stability kT ln 2Nc 11.28 at 35 C, 12.38 at 65 C; mean stability kept 12.20 and 13.25 kcal/mol
