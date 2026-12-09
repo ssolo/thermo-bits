@@ -53,7 +53,8 @@ temperatures and genome features.
 
 ## Data archive
 
-Too large for the repository, attached to the release:
+Too large for the repository, deposited at Zenodo together with a snapshot of this repository
+([doi:10.5281/zenodo.24818141](https://doi.org/10.5281/zenodo.24818141)):
 
 | file | content |
 |---|---|
