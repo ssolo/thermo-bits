@@ -38,6 +38,11 @@ for cl, col in ((0.0, COLD), (ddG, HOT)):
     xs = np.linspace(cl, W0, 500); pe = np.exp(-gam * (xs - cl)); pz = np.exp(-h * (xs - cl) / (h * h + Dv)) * np.sin(np.pi * (xs - cl) / (W0 - cl)); pz = pz / pz.max() * 0.62
     b.fill_between(xs, y0, y0 + hgt * pe, color=col, alpha=0.28, lw=0, zorder=3); b.plot(xs, y0 + hgt * pe, color=col, lw=0.6, zorder=3)
     b.plot(xs, y0 + hgt * pz, color=col, lw=1.2, zorder=4); b.plot([cl, cl], [y0, top], color=col, lw=1.0, zorder=4)
+# key to the two populations (grey: applies to both classes)
+kx0, kx1, kt, ky1, ky2, kh = 0.75, 1.75, 2.15, -18.6, -21.0, 0.75
+b.fill_between([kx0, kx1], ky1 - kh, ky1 + kh, color=INK2, alpha=0.28, lw=0, zorder=3); b.plot([kx0, kx1], [ky1 + kh, ky1 + kh], color=INK2, lw=0.6, zorder=3)
+b.plot([kx0, kx1], [ky2, ky2], color=INK2, lw=1.2, zorder=4)
+b.text(kt, ky1, 'mutations rare', color=INK2, va='center', ha='left'); b.text(kt, ky2, 'Zeldovich et al.', color=INK2, va='center', ha='left')
 b.plot([W0, W0], [y0, top], color=INK2, lw=1.0); b.plot([-2.5, W0 + 1.5], [y0, y0], color=INK2, lw=0.6)
 b.text(0.0, top + 0.6, 'mesophile\nunfolds', color=COLD, va='bottom', ha='center'); b.text(ddG, top + 0.6, 'thermophile\nunfolds', color=HOT, va='bottom', ha='center')
 b.text(W0 + 1.4, top + 0.6, 'no\nsequences', color=INK2, va='bottom', ha='right')
