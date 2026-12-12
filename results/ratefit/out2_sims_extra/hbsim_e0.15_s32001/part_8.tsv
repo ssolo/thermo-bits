@@ -1,0 +1,4 @@
+cog	setting	eps	n	L	real_dD	fit_dD	one_dD	counts_dD	fit_lr	true_mu_ratio
+COG0066	tilt	0.15	32	147	59.842	29.932	47.178	29.790	-0.6455	1.000
+COG0066	rate	0.15	32	147	29.303	50.158	67.549	69.836	-0.4257	0.800
+COG0066	both	0.15	32	147	20.743	-6.845	5.224	3.562	-0.6815	0.800

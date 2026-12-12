@@ -1,0 +1,14 @@
+nmax 64: 168 families, median L 140, dT 29.0 K
+   n   plug-in  control |  corrected  control   (bits per protein, median over families)
+   4     5.84    -0.05 |     7.98    -0.05
+   6     8.11     0.05 |    10.73     0.07
+   8     9.31     0.10 |    11.42     0.11
+  12    10.18     0.14 |    11.91     0.15
+  16    11.45     0.05 |    13.22     0.01
+  24    12.56     0.10 |    14.18     0.13
+  32    13.67     0.04 |    14.98     0.05
+  48    14.17    -0.04 |    15.02    -0.04
+  64    14.47    -0.01 |    15.27    -0.02
+   extrapolated plug-in: 15.45 [14.05, 17.32]
+   extrapolated corrected: 15.62 [14.25, 17.81]
+   at n = 64 corrected: 115.8 mbit per residue, 4.02 mbit per residue per K; KL per site hot 2.265 meso 2.100

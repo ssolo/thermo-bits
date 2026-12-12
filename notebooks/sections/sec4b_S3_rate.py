@@ -345,9 +345,11 @@ assert np.allclose(s3_c3['mean'].values, s3_c3.mean_S4.values, atol=0.0501)
 """)
 
 md(r"""
-The means agree with SI Table S4 within its one decimal. The ends of the intervals of the table are from
-bootstraps with other seeds, so that they can differ from ours by slightly more than the rounding (by
-up to 0.09 bits); the cell prints the largest difference and asserts only the means.
+The means agree with SI Table S4 within its one decimal. The intervals of the table are those printed by
+`code/pipeline/07_ratefit/axis_summ.py` (`results/analysis/axis_summ_main.txt` and `axis_summ_dated.txt`, written by
+`run_all.sh`), which resamples families with its own random numbers, so that the ends can differ from the ones of
+this cell by slightly more than the rounding (by up to 0.09 bits); the cell prints the largest difference and asserts
+only the means.
 
 **Data frames in memory:** `s3_sim` (one row per simulation setting, family and scenario, with the truth and the three
 fits), `s3_A` (one row per point of panel A), `s3_data` (one row per design, family and draw, all estimators),
@@ -364,4 +366,42 @@ s3_sim['log_ratio_true'] = np.log(s3_sim.true_mu_t / s3_sim.true_mu_m)
 s3_mu = np.exp(s3_sim.groupby(['setting', 'scenario'], sort=False)[['log_ratio_true', 'log_ratio_fit']].mean())
 s3_mu.columns = ['simulated rate ratio t/m', 'fitted rate ratio t/m (geometric mean)']
 display(s3_mu.round(2))
+""")
+
+md(r"""
+**SI Tables S5 and S15, and the simulations fitted with free branch lengths.** Three more sets of simulated
+alignments are in `results/ratefit/out2_sims_extra`, one row per family and scenario: simulations under
+mutation-selection dynamics (`hbsim_*`, `hbsimiq_*`, written by `hbsim.py`; SI Table S5), simulations under the fitted
+model that were also fitted by IQ-TREE with free branch lengths (`simiq_s33001`, written by `simiq.py`; quoted in SI
+section S3), and simulations with a known ratio of the rates (`ratesim_s81001`, written by `rate_sim.py`; SI Table
+S15). `run_all.sh` writes their summaries, with bootstrap intervals, to `results/analysis/hb_summ.txt`,
+`simiq_summ.txt` and `rate_sim_summ.txt`. Here we recompute the cells of the two tables from the rows.
+""")
+
+code(r"""
+s3_x = 'results/ratefit/out2_sims_extra/'
+# SI Table S5: epsilon, simulated, realized, and fitted minus realized for a rate per class, one rate and the counts; log2 rate ratio
+s3_S5 = pd.DataFrame([('hbsim_e0.04_s31001', 'rate', 1.6, -1.8, 6.8, 13.3, -0.32), ('hbsim_e0.04_s31001', 'tilt', 11.2, -5.2, -2.8, -4.3, -0.06),
+                      ('hbsim_e0.04_s31001', 'both', 11.3, -6.1, 5.1, 9.5, -0.38), ('hbsim_e0.15_s32001', 'tilt', 33.4, -21.6, -15.4, -13.4, -0.29)],
+                     columns=['run', 'setting', 'realized', 'rate per class', 'one rate', 'counts', 'log2 rate ratio']).set_index(['run', 'setting'])
+s3_hb = pd.concat([s3_parts(s3_x + run).assign(run=run) for run in ('hbsim_e0.04_s31001', 'hbsim_e0.15_s32001')], ignore_index=True)
+s3_hb = s3_hb.assign(**{'realized': s3_hb.real_dD, 'rate per class': s3_hb.fit_dD - s3_hb.real_dD, 'one rate': s3_hb.one_dD - s3_hb.real_dD,
+                        'counts': s3_hb.counts_dD - s3_hb.real_dD, 'log2 rate ratio': s3_hb.fit_lr})
+s3_hbm = s3_hb.groupby(['run', 'setting'])[list(s3_S5.columns)].mean().loc[s3_S5.index]
+display(pd.concat({'recomputed': s3_hbm.round(2), 'SI Table S5': s3_S5}, axis=1))
+assert np.allclose(s3_hbm.values, s3_S5.values, atol=0.0501)
+print('SI Table S5: the means agree within its rounding (%d families)' % s3_hb.cog.nunique())
+""")
+
+code(r"""
+# SI Table S15: geometric mean over families of the fitted rate ratio and of the ratio of the tree lengths fitted with free branch lengths
+s3_S15 = pd.DataFrame([('rate', 0.70, 0.70, 0.72), ('both', 0.70, 0.71, 0.75), ('profile', 1.00, 0.94, 1.04)],
+                      columns=['setting', 'true', 'rate per class on RED', 'free tree length']).set_index('setting')
+s3_rs = s3_parts(s3_x + 'ratesim_s81001')
+s3_rs = s3_rs.assign(**{'true': s3_rs.true_ratio, 'rate per class on RED': s3_rs.rf2_ratio, 'free tree length': s3_rs.free_len_t / s3_rs.free_len_m})
+s3_rsm = np.exp(np.log(s3_rs.set_index('setting')[list(s3_S15.columns)]).groupby(level=0).mean()).loc[s3_S15.index]
+display(pd.concat({'recomputed': s3_rsm.round(3), 'SI Table S15': s3_S15}, axis=1))
+assert np.allclose(s3_rsm.values, s3_S15.values, atol=0.00501)
+print('SI Table S15: the geometric means agree within 0.005 (%d families)' % s3_rs.cog.nunique())
+print(open('results/analysis/rate_sim_summ.txt').read())
 """)

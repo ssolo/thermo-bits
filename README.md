@@ -70,6 +70,8 @@ Too large for the repository, deposited at Zenodo together with a snapshot of th
 | `thermo_bits_sequences_archaea.tar.xz` | 513 families, 119,742 sequences of 562 genomes |
 | `family_members_<set>.tsv.gz` | for every sequence: family, genome, GTDB protein identifier, contig, coordinates, strand, length, MD5, eggNOG groups, KEGG orthologue, Pfam domains |
 | `ogt_model.tar.xz` | the fitted growth temperature predictor and the tables of its held-out splits |
+| `regression_rows_n8.tsv.gz` | information per domain and mean covariates of every family in each of 2000 random samples of genomes (one row per family and sample), the input of `code/pipeline/09_dnds/reg_fit2.py`, which writes `results/dnds/summary_regression4.txt` from it |
+| `dnds_pairs_all.tsv.gz` | pairwise dN/dS of 132,130 GTDB species representatives against their nearest genome (codeml and yn00; gene sets all, core, ribosomal), written by `code/pipeline/09_dnds/dnds_all_summ.py` |
 
 FASTA headers read `>genome|temperature|class|phylum|order|genus`.
 

@@ -7,7 +7,7 @@ warnings.filterwarnings('ignore'); rng = np.random.default_rng(1)
 def mci(x):
     x = np.asarray(x, float); x = x[np.isfinite(x)]; b = [rng.choice(x, len(x)).mean() for _ in range(2000)]
     return '%+6.2f (%+6.2f to %+6.2f)' % (x.mean(), *np.percentile(b, [2.5, 97.5]))
-d = pd.concat([pd.read_csv(f, sep='\t') for f in glob.glob(os.path.join(sys.argv[1], 'part_*.tsv')) if os.path.getsize(f) > 0])
+d = pd.concat([pd.read_csv(f, sep='\t') for f in sorted(glob.glob(os.path.join(sys.argv[1], 'part_*.tsv'))) if os.path.getsize(f) > 0])
 print('%d families' % d.cog.nunique())
 for s, q in d.groupby('setting'):
     print('  %-7s realised %s' % (s, mci(q.real_dD)))

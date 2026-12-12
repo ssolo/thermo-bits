@@ -1,0 +1,4 @@
+cog	setting	n	L	real_dD	rf2_dD	iqred_dD	iqfree_dD	counts_dD
+COG0461	rate	32	151	-0.242	-10.115	-9.709	-10.492	35.392
+COG0461	profile	32	151	7.053	6.448	5.534	11.677	-3.293
+COG0461	both	32	151	12.526	21.326	25.428	22.859	56.031

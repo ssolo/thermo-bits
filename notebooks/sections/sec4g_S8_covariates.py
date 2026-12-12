@@ -393,7 +393,9 @@ md(r"""
 **Step 3 (panel c). Shares of variance: a stored product.** The regression needs the information of every family
 in each of 2000 random samples of genomes (1.65 million rows), which were computed by
 `code/pipeline/09_dnds/analyze_reg2.py`. The fit (`reg_fit2.py` there) wrote
-`results/dnds/summary_regression4.txt`. We read the table of the blocks from it.
+`results/dnds/summary_regression4.txt`. The rows are too large for the repository and are in the data archive
+(`regression_rows_n8.tsv.gz`): `python3 code/pipeline/09_dnds/reg_fit2.py regression_rows_n8.tsv.gz` reproduces the
+summary. We read the table of the blocks from it.
 """)
 
 code(r"""

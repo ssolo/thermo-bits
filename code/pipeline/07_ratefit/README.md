@@ -32,9 +32,10 @@ tree (`--time CHRONO`), `Figure3_timetree.nwk` (third party, see `data/THIRD_PAR
 | `replay4.py`, `axis_replay.py`, `design_stats.py` (+ `.sbatch`) | replay the draws of genomes of finished runs without fitting (which genomes, temperatures, rates) -> `out3/draws`, design tables |
 | `simiq.py`, `simiq.sbatch` | estimators on alignments simulated under the fitted model, including IQ-TREE with free branch lengths |
 | `hbsim.py`, `hbsim.sbatch`, `hbsimiq.sbatch` | simulations under mutation-selection dynamics (Halpern and Bruno), refitted |
+| `rate_sim.py`, `rate_sim.sbatch` | does IQ-TREE with free branch lengths recover a known rate ratio: alignments simulated on the trees of real samples with the thermophile rate at 0.7 times the mesophile rate, refitted (SI Table S15) |
 | `geneaxis.py`, `geneaxis.sbatch` | species tree against gene trees on the main-design samples |
 | `run_gc_runB.sh`, `run_ref_runB.sh`, `run_tb_runB.sh` | GC bands, their reference, and temperature bands without a scheduler (`out2_runB`) |
-| `*_summ.py` | summaries printed to the terminal: `rf2_summ.py out2`, `axis_summ.py out2 [seeds] [prefix]`, `simiq_summ.py out2/simiq_s<seed>`, `hb_summ.py out2/hbsim_e<eps>_s<seed> ...`, `design_summ.py a.tsv b.tsv`, `gene_summ.py`, `gc_summ.py`, `gc_summ2.py`, `tb_summ.py` |
+| `*_summ.py` | summaries printed to the terminal: `rf2_summ.py out2`, `axis_summ.py out2 [seeds] [prefix]`, `simiq_summ.py out2/simiq_s<seed>`, `hb_summ.py out2/hbsim_e<eps>_s<seed> ...`, `rate_sim_summ.py out2/ratesim_s<seed>`, `design_summ.py a.tsv b.tsv`, `gene_summ.py`, `gc_summ.py`, `gc_summ2.py`, `tb_summ.py` |
 
 ## What was submitted
 

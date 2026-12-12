@@ -1,0 +1,34 @@
+time axis test: 1779 family draws, 609 families, median 3 draws per family, median n 22, median L 139
+share of the splits of the GTDB tree of a sample found in its chronogram tree: mean 0.822
+
+== difference in stationary information, thermophiles minus mesophiles (bits per domain), mean over families
+  counts                          +14.65 ( +13.35 to  +15.98)   per column 0.1030
+  rf2, chronogram                 +10.81 (  +9.23 to  +12.43)   per column 0.0774
+  rf2, RED                        +10.14 (  +8.51 to  +11.81)   per column 0.0726
+  rf2, bac120 branch lengths      +11.09 (  +9.31 to  +12.93)   per column 0.0778
+  IQ-TREE, chronogram scaled      +10.01 (  +8.22 to  +11.83)   per column 0.0746
+  IQ-TREE, RED scaled              +8.41 (  +6.83 to   +9.97)   per column 0.0619
+  IQ-TREE, free branch lengths     +8.57 (  +6.94 to  +10.29)   per column 0.0625
+
+== paired differences between fits (same alignments)
+  red      minus chr        -0.67 (  -1.30 to   -0.02)   r across families 0.93
+  sub      minus chr        +0.29 (  -0.71 to   +1.29)   r across families 0.84
+  sub      minus red        +0.96 (  +0.06 to   +1.90)   r across families 0.87
+  iqred    minus iqchr      -1.59 (  -3.10 to   -0.08)   r across families 0.62
+  iqfree   minus iqred      +0.16 (  -1.63 to   +1.97)   r across families 0.41
+  iqfree   minus iqchr      -1.43 (  -3.68 to   +0.90)   r across families 0.20
+  iqred    minus red        -1.72 (  -2.49 to   -0.98)   r across families 0.89
+  iqchr    minus chr        -0.80 (  -2.19 to   +0.57)   r across families 0.69
+
+== log2 rate ratio, thermophiles over mesophiles (rf2)
+  chr    -0.31 (  -0.40 to   -0.22)
+  red    -0.28 (  -0.36 to   -0.21)
+  sub    +0.04 (  -0.03 to   +0.12)
+
+== log-likelihood of the same alignments, per family and draw (mean over draws), differences
+  red      minus chr      mean  +10.44 (  +8.48 to  +12.39)  median    +7.03  share of families > 0: 0.66
+  sub      minus chr      mean  +20.58 ( +18.03 to  +23.09)  median   +14.51  share of families > 0: 0.78
+  sub      minus red      mean  +10.14 (  +7.76 to  +12.59)  median    +6.93  share of families > 0: 0.64
+  iqred    minus iqchr    mean  +60.39 ( +53.87 to  +67.58)  median   +31.67  share of families > 0: 0.85
+  iqfree   minus iqred    mean +279.20 (+262.21 to +297.96)  median  +211.74  share of families > 0: 1.00
+  iqfree   minus iqchr    mean +339.59 (+318.72 to +361.15)  median  +263.32  share of families > 0: 1.00

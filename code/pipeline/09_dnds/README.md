@@ -22,7 +22,8 @@ Order of the steps (as in the notes written with the runs, 23 Nov 2026):
    `summary_bits_trend.txt`.
 8. Robustness of alignment columns: `robust_cols.sbatch` (`robust_cols.py`), `robust_summ.py` -> `summary_robust.txt`.
 9. Regression on temperature, genome size, GC and dN/dS together: `analyze_reg2.sbatch` (`analyze_reg2.py`),
-   `reg_fit2.py res_n8.tsv.gz` -> `summary_regression4.txt`.
+   `reg_fit2.py res_n8.tsv.gz` -> `summary_regression4.txt`. The rows of the 80 array tasks, concatenated, are
+   `regression_rows_n8.tsv.gz` of the data archive; `reg_fit2.py regression_rows_n8.tsv.gz` reproduces the summary.
 
 The launchers take no arguments except `dnds_ml_next.sbatch <tag>`; usage lines of the Python scripts are in their
 docstrings. The summary files are in `results/dnds/`; the numbers of SI Fig. S4 (`code/figures/figS4.py`) and of

@@ -8,7 +8,7 @@ def mci(x):
     x = np.asarray(x, float); x = x[np.isfinite(x)]; b = [rng.choice(x, len(x)).mean() for _ in range(2000)]
     return '%+6.2f (%+6.2f to %+6.2f)' % (x.mean(), *np.percentile(b, [2.5, 97.5]))
 for dr in sys.argv[1:]:
-    fs = [f for f in glob.glob(os.path.join(dr, 'part_*.tsv')) if os.path.getsize(f) > 0]
+    fs = [f for f in sorted(glob.glob(os.path.join(dr, 'part_*.tsv'))) if os.path.getsize(f) > 0]
     if not fs: print(dr, 'no output'); continue
     d = pd.concat([pd.read_csv(f, sep='\t') for f in fs])
     print('== %s: %d families' % (os.path.basename(dr), d.cog.nunique()))

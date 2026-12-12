@@ -49,7 +49,7 @@ for b in range(B):
     LLb = np.zeros((F, len(GRID)))
     for j, e in enumerate(GRID):
         ll, _ = cell_ll(cS[sel], cP[sel], e); np.add.at(LLb[:, j], f_idx[sel], ll)
-    BINS.append((IDE[b], min(IDE[b + 1], 1.0), sel.sum()) + tuple(report(LLb, '  identity %.2f to %.2f (%d families)' % (IDE[b], IDE[b + 1], sel.sum()))))
+    BINS.append((IDE[b], min(IDE[b + 1], 1.0), sel.sum()) + tuple(report(LLb, '  identity %.2f to %.2f (%d families)' % (IDE[b], min(IDE[b + 1], 1.0), sel.sum()))))
 # without matching on divergence: all identity bins of a family pooled
 fu = np.nonzero((S.sum((2, 3)) > 0).all(1))[0]
 uS = np.stack([S[fu, 0].sum(1), S[fu, 1].sum(1)], 1); uP = np.stack([P[fu, 0].sum(1), P[fu, 1].sum(1)], 1)

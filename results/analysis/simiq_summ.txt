@@ -1,0 +1,16 @@
+124 families
+  both    realised  +5.31 ( -0.69 to +11.29)
+     rf2, rate per class      fitted minus realised  -0.14 ( -2.35 to  +2.05)  slope 0.95
+     IQ-TREE, RED scaled      fitted minus realised  -0.90 ( -3.47 to  +1.73)  slope 0.93
+     IQ-TREE, free branches   fitted minus realised  -0.92 ( -3.96 to  +2.21)  slope 0.87
+     counts                   fitted minus realised +19.65 (+15.61 to +23.60)  slope 0.60
+  profile realised  +5.44 ( +0.23 to +10.97)
+     rf2, rate per class      fitted minus realised  -0.90 ( -3.12 to  +1.20)  slope 0.93
+     IQ-TREE, RED scaled      fitted minus realised  -0.69 ( -3.29 to  +1.92)  slope 0.88
+     IQ-TREE, free branches   fitted minus realised  -0.69 ( -3.43 to  +1.95)  slope 0.88
+     counts                   fitted minus realised  -3.81 ( -7.51 to  -0.22)  slope 0.55
+  rate    realised  +1.15 ( -2.08 to  +4.24)
+     rf2, rate per class      fitted minus realised  +0.60 ( -2.08 to  +3.29)  slope 0.97
+     IQ-TREE, RED scaled      fitted minus realised  +0.84 ( -1.92 to  +3.61)  slope 0.94
+     IQ-TREE, free branches   fitted minus realised  +1.30 ( -1.96 to  +4.35)  slope 0.88
+     counts                   fitted minus realised +21.30 (+18.54 to +24.16)  slope 0.66

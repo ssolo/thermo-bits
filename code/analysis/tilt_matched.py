@@ -42,3 +42,7 @@ bu = [np.median(d[okf][rng.integers(0, okf.sum(), okf.sum())]) for _ in range(20
 print('unmatched (all pairs of a family): median k thermophiles %.3f, mesophiles %.3f, difference %+.4f (%+.4f to %+.4f)' % (np.nanmedian(U[:, 0]), np.nanmedian(U[:, 1]), np.median(d[okf]), *np.percentile(bu, [2.5, 97.5])))
 idt = (S[:, 0].sum(axis=(0, 2)) * (IDE[1:] + IDE[:-1]) / 2).sum() / S[:, 0].sum(); idm = (S[:, 1].sum(axis=(0, 2)) * (IDE[1:] + IDE[:-1]) / 2).sum() / S[:, 1].sum()
 print('mean identity of the accepted substitutions: thermophiles %.3f, mesophiles %.3f' % (idt, idm))
+# all families pooled, per identity bin and class (the tilt rises with the identity of the pair in both classes)
+Sp, Pp = S.sum(axis=0), P.sum(axis=0)
+for b in range(len(IDE) - 1):
+    print('  all families pooled, identity %.2f to %.2f: k thermophiles %.3f  k mesophiles %.3f' % (IDE[b], min(IDE[b + 1], 1.0), tilt(Sp[0, b], Pp[0, b]), tilt(Sp[1, b], Pp[1, b])))

@@ -914,7 +914,7 @@ one family, fits this model, and runs IQ-TREE with the profiles as a frequency m
 branch lengths (IQ-TREE 3.0.1 for the windows and the comparison among mesophiles, 2.3.6 for the pooled design and
 the controls). `launch_win4.sh` submits the windows and their checks, `collect3.sh` gathers the tables, and
 `replay4.py` writes the lists of genomes drawn. Input: the alignments, `data/red_tree.npz`, `data/bank64.npy`.
-Output: `results/ratefit/` (`out2_pooled`, `out2_sims_fits`, `out3`). Section 5 of this notebook reran one fit.
+Output: `results/ratefit/` (`out2_pooled`, `out2_sims_fits`, `out2_sims_extra`, `out3`). Section 5 of this notebook reran one fit.
 
 **08_plm_structure: language models, structures and burial.** For a subset of sequences per family, structures are
 predicted with OmegaFold, every single substitution is scored with ProSST and ESM-IF1 on GPUs, and the substitutions

@@ -1,4 +1,4 @@
-"""Fig. 1 (schematic): the thermophile excess in the stability model of the text. a) stability G(T) of one mesophile and
+"""SI Fig. S1 (schematic, panels b and c below; the first output holds panels a and d and is not used): the thermophile excess in the stability model of the text. a) stability G(T) of one mesophile and
 one thermophile sequence against temperature: each needs the same margin at its own growth temperature, so that at one
 reference temperature (37 C, the growth temperature of the mesophile) the thermophile sequence is more stable by ddG,
 b) selection weight exp(2N w) against the stability G of a sequence at the reference temperature, for a mesophile and a
@@ -7,8 +7,8 @@ it, phi(G) exp(2N w), d) free fitness 2N<w> - D of a population displaced along 
 information D at the maximum.
 Model: w(G) = -exp(-(G - G_T)/kT), x = 2N exp(-(G - G_T)/kT); stationary psi ~ phi exp(-x), <x> = gamma kT.
 Panel a: G(T) = G(Tref) - c ((T - Ts)^2 - (Tref - Ts)^2), the thermophile curve is the mesophile curve plus ddG.
-Fig. 1 holds panels a and d; panels b and c go to the Supplemental Material (Fig. S1).
-usage: fig1.py <out stem> <stem of Fig. S1>"""
+The first output holds panels a and d (not used in the paper), the second panels b and c (SI Fig. S1).
+usage: figS1.py <stem of the unused figure> <stem of Fig. S1>"""
 import sys
 from figstyle import *
 kT, gam, ddG, Gm = 0.6, 1.5, 3.7, 5.0             # kcal/mol, per kcal/mol, kcal/mol, mode of the mesophile population

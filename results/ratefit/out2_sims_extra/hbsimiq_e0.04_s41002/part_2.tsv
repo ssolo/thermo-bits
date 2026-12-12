@@ -1,0 +1,4 @@
+cog	setting	eps	n	L	real_dD	fit_dD	one_dD	counts_dD	fit_lr	true_mu_ratio	iqfree_dD
+COG0035	tilt	0.04	24	204	-6.838	-22.278	-23.180	-9.340	0.0176	1.000	-21.610
+COG0035	rate	0.04	24	204	5.804	5.166	21.989	12.248	-0.3535	0.800	16.727
+COG0035	both	0.04	24	204	-6.831	-1.340	2.992	-1.151	-0.0895	0.800	3.811

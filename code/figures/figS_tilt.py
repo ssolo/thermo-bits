@@ -1,15 +1,10 @@
-"""SI figure (one column): steepening of the tilt of accepted substitutions in thermophiles, by identity of the pair of
-sequences (Fig. 4 of the main text before 3 Dec 2026; the code below is unchanged).
-PNAS Fig. 4 (17.8 x 6.2 cm): the excess against the stability model.
-A) Steepening of the tilt of accepted substitutions in thermophiles, k_t/k_m - 1, by identity of the pair of sequences
-(maximum likelihood with one tilt per family and identity bin shared by the classes; 95% bootstrap intervals over
-families; analysis/tilt_ml.py -> analysis/tilt_ml.npz), with the estimate over all pairs matched on family and identity
-(line and band), the estimate with all pairs of a family pooled (dashed), and the steepening of the tilt that a
-steepening of selection by 3 to 7% produces under mutation-selection dynamics with exact site scores
-(analysis/tilt_calib.py -> analysis/tilt_calib.npz; grey band).
-B) Measured stationary excess (free branch lengths, two designs) against gamma*DDG over the measured ranges (Eq. 4; bar)
-and against Eq. 5 with the matched steepening and the fitted mesophile profiles (band).
-usage: fig4_pnas.py <stem>"""
+"""SI figure (one column): steepening of the tilt of accepted substitutions in thermophiles, k_t/k_m - 1, by identity of
+the pair of sequences (maximum likelihood with one tilt per family and identity bin shared by the classes; 95% bootstrap
+intervals over families; code/analysis/tilt_ml.py -> results/analysis/tilt_ml.npz), with the estimate over all pairs
+matched on family and identity (line and band), the estimate with all pairs of a family pooled (dashed), and the
+steepening of the tilt that a steepening of selection by 3 to 7% produces under mutation-selection dynamics with exact
+site scores (code/analysis/tilt_calib.py -> results/analysis/tilt_calib.npz; grey band).
+usage: figS_tilt.py <stem>"""
 import sys
 from pstyle import *
 stem = sys.argv[1]; HERE_ = os.path.dirname(os.path.abspath(__file__))

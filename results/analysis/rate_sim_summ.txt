@@ -1,0 +1,7 @@
+158 families
+rate     fam 158 | simulated ratio 0.70 | fitted rate ratio 0.70 (0.67 to 0.73) | ratio of tree lengths, free branch lengths 0.72 (0.69 to 0.75)
+both     fam 158 | simulated ratio 0.70 | fitted rate ratio 0.71 (0.68 to 0.73) | ratio of tree lengths, free branch lengths 0.75 (0.72 to 0.78)
+profile  fam 158 | simulated ratio 1.00 | fitted rate ratio 0.94 (0.88 to 1.00) | ratio of tree lengths, free branch lengths 1.04 (0.99 to 1.09)
+both, third 1 of branch length: median 0.60 substitutions per site and branch, ratio of tree lengths 0.77 (0.71 to 0.83) (53 families)
+both, third 2 of branch length: median 1.01 substitutions per site and branch, ratio of tree lengths 0.72 (0.68 to 0.75) (53 families)
+both, third 3 of branch length: median 2.65 substitutions per site and branch, ratio of tree lengths 0.77 (0.71 to 0.83) (52 families)

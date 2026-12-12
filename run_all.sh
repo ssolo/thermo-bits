@@ -31,6 +31,15 @@ step tilt_matched;   $PY $A/tilt_matched.py results/plm/accept_curves2.npz > $O/
 step burial_split;   $PY $A/burial_split.py $O/burial_split.tsv > $O/burial_split.txt
 step burial_rate;    $PY $A/burial_rate.py "$RF/out2_sims_fits/fit_LG_RED_tm_cols_s*/part_*.tsv.cols.tsv" data/structure/burial.tsv.gz > $O/burial_rate.txt
 step burial_eq5;     $PY $A/burial_eq5.py "$RF/out2_sims_fits/fit_LG_RED_tm_colsv_s*/part_*.tsv.cols.tsv" data/structure/burial.tsv.gz > $O/burial_eq5.txt
+# summaries of the pipeline runs behind SI Tables S1 to S5 and S15 (the scripts of code/pipeline, on the stored tables)
+P5=code/pipeline/05_counts; P7=code/pipeline/07_ratefit; SX=$RF/out2_sims_extra
+step ladder_summ;    $PY $P5/ladder_summ.py results/counts/ladder > $O/ladder_summ.txt                      # Table S1, corrected estimator
+step rf2_summ;       $PY $P7/rf2_summ.py $RF/out2_sims_fits > $O/rf2_summ.txt                               # Tables S2, S3
+step simiq_summ;     $PY $P7/simiq_summ.py $SX/simiq_s33001 > $O/simiq_summ.txt                             # simulations with free branch lengths
+step axis_summ;      $PY $P7/axis_summ.py $RF/out2_pooled 7101,8101,9101 axisR_s > $O/axis_summ_main.txt    # Table S4
+                     $PY $P7/axis_summ.py $RF/out2_pooled 7001,8001,9001 axis_s  > $O/axis_summ_dated.txt
+step hb_summ;        $PY $P7/hb_summ.py $SX/hbsim_e0.04_s31001 $SX/hbsim_e0.15_s32001 $SX/hbsimiq_e0.04_s41001 $SX/hbsimiq_e0.04_s41002 > $O/hb_summ.txt   # Table S5
+step rate_sim_summ;  $PY $P7/rate_sim_summ.py $SX/ratesim_s81001 > $O/rate_sim_summ.txt                     # Table S15
 
 # ---- 2. figures
 # figS_rate.py reads the pooled designs (out2_pooled) and the rf2 fits and simulations (out2_sims_fits) from one

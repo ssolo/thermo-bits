@@ -1,8 +1,9 @@
 """Summary of the sample-size ladder: median extra bits per protein against n, plug-in and Miller-Madow, with the
 extrapolation to infinite n (fit of the family medians to a + b / n over the three largest n). usage: ladder_summ.py dir"""
-import sys, csv, collections, numpy as np
+import sys, os, csv, collections, numpy as np
 rng = np.random.default_rng(1)
 for m in (64, 128, 256):
+    if not os.path.exists('%s/res_ladder_nmax%d.tsv' % (sys.argv[1], m)): continue
     R = list(csv.DictReader(open('%s/res_ladder_nmax%d.tsv' % (sys.argv[1], m)), delimiter='\t'))
     by = collections.defaultdict(dict)
     for r in R: by[r['cog']][int(r['n'])] = r

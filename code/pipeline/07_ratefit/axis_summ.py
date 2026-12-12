@@ -14,7 +14,7 @@ def mci(x):
 root = sys.argv[1]; seeds = sys.argv[2].split(',') if len(sys.argv) > 2 else ['7001', '8001', '9001']; pref = sys.argv[3] if len(sys.argv) > 3 else 'axis_s'
 T = []
 for s in seeds:
-    fs = [f for f in glob.glob(os.path.join(root, pref + s, 'part_*.tsv')) if os.path.getsize(f) > 0]
+    fs = [f for f in sorted(glob.glob(os.path.join(root, pref + s, 'part_*.tsv'))) if os.path.getsize(f) > 0]
     if fs: T.append(pd.concat([pd.read_csv(f, sep='\t') for f in fs], ignore_index=True))
 d = pd.concat(T, ignore_index=True); d = d[d.cog.notna()]
 FITS = [('counts', 'counts'), ('rf2, chronogram', 'chr'), ('rf2, RED', 'red'), ('rf2, bac120 branch lengths', 'sub'),

@@ -1,0 +1,22 @@
+time axis test: 1796 family draws, 614 families, median 3 draws per family, median n 22, median L 139
+share of the splits of the GTDB tree of a sample found in its chronogram tree: mean nan
+
+== difference in stationary information, thermophiles minus mesophiles (bits per domain), mean over families
+  counts                          +15.05 ( +13.75 to  +16.27)   per column 0.1085
+  rf2, RED                         +6.67 (  +4.77 to   +8.69)   per column 0.0483
+  rf2, bac120 branch lengths       +8.96 (  +7.02 to  +10.93)   per column 0.0648
+  IQ-TREE, RED scaled              +4.60 (  +2.80 to   +6.43)   per column 0.0362
+  IQ-TREE, free branch lengths     +7.93 (  +6.28 to   +9.57)   per column 0.0584
+
+== paired differences between fits (same alignments)
+  sub      minus red        +2.29 (  +1.55 to   +3.04)   r across families 0.92
+  iqfree   minus iqred      +3.34 (  +1.62 to   +5.01)   r across families 0.52
+  iqred    minus red        -2.07 (  -2.82 to   -1.33)   r across families 0.92
+
+== log2 rate ratio, thermophiles over mesophiles (rf2)
+  red    -0.37 (  -0.43 to   -0.31)
+  sub    -0.06 (  -0.12 to   +0.00)
+
+== log-likelihood of the same alignments, per family and draw (mean over draws), differences
+  sub      minus red      mean  +13.84 ( +11.00 to  +16.81)  median    +8.71  share of families > 0: 0.64
+  iqfree   minus iqred    mean +294.48 (+276.89 to +312.08)  median  +227.77  share of families > 0: 1.00

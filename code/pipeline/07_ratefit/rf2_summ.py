@@ -12,7 +12,7 @@ def mci(x):
     b = [rng.choice(x, len(x)).mean() for _ in range(2000)]; return '%+6.2f (%+6.2f to %+6.2f)' % (x.mean(), *np.percentile(b, [2.5, 97.5]))
 root = sys.argv[1]
 for run in sorted(glob.glob(os.path.join(root, '*'))):
-    fs = glob.glob(os.path.join(run, 'part_*.tsv'))
+    fs = sorted(glob.glob(os.path.join(run, 'part_*.tsv')))
     if not fs: continue
     d = pd.concat([pd.read_csv(f, sep='\t') for f in fs], ignore_index=True)
     name = os.path.basename(run)

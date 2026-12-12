@@ -1,0 +1,4 @@
+cog	setting	eps	n	L	real_dD	fit_dD	one_dD	counts_dD	fit_lr	true_mu_ratio	iqfree_dD
+COG0456	tilt	0.04	15	82	5.542	2.650	6.007	10.020	-0.6376	1.000	5.136
+COG0456	rate	0.04	15	82	0.954	0.127	3.480	5.559	-0.7004	0.800	-10.218
+COG0456	both	0.04	15	82	-6.447	-8.672	-6.577	6.068	-0.5291	0.800	-8.355
