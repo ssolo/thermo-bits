@@ -111,7 +111,7 @@ section share a prefix and stay in the kernel.
 | `notebooks/sections/sec4a_S2_counts.py` | SI section S2 | `s1f_*` | 562 | 9 |
 | `notebooks/sections/sec4b_S3_rate.py` | SI section S3 | `s3_*` | 407 | 13 |
 | `notebooks/sections/sec4c_S4_windows.py` | SI section S4 | `s4_*` | 922 | 20 |
-| `notebooks/sections/sec4d_S5_model.py` | SI section S5 | `s5_*` | 697 | 15 |
+| `notebooks/sections/sec4d_S5_model.py` | SI section S5 | `s5_*` | 696 | 15 |
 | `notebooks/sections/sec4e_S6_lineage_rate.py` | SI section S6 | `s6_*`, `s7f_*` | 435 | 12 |
 | `notebooks/sections/sec4f_S7_sites.py` | SI section S7 | `s7_*` | 636 | 16 |
 | `notebooks/sections/sec4g_S8_covariates.py` | SI section S8 | `s10f_*`, `s9f_*` | 514 | 5 |
@@ -125,7 +125,7 @@ In order (the order matters: `windows.json` first). `$A` = `code/analysis`, `$F`
 |---|---|---|
 | windows | `$A/windows.py` | `results/analysis/windows.txt`; windows.json  (reads pooled_designs.json) |
 | windows_all | `$A/windows_all.py` | `results/analysis/windows_all.txt`; windows_all.json |
-| win4 | `$A/win4.py` | `results/analysis/win4.txt`; win4.json     (reads windows.json, two_draws_20261203/windows.json) |
+| win4 | `$A/win4.py` | `results/analysis/win4.txt`; win4.json     (reads windows.json, two_draws/windows.json) |
 | genome_counts | `$A/genome_counts.py` | `results/analysis/genome_counts.txt`; genome_counts.json |
 | meso_pools | `$A/meso_pools.py` | `results/analysis/meso_pools.txt`; meso_pools.json |
 | class_orders | `$A/class_orders.py` | `results/analysis/class_orders.txt`; class_orders.json |
@@ -142,6 +142,7 @@ In order (the order matters: `windows.json` first). `$A` = `code/analysis`, `$F`
 | burial_rate | `$A/burial_rate.py` | `results/analysis/burial_rate.txt` |
 | burial_eq5 | `$A/burial_eq5.py` | `results/analysis/burial_eq5.txt` |
 | ladder_summ | `$P5/ladder_summ.py` | `results/analysis/ladder_summ.txt`; Table S1, corrected estimator |
+| summ_res | `$P5/summ_res.py` | `results/analysis/summ_res.txt`; Table S1 and the contrasts of SI Secs. S2 and S8, one row per table |
 | rf2_summ | `$P7/rf2_summ.py` | `results/analysis/rf2_summ.txt`; Tables S2, S3 |
 | simiq_summ | `$P7/simiq_summ.py` | `results/analysis/simiq_summ.txt`; simulations with free branch lengths |
 | axis_summ | `$P7/axis_summ.py` | `results/analysis/axis_summ_main.txt`; Table S4 |
@@ -155,7 +156,7 @@ In order (the order matters: `windows.json` first). `$A` = `code/analysis`, `$F`
 | SI fig:allest | `$F/figS_rate.py` | `results/analysis/figS_rate.txt`; `figures/figS_rate.pdf` |
 | SI fig:windows | `$F/figS_windows.py` | `figures/figS_windows.pdf` |
 | SI fig:checks | `$F/figS_checks.py` | `figures/figS_checks.pdf` |
-| SI fig:S1 | `$F/figS1.py` | `figures/figS1.pdf`; first output: Fig. 1 of the earlier draft, not used |
+| SI fig:S1 | `$F/figS1.py` | `figures/figS1.pdf` |
 | SI fig:dnds | `$F/figS4.py` | `figures/figS4.pdf` |
 | SI fig:tilt | `$F/figS_tilt.py` | `figures/figS_tilt.pdf` |
 | SI fig:meso | `$F/figS2.py` | `results/analysis/figS2.txt`; `figures/figS2.pdf` |

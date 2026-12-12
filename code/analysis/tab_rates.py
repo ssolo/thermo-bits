@@ -3,7 +3,7 @@
 the RED spanned, the marker tree length, the rate per class on RED and the free tree length (each family averaged over its
 draws, 95% bootstrap over families). Draws of analysis/win_src.py (eight by default; WINDOWS_SRC=draws2 for the two of
 3 Dec). Writes tables/tab_rates_windows.tex and results/analysis/tab_rates.json. Reads only. ASCII only.
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): /usr/bin/python3 analysis/tab_rates.py > analysis/tab_rates.txt"""
+usage: see run_all.sh."""
 import os, sys, json, warnings, numpy as np, pandas as pd
 warnings.filterwarnings('ignore'); rng = np.random.default_rng(5)
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..')); import paths; sys.path.insert(0, HERE); import win_src

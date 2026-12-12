@@ -19,8 +19,8 @@ For each of ten splits of the measured genomes into training and held-out genome
 2. a gating classifier (XGBoost, classes weighted to balance) is trained to separate
    genomes of 45 degrees C or above from the others;
 3. two regressors (XGBoost, squared error) are trained, one on the genomes below 45
-   degrees C and one on those at or above (and, for each, the 10% and 90% quantile
-   regressors, which the paper does not use).
+   degrees C and one on those at or above (the script also trains 10% and 90% quantile
+   regressors for each, which are stored in the model file).
 
 The prediction of a split is `p_low * regressor_low + p_high * regressor_high`, with the
 probabilities of the gating classifier. We report the mean over the ten splits
@@ -43,7 +43,7 @@ tree 0.7, L1 1.0, L2 2.0, minimal child weight 5, histogram method; seed 42 + sp
 Environment of the runs: Python 3.11.4, xgboost 3.1.1, scikit-learn 1.6.1, numpy 2.2.3,
 pandas 2.2.3; DuckDB 1.5.4.
 
-## Validation (log of the run that produced `pred_ogt.tsv`)
+## Validation
 
 Our COG counts against those of the training table, for the 3,543 of 3,677 training
 genomes that are in our database: 99.2% of the cells are identical and presence or

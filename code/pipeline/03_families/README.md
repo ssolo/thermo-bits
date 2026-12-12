@@ -14,9 +14,9 @@ Commands (no arguments; submit from `$THERMO_WORK` after sourcing `config.sh`):
 
 ## Protein identifiers of the family members
 
-`protein_ids.sbatch` (run on 4 Dec 2026, after the analysis, for this repository): the FASTA headers carry the
+`protein_ids.sbatch`: the FASTA headers carry the
 genome but not the protein, so the job matches every sequence of the three family sets back to the GTDB proteome
-database by genome, root COG and sequence, and writes `repo_export/family_members.tsv.gz` with the protein
+database by genome, root COG and sequence, and writes `family_members/family_members.tsv.gz` with the protein
 identifier, contig, start, end, strand, length, MD5 of the sequence, all eggNOG 5 groups, the KEGG orthologue and the
 Pfam domains. All 1,341,727 sequences were matched, each to one protein. The table is split by set in the data
 archive (`family_members_<set>.tsv.gz`).

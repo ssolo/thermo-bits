@@ -3,7 +3,7 @@
 lengths (IQ-TREE), a rate per class on RED (our model; IQ-TREE with the RED tree scaled), marker branch lengths, and
 the three rate ratios (markers per RED, rate per class on RED, free tree length per RED). Family means over the
 draws of analysis/win_src.py (eight by default; WINDOWS_SRC=draws2 for the two of 3 Dec), mean over families, 95% bootstrap over families. Writes analysis/windows_all.json. Reads only. ASCII only.
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): python3 analysis/windows_all.py > analysis/windows_all.txt"""
+usage: see run_all.sh."""
 import glob, os, sys, json, warnings, numpy as np, pandas as pd
 warnings.filterwarnings('ignore'); rng = np.random.default_rng(2)
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..')); import paths

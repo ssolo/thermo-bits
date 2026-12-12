@@ -15,7 +15,7 @@ step() { echo "== $*"; }
 # ---- 1. analysis layer (order matters: windows.json first)
 step windows;        $PY $A/windows.py       > $O/windows.txt          # -> windows.json  (reads pooled_designs.json)
 step windows_all;    $PY $A/windows_all.py   > $O/windows_all.txt      # -> windows_all.json
-step win4;           $PY $A/win4.py          > $O/win4.txt             # -> win4.json     (reads windows.json, two_draws_20261203/windows.json)
+step win4;           $PY $A/win4.py          > $O/win4.txt             # -> win4.json     (reads windows.json, two_draws/windows.json)
 step genome_counts;  $PY $A/genome_counts.py > $O/genome_counts.txt    # -> genome_counts.json
 step meso_pools;     $PY $A/meso_pools.py    > $O/meso_pools.txt       # -> meso_pools.json
 step class_orders;   $PY $A/class_orders.py  > $O/class_orders.txt     # -> class_orders.json
@@ -34,6 +34,7 @@ step burial_eq5;     $PY $A/burial_eq5.py "$RF/out2_sims_fits/fit_LG_RED_tm_cols
 # summaries of the pipeline runs behind SI Tables S1 to S5 and S15 (the scripts of code/pipeline, on the stored tables)
 P5=code/pipeline/05_counts; P7=code/pipeline/07_ratefit; SX=$RF/out2_sims_extra
 step ladder_summ;    $PY $P5/ladder_summ.py results/counts/ladder > $O/ladder_summ.txt                      # Table S1, corrected estimator
+step summ_res;       $PY $P5/summ_res.py $(find results/counts -name 'res_*.tsv' -not -path '*/ladder/*' | LC_ALL=C sort) > $O/summ_res.txt   # Table S1 and the contrasts of SI Secs. S2 and S8, one row per table
 step rf2_summ;       $PY $P7/rf2_summ.py $RF/out2_sims_fits > $O/rf2_summ.txt                               # Tables S2, S3
 step simiq_summ;     $PY $P7/simiq_summ.py $SX/simiq_s33001 > $O/simiq_summ.txt                             # simulations with free branch lengths
 step axis_summ;      $PY $P7/axis_summ.py $RF/out2_pooled 7101,8101,9101 axisR_s > $O/axis_summ_main.txt    # Table S4
@@ -53,7 +54,7 @@ step "SI fig:strips";     $PY $F/figS_strips.py results/counts figures/figS_stri
 step "SI fig:allest";     $PY $F/figS_rate.py "$TMP" figures/figS_rate > $O/figS_rate.txt
 step "SI fig:windows";    $PY $F/figS_windows.py figures/figS_windows
 step "SI fig:checks";     $PY $F/figS_checks.py figures/figS_checks
-step "SI fig:S1";         $PY $F/figS1.py "$TMP"/prx_fig1 figures/figS1      # first output: Fig. 1 of the earlier draft, not used
+step "SI fig:S1";         $PY $F/figS1.py figures/figS1
 step "SI fig:dnds";       $PY $F/figS4.py figures/figS4
 step "SI fig:tilt";       $PY $F/figS_tilt.py figures/figS_tilt
 step "SI fig:meso";       $PY $F/figS2.py results/counts figures/figS2 > $O/figS2.txt

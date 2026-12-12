@@ -6,7 +6,7 @@ Run under SLURM. Source `code/pipeline/config.sh` in the submitting shell, then 
 
 | script | does | reads | writes (in `$THERMO_WORK`) |
 |---|---|---|---|
-| `extract.sbatch` | measured-temperature set: genome table and the proteins (root COG of eggNOG 5, 60 to 301 residues) of the genomes with a measured growth temperature | `ogt.tsv` (accession, measured temperature; no script recorded, see below), proteome database | `genomes.tsv`, `prot.tsv` |
+| `extract.sbatch` | measured-temperature set: genome table and the proteins (root COG of eggNOG 5, 60 to 301 residues) of the genomes with a measured growth temperature | `ogt.tsv` (accession, measured temperature; the compiled table of `DATA.md`, section on growth temperatures), proteome database | `genomes.tsv`, `prot.tsv` |
 | `pick_genomes.py` | predicted-temperature set: one genome per (GTDB genus, predicted temperature bin), best completeness | `genomes_all.tsv`, `pred_ogt.tsv` (both from `02_ogt/predict.sbatch`) | `pred/genomes.tsv`, `pred/acc.tsv` |
 | `pred_pipeline.sbatch` | runs `pick_genomes.py`, extracts the proteins of the chosen genomes, runs `03_families/select_fams.py` for Bacteria and Archaea | as above, proteome database | `pred/prot.tsv`, `pred/fam_Bacteria/*.fa`, `pred/fam_Archaea/*.fa` |
 | `pick_arc.py` | Archaea, second set: genomes with at least 798 distinct COGs, halophile classes dropped, GTDB family written in the `order` column | `genomes_all.tsv`, `pred_ogt.tsv`, `cogcounts.tsv` | `arc2/genomes.tsv`, `arc2/acc.tsv` |

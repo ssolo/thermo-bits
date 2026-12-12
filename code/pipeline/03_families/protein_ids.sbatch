@@ -13,7 +13,7 @@
 set -euo pipefail
 source "${THERMO_BITS_CONFIG:?source code/pipeline/config.sh before submitting}"
 W=${THERMO_WORK:?}; DB=${DUCKDB:?}; P=${GTDB_PROTEOME_PARQUET:?}
-O=$W/repo_export; mkdir -p $O; cd $O
+O=$W/family_members; mkdir -p $O; cd $O
 if [ ! -s seqs.tsv ]; then
 for s in pred_bacteria:pred/fam_Bacteria measured_bacteria:fam_Bacteria archaea:arc2/fam_Archaea; do
   n=${s%%:*}; d=$W/${s#*:}

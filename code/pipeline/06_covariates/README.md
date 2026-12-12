@@ -15,3 +15,8 @@ Run from `$THERMO_WORK` after sourcing `config.sh`.
 Launchers take no arguments (`sbatch $PIPELINE/06_covariates/prep_x.sbatch`, `extract_ko.sbatch`,
 `oxygen_predict.sbatch`). `tree_rate.py`, `lifestyle_join.py` and
 `lifestyle_classify.py` are run from the command line; their usage lines are in the docstrings.
+
+`cov_dt.tsv` and `cov_dt2.tsv` are `cov.tsv` with the predicted doubling times (`dt_grodon`, `dt_combo`) of the Phydon
+tables (`data/THIRD_PARTY.md`) joined on the accession; `cov_life.tsv`, `cov_life2.tsv` and `cov_life3.tsv` add the
+classes of `lifestyle_classify.py`, the KO scores and the aerobe probability. The columns of all of them are in
+`data/rate_cov.tsv`.

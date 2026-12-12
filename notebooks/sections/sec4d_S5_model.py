@@ -374,8 +374,7 @@ moves the population along $G$ without changing its shape, which is the content 
 the mode of the mesophile population at 5 kcal/mol, and writes $u$ with the mode $G_s$ of $\psi$, at which
 $u=\gamma k_BT$: $u(G)=\gamma k_BT\,e^{-(G-G_s)/k_BT}$.
 
-**Script and inputs.** `code/figures/figS1.py` computes the model and reads no data (its first output is a figure of
-an earlier draft that the paper does not use). The first cell below builds the curves as a data frame, one row per
+**Script and inputs.** `code/figures/figS1.py` computes the model and reads no data. The first cell below builds the curves as a data frame, one row per
 class and value of $G$; the second integrates them and checks the three statements above; the third draws the figure.
 """)
 

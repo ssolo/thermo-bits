@@ -2,7 +2,7 @@
 Purple: thermophiles against mesophiles; grey: two samples of mesophiles; marker shape codes the estimator
 (filled circle: free branch lengths, the estimate of the main text). Band and curves as in Fig. 2 of the main text.
 Data: analysis/windows.json, analysis/windows_all.json, analysis/si_control.json (analysis/si_tables.py).
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): python3 figS_windows.py figS_windows      ASCII only."""
+usage: see run_all.sh.      ASCII only."""
 import sys, os, json
 import numpy as np
 from pstyle import *

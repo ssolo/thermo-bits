@@ -150,12 +150,12 @@ PD = json.load(open(os.path.join(paths.ANALYSIS, 'pooled_designs.json'))) if os.
 for nm, pre, seeds in (('main', 'axisR_s', ['7101', '8101', '9101']), ('control', 'axisR_s', ['7201_mm', '8201_mm']), ('dated', 'axis_s', ['7001', '8001', '9001'])):
     p = tab(pre, seeds); e = ci(p.free); r = [float(np.exp(v)) for v in ci(p.lr)]; rr = [float(np.exp(v)) for v in ci(p.lrr)]
     OUT[nm] = dict(fam=int(len(p)), free=e, len_ratio=r, len_ratio_red=rr, L=float(p.L.mean()), n=float(p.n.mean()), nphyla=float(p.nphyla.mean()))
-    if PD is not None:            # the pooled designs do not depend on the draws of the windows: bootstrap intervals as first computed (3 Dec 2026),
+    if PD is not None:            # the pooled designs do not depend on the draws of the windows: bootstrap intervals as computed with the two-draw mode,
         o = PD[nm]                # so that they do not move with the random numbers that the windows consume; the means are checked to be the same
         assert o['fam'] == OUT[nm]['fam'] and abs(o['free'][0] - e[0]) < 1e-9 and abs(o['len_ratio'][0] - r[0]) < 1e-9 and abs(o['len_ratio_red'][0] - rr[0]) < 1e-9, nm
         OUT[nm] = o; e, r, rr = o['free'], o['len_ratio'], o['len_ratio_red']
     print('%-8s %d families, L %.1f, n %.1f, phyla %.1f: excess %.2f (%.2f to %.2f); tree length ratio %.3f (%.3f to %.3f); per RED %.3f (%.3f to %.3f)' % (nm, len(p), p.L.mean(), p.n.mean(), p.nphyla.mean(), *e, *r, *rr))
-# ---- added 4 Dec 2026; no random numbers are drawn here, so that the two-draw mode reproduces the output of 3 Dec
+# ---- no random numbers are drawn here, so that the two-draw mode reproduces results/analysis/two_draws
 rat = bs[:, 4] / bs[:, 0]; dif = bs[:, 4] - bs[:, 0]; sb = np.array([gls(X, s)[0] for s in bs[:2000]]); mb = np.array(OUT['fits']['Tg+14|drawn']['bits'])
 OUT['ratio_hot_cool'] = [float(y[4] / y[0])] + [float(v) for v in np.percentile(rat, [2.5, 97.5])]
 OUT['diff_hot_cool'] = [float(y[4] - y[0])] + [float(v) for v in np.percentile(dif, [2.5, 97.5])]

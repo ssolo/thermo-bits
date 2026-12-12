@@ -1,5 +1,5 @@
 """Small numbers quoted in the text that follow from the entropy form, gamma and the window results (analysis/windows.json).
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): /usr/bin/python3 analysis/misc_numbers.py > analysis/misc_numbers.txt"""
+usage: see run_all.sh."""
 import os, sys, json, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..')); import paths
 LN2 = np.log(2); K = 273.15; gam = 0.69; R = 1.987204e-3                      # kcal/(mol K)

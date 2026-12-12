@@ -1,13 +1,12 @@
 #!/bin/bash
 source "${THERMO_BITS_CONFIG:?source code/pipeline/config.sh before submitting}"
-# The four analyses of 3 Dec 2026 on the windows of growth temperature. Submits arrays of run3.sbatch only:
+# The analyses on the windows of growth temperature. Submits arrays of run3.sbatch only:
 # nothing is deleted and nothing is cancelled. A run directory that is already in out3/launch_ids.txt is skipped,
 # so a set that was submitted in part (limit on submitted jobs) can be submitted again without duplicates.
 # usage: bash launch_win4.sh <set> [partition, default compute]      sets:
 #   n14       five windows, four orders per phylum, at most 14 genomes per class, IQ-TREE 3.0.1, draws 71001 to 74001
 #   hot       >= 70 C, {2, 4} orders per phylum x IQ-TREE {2.3.6, 3.0.1}, draws 71001 to 78001 (the same seed gives the
 #             same sample to both versions; four orders, 3.0.1, 71001 and 72001 repeat run B)
-#   v2        the four cooler windows as in run B (four orders, at most 32, draws 71001 and 72001) with IQ-TREE 2.3.6
 #   w32       the four cooler windows as in run B (four orders, at most 32 genomes per class) with IQ-TREE 3.0.1, draws
 #             71001 to 78001 (71001 and 72001 repeat run B; with hot, four orders, 3.0.1: eight draws of all five)
 #   jack      jackknife over phyla, five windows as in run B (four orders, at most 32, draws 71001 and 72001), 3.0.1
@@ -41,8 +40,6 @@ case $SET in
          sub n14_${b%_*} axis 3 out3/n14_s${s}_t$b ${PER:-24} --seed $s --orders_per 4 --nmax 14 --tlo ${b%_*} --thi ${b#*_}; done; done;;
   hot) for s in $S8; do for o in 2 4; do for v in 2 3; do
          sub hot_o${o}v$v axis $v out3/hot_o${o}_v${v}_s$s ${PER:-48} --seed $s --orders_per $o --tlo 70 --thi 200; done; done; done;;
-  v2)  for s in $S2; do for b in 50_55 55_60 60_65 65_70; do
-         sub v2_${b%_*} axis 2 out3/win_v2_s${s}_t$b ${PER:-12} --seed $s --orders_per 4 --tlo ${b%_*} --thi ${b#*_}; done; done;;
   w32) for s in $S8; do for b in ${WINS:-"50_55 55_60 60_65 65_70"}; do
          sub w32_${b%_*} axis 3 out3/w32_s${s}_t$b ${PER:-4} --seed $s --orders_per 4 --tlo ${b%_*} --thi ${b#*_}; done; done;;
   jack) for s in $S2; do for b in $WIN; do
@@ -56,5 +53,5 @@ case $SET in
          sub mesobal axis 3 out3/mesobal_s$s ${PER:-12} --seed $s --orders_per 4 --tlo 33 --thi 38 --mlo 20 --mhi 27 --balance; done;;
   mesomatch) for s in $S8; do
          sub mesomatch axis 3 out3/mesomatch_s$s ${PER:-12} --seed $s --orders_per 4 --tlo 33 --thi 38 --mlo 20 --mhi 27 --balance --match 256; done;;
-  *) echo "set: n14 | hot | v2 | w32 | jack | meso | mesofree | mesobal | mesomatch"; exit 2;;
+  *) echo "set: n14 | hot | w32 | jack | meso | mesofree | mesobal | mesomatch"; exit 2;;
 esac

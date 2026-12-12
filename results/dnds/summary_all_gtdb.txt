@@ -1,6 +1,3 @@
-400
-0
-    400  COMPLETED 
 pairs 132130 with amino acid counts 132252
 pairs with covariates 132130
 pairs with both temperatures 61235 by class [('below 20', 243), ('20-40', 53534), ('40-50', 5203), ('50-60', 1623), ('60-70', 513), ('70 up', 119)]
@@ -93,53 +90,8 @@ exchanges (share of all differences, thermophile vs mesophile pairs, protein div
   most enriched in thermophiles: KR 0.0717 vs 0.0308 (log2 +1.22, BLOSUM +2); EK 0.0264 vs 0.0135 (log2 +0.96, BLOSUM +1); ER 0.0073 vs 0.0038 (log2 +0.92, BLOSUM +0); FL 0.0243 vs 0.0142 (log2 +0.78, BLOSUM +0); EG 0.0152 vs 0.0100 (log2 +0.60, BLOSUM -2); HY 0.0090 vs 0.0060 (log2 +0.57, BLOSUM +2); LP 0.0058 vs 0.0039 (log2 +0.57, BLOSUM -3); LS 0.0059 vs 0.0041 (log2 +0.54, BLOSUM -2); GR 0.0091 vs 0.0065 (log2 +0.50, BLOSUM -2); IL 0.0398 vs 0.0289 (log2 +0.46, BLOSUM +2); IM 0.0121 vs 0.0092 (log2 +0.40, BLOSUM +1); QR 0.0208 vs 0.0161 (log2 +0.37, BLOSUM +1)
   most depleted in thermophiles: AD 0.0046 vs 0.0118 (log2 -1.37, BLOSUM -2); AQ 0.0027 vs 0.0059 (log2 -1.13, BLOSUM -1); AP 0.0093 vs 0.0172 (log2 -0.89, BLOSUM -1); AK 0.0031 vs 0.0054 (log2 -0.79, BLOSUM -1); AG 0.0154 vs 0.0252 (log2 -0.71, BLOSUM +0); AE 0.0133 vs 0.0218 (log2 -0.71, BLOSUM -1); ST 0.0202 vs 0.0330 (log2 -0.71, BLOSUM +1); AS 0.0299 vs 0.0478 (log2 -0.68, BLOSUM +1); LQ 0.0033 vs 0.0051 (log2 -0.62, BLOSUM -2); NT 0.0052 vs 0.0078 (log2 -0.57, BLOSUM +0); KT 0.0050 vs 0.0075 (log2 -0.56, BLOSUM -1); ET 0.0034 vs 0.0050 (log2 -0.55, BLOSUM -1)
   mean BLOSUM62 score of a difference: thermophile 0.460, mesophile 0.310
-bd/res_m_low_vs_high_n8.tsv
-bd/res_m_low_vs_high_s2_n8.tsv
-bd/res_m_low_vs_high_s_n8.tsv
-bd/res_m_low_vs_mid_n8.tsv
-bd/res_m_low_vs_vhigh_n8.tsv
-bd/res_t_low_vs_high_n4.tsv
-bd/res_t_low_vs_high_n6.tsv
-bd/res_tm_any_n4.tsv
-bd/res_tm_any_n6.tsv
-bd/res_tm_any_n8.tsv
-bd/res_tm_hi_n4.tsv
-bd/res_tm_hi_n6.tsv
-bd/res_tm_lo_n4.tsv
-bd/res_tm_lo_n6.tsv
-bd/res_tr_b1_n8.tsv
-bd/res_tr_b2_n8.tsv
-bd/res_tr_b4_n8.tsv
-bd/res_tr_b5_n8.tsv
-bd/res_tr_b6_n8.tsv
-bd/res_trs_b1_n8.tsv
-bd/res_trs_b2_n8.tsv
-bd/res_trs_b4_n8.tsv
-bd/res_trs_b5_n8.tsv
-bd/res_trs_b6_n8.tsv
-m_low_vs_high_n8                   fam  637 L  124 | KL   -1.8 ( -2.5 to  -0.9)  41% | Hdrop   +0.5 ( -0.7 to  +1.2) | per res -0.016 | ogt 31.6 33.0 ctl   +0.0 ( -0.0 to  +0.0)
-m_low_vs_high_s2_n8                fam  133 L  117 | KL   -2.6 ( -4.6 to  -1.0)  38% | Hdrop   -1.0 ( -2.3 to  +1.2) | per res -0.025 | ogt 30.9 32.2 ctl   -0.0 ( -0.1 to  +0.0)
-m_low_vs_high_s_n8                 fam   55 L  127 | KL   -1.0 ( -5.3 to  +1.6)  44% | Hdrop   -1.7 ( -5.0 to  +0.4) | per res -0.005 | ogt 33.0 33.8 ctl   +0.0 ( -0.1 to  +0.0)
-m_low_vs_mid_n8                    fam  772 L  123 | KL   -0.8 ( -1.2 to  -0.3)  43% | Hdrop   -0.6 ( -1.0 to  -0.0) | per res -0.007 | ogt 31.8 32.2 ctl   +0.0 ( -0.0 to  +0.0)
-m_low_vs_vhigh_n8                  fam    6 L  110 | KL   -7.7 (-11.7 to  +7.6)  33% | Hdrop   -0.1 (-10.0 to  +9.9) | per res -0.061 | ogt 30.8 32.1 ctl   +0.0 ( -0.1 to  +0.3)
-t_low_vs_high_n4                   fam  506 L  144 | KL   -1.6 ( -2.1 to  -0.8)  40% | Hdrop   -0.1 ( -0.7 to  +0.4) | per res -0.012 | ogt 65.3 63.7 ctl   +0.0 ( -0.0 to  +0.1)
-t_low_vs_high_n6                   fam  435 L  141 | KL   -1.3 ( -2.2 to  -0.5)  42% | Hdrop   +0.3 ( -0.9 to  +1.0) | per res -0.010 | ogt 65.3 63.7 ctl   -0.1 ( -0.1 to  +0.0)
-tm_any_n4                          fam  720 L  134 | KL   +6.7 ( +5.7 to  +7.5)  80% | Hdrop   +8.8 ( +8.0 to  +9.5) | per res +0.051 | ogt 63.3 34.5 ctl   -0.0 ( -0.1 to  +0.0)
 tm_any_n6                          fam  627 L  133 | KL   +9.1 ( +8.3 to +10.3)  86% | Hdrop  +11.3 (+10.5 to +12.3) | per res +0.071 | ogt 63.4 34.5 ctl   +0.1 ( -0.0 to  +0.1)
-tm_any_n8                          fam  542 L  131 | KL  +10.6 ( +9.2 to +12.1)  87% | Hdrop  +12.5 (+11.5 to +13.6) | per res +0.084 | ogt 63.4 34.5 ctl   +0.0 ( -0.0 to  +0.1)
-tm_hi_n4                           fam  512 L  142 | KL   +8.7 ( +7.6 to  +9.6)  82% | Hdrop  +10.8 ( +9.9 to +11.6) | per res +0.066 | ogt 62.8 35.2 ctl   -0.0 ( -0.1 to  +0.0)
 tm_hi_n6                           fam  401 L  140 | KL  +11.7 (+10.5 to +12.9)  86% | Hdrop  +13.6 (+12.4 to +15.0) | per res +0.092 | ogt 62.8 35.2 ctl   -0.0 ( -0.1 to  +0.0)
-tm_lo_n4                           fam  566 L  142 | KL   +6.6 ( +5.5 to  +7.5)  78% | Hdrop  +10.2 ( +9.4 to +11.3) | per res +0.049 | ogt 64.1 34.3 ctl   +0.0 ( -0.1 to  +0.1)
 tm_lo_n6                           fam  472 L  138 | KL   +9.1 ( +8.0 to +10.2)  83% | Hdrop  +12.8 (+11.6 to +14.7) | per res +0.069 | ogt 64.0 34.3 ctl   +0.0 ( -0.1 to  +0.1)
-tr_b1_n8                           fam  449 L  128 | KL   -1.5 ( -2.2 to  -0.7)  40% | Hdrop   -1.5 ( -2.3 to  -0.4) | per res -0.012 | ogt 31.3 31.7 ctl   +0.1 ( -0.0 to  +0.2)
-tr_b2_n8                           fam  764 L  122 | KL   -0.8 ( -1.3 to  -0.3)  45% | Hdrop   -0.4 ( -0.8 to  +0.1) | per res -0.007 | ogt 31.8 32.1 ctl   +0.0 ( -0.0 to  +0.1)
-tr_b4_n8                           fam  780 L  122 | KL   +1.1 ( +0.5 to  +1.4)  57% | Hdrop   +0.6 ( +0.2 to  +1.1) | per res +0.009 | ogt 32.3 32.1 ctl   -0.0 ( -0.1 to  +0.0)
-tr_b5_n8                           fam  704 L  123 | KL   +0.8 ( +0.1 to  +1.6)  55% | Hdrop   -0.2 ( -0.9 to  +0.7) | per res +0.009 | ogt 32.7 32.1 ctl   +0.0 ( -0.0 to  +0.0)
-tr_b6_n8                           fam  141 L  115 | KL   +3.0 ( +1.3 to  +5.0)  62% | Hdrop   +0.6 ( -2.1 to  +1.8) | per res +0.023 | ogt 33.2 31.8 ctl   -0.1 ( -0.2 to  -0.0)
-trs_b1_n8                          fam  202 L  125 | KL   -0.8 ( -2.3 to  +0.3)  46% | Hdrop   -0.6 ( -1.6 to  +0.7) | per res -0.007 | ogt 31.4 32.0 ctl   +0.1 ( -0.0 to  +0.1)
-trs_b2_n8                          fam  673 L  123 | KL   -0.6 ( -1.0 to  +0.1)  46% | Hdrop   -0.3 ( -0.8 to  +0.4) | per res -0.005 | ogt 32.0 32.4 ctl   -0.0 ( -0.1 to  +0.0)
-trs_b4_n8                          fam  716 L  123 | KL   +0.8 ( +0.0 to  +1.5)  54% | Hdrop   +0.5 ( -0.0 to  +1.2) | per res +0.007 | ogt 32.7 32.6 ctl   +0.0 ( -0.0 to  +0.1)
-trs_b5_n8                          fam  476 L  121 | KL   +1.4 ( +0.2 to  +2.4)  55% | Hdrop   +0.4 ( -0.3 to  +1.3) | per res +0.010 | ogt 32.8 32.4 ctl   -0.0 ( -0.1 to  +0.0)
-trs_b6_n8                          fam   35 L  113 | KL   +2.6 ( -3.1 to  +7.3)  54% | Hdrop   -2.9 ( -5.1 to  +5.9) | per res +0.030 | ogt 33.4 32.2 ctl   +0.1 ( -0.1 to  +0.3)
 
 [exited with code 0]

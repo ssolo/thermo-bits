@@ -4,7 +4,7 @@ dashed mean-cost line and the legend of c, the y axes named as the excess from t
 Bacteria and Archaea, measured or predicted temperatures (points; open: same phyla in both samples), c) excess per
 column against substitution cost, d) excess per column against burial, with its entropy part and background term
 (../figdata/burial_split.tsv).
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): figS_counts.py <thermophily dir> <out stem>, e.g. python3 figS_counts.py ../.. figS_counts"""
+usage: see run_all.sh."""
 import sys, os, csv, collections
 from figstyle import *
 R, stem = sys.argv[1], sys.argv[2]

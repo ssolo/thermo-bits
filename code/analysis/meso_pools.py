@@ -1,7 +1,7 @@
 """Genomes of the set in the two classes of the mesophile comparison (SI section S4): warm 33 <= t < 38 C, cool 20 <= t <= 27 C
 (the bounds of ratefit/rf2.py candidates(): thermophile class tlo <= t < thi, mesophile class mlo <= t <= mhi).
 Classes on temperatures with one decimal, as in the alignment headers that the sampler reads; means from the table values.
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): /usr/bin/python3 analysis/meso_pools.py > analysis/meso_pools.txt      ASCII only."""
+usage: see run_all.sh.      ASCII only."""
 import os, json
 import pandas as pd
 import sys

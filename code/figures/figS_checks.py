@@ -6,7 +6,7 @@ draws of the jackknife, with the estimates without one phylum (ticks). C) mesoph
 of 20 to 27 C, three ways of drawing the classes, against the RED spanned by the warm class relative to the cool one
 (circles: free branch lengths, squares: counts); line and band: gamma*ddG for the genomes drawn (Tm = Tg + 14 K, and
 Tm = Tg to Tg + 25 K). Data: analysis/windows.json, analysis/win4.json (environment WINDOWS_JSON, WIN4_JSON for tests).
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): python3 figS_checks.py figS_checks      ASCII only."""
+usage: see run_all.sh.      ASCII only."""
 import sys, os, json
 import numpy as np
 from pstyle import *

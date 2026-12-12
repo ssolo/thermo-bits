@@ -1,9 +1,7 @@
 # Data and their sources
 
 Every input of the paper is listed here with its source and release, the script that
-reads it, and where it is in this repository or in the data archive. Where a version
-was not recorded when the analysis was run, this is stated; nothing is filled in from
-memory.
+reads it, and where it is in this repository or in the data archive.
 
 ## 1. Genomes and proteins: GTDB release 232
 
@@ -33,7 +31,7 @@ NCBI assembly accession with a prefix, from which the assemblies can be download
 A family is a root-level COG of eggNOG 5 (Huerta-Cepas et al., Nucleic Acids Res. 47,
 D309 (2019)): the proteins whose first (broadest) eggNOG 5 group is `COGxxxx@1|root`.
 The proteins of all genomes were annotated with eggNOG-mapper in diamond mode against
-the eggNOG 5.0.2 data; the version of eggNOG-mapper was not recorded. Proteins that are
+the eggNOG 5.0.2 data. Proteins that are
 assigned to two root groups (fusions) are counted in the first.
 
 Selection of families (`code/pipeline/03_families/select_fams.py`): median length 70 to

@@ -12,6 +12,7 @@ seen from the CPU jobs). Submit after sourcing `config.sh`: CPU jobs from `$THER
 | `fold.sbatch <set>`, `fold_rev.sbatch <set>` | OmegaFold (model 1) on 32 slices of `sets/<set>/seqs.fa`; the second worker takes each slice from the long end | `seqs.fa` | `sets/<set>/pdb/<id>.pdb` |
 | `tokscore.sbatch <set>`, `prosst_score.py` | ProSST structure tokens of the models, then ProSST-2048 log-probabilities | `pdb/` | `sets/<set>/score/*.npz` |
 | `esmif_install.sbatch`, `esmif_score.sbatch <set>`, `esmif_score.py` | second model: ESM-IF1 scores of the same structures | `seqs.fa`, `pdb/` | `sets/<set>/score_if/slice<k>.npz` |
+| `esmif_analyze.py <tsu set dir> <plm set dir> <out prefix>` | the same comparison from the ESM-IF1 scores, their calibration against measured stability changes, and the families scored by both models | set directories with `score_if/` | printed summary (`results/plm/summary_esmif.txt`) |
 | `plm_analyze.py <set dir> <out prefix>` | thermophile against mesophile from the ProSST scores, per protein and per substitution | `map.tsv`, `aln/`, `score/*.npz` | `<prefix>.proteins.tsv`, `.logratio.{hot,meso}.tsv` (`results/plm/full.*`) |
 | `site_test.py` | per alignment column: excess against the cost of substitutions at the site | set directory | `<prefix>.site.tsv` (`results/plm/full.site.tsv`) |
 | `accept_curves2.sbatch`, `accept_curves2.py <set dir> out.npz` | per-family histograms of accepted and possible substitutions against ProSST score and pair identity | `$PLM_SETS/plm` | `accept_curves2.npz` (`results/plm/accept_curves2.npz`, input of `code/analysis/tilt_*.py`) |
@@ -23,6 +24,5 @@ seen from the CPU jobs). Submit after sourcing `config.sh`: CPU jobs from `$THER
 External code, not in this repository: `tokscore.sbatch` calls `$AFDB_TOK/code/prosst_fast.py` (ProSST structure
 tokeniser from a separate project checkout); OmegaFold, ProSST and ESM-IF1 are installed by the two install launchers.
 
-In the original project the GPU scripts sat in a sub-directory `plm/`; here they are in this directory. No command
-lines were recorded for `plm_analyze.py`, `site_test.py`, `tsu_prep.py`, `tsu_calib.py`, `meltome.py` and
-`meltome_fam.py`; their usage lines are in the docstrings.
+Usage lines of the Python scripts are in their docstrings. The printed summaries of `plm_analyze.py` and
+`esmif_analyze.py` are `results/plm/full_summary.txt` and `results/plm/summary_esmif.txt`.

@@ -1,4 +1,4 @@
-"""Tables and numbers of the SI Appendix (3 Dec 2026):
+"""Tables and numbers of the SI Appendix:
   tables/tab_windows.tex    samples of the windows of growth temperature
   tables/tab_winexcess.tex  excess with free branch lengths per window, with the prediction
   tables/tab_winrates.tex   every estimator of the excess and every measure of the rate per window
@@ -8,7 +8,7 @@
 and, on stdout, the stability differences for 140 residues at 35 and 65 C and the numbers quoted in the SI text.
 Sources: analysis/windows.json (windows.py), analysis/windows_all.json (windows_all.py), ratefit/out2_pooled,
 committee_20261203/physics/window.py.
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): python3 analysis/si_tables.py > analysis/si_tables.txt      ASCII only."""
+usage: see run_all.sh.      ASCII only."""
 import sys, os, json, math, glob
 import numpy as np
 import pandas as pd

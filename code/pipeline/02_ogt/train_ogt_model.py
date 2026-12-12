@@ -38,7 +38,7 @@ def augment_counts(X, n_clones, mean_fp, mean_fn, rng):
 
 def train_robust(Xtr, ytr, seed, n_clones=100):
     """7-tuple MoE (clf, rlo, rhi, rlo10, rlo90, rhi10, rhi90): point estimate from
-    clf/rlo/rhi (indices 0-2, == the old 3-tuple) plus q10/q90 quantile regressors per
+    clf/rlo/rhi (indices 0-2) plus q10/q90 quantile regressors per
     expert (indices 3-6) so predict can emit combined_var (law of total variance) for
     the OGT calibration-error panel. Verbatim recipe of reproduce_ogt_ancestral.train_moe."""
     from xgboost import XGBClassifier, XGBRegressor

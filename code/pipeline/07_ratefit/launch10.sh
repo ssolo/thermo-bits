@@ -11,4 +11,4 @@ echo tests $T1 $T2 $T3
 n2=$(( ($(wc -l < cogs_all.txt) + 1) / 2 - 1 )); n4=$(( ($(wc -l < cogs_all.txt) + 3) / 4 - 1 ))
 for s in 7101 8101; do echo gene_$s $(sbatch --parsable -p compute -t 8:00:00 --dependency=afterok:$T1 --array=0-$n2 -J axG_$s $PIPELINE/07_ratefit/geneaxis.sbatch $s cogs_all.txt 2); done
 for s in 27001 28001; do echo a2_$s $(sbatch --parsable -p short --dependency=afterok:$T2 --array=0-$n4 -J f_a2_$s $PIPELINE/07_ratefit/rf2.sbatch fit out2/fit_LG_RED_tm_a2_s$s cogs_all.txt 4 --exch LG --time RED --classes tm --alpha2 --savew --seed $s); done
-for s in 29001 30001; do echo br_$s $(sbatch --parsable -p compute --dependency=afterok:$T3 --array=0-$n4 -J f_br_$s $PIPELINE/07_ratefit/rf2.sbatch fit out2/fit_LG_RED_tm_o4g1_s$s cogs_all.txt 4 --exch LG --time RED --classes tm --orders_per 4 --genera_per 1 --savew --seed $s); done
+for s in 29001; do echo br_$s $(sbatch --parsable -p compute --dependency=afterok:$T3 --array=0-$n4 -J f_br_$s $PIPELINE/07_ratefit/rf2.sbatch fit out2/fit_LG_RED_tm_o4g1_s$s cogs_all.txt 4 --exch LG --time RED --classes tm --orders_per 4 --genera_per 1 --savew --seed $s); done

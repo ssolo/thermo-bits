@@ -1,6 +1,6 @@
 """Genomes of the set by predicted growth temperature, and the genomes and phyla drawn in the windows (SI sections S1 and S4).
 Sources: streamlined/genomes.tsv (acc, ogt, domain, phylum, ...), the draws and fits of analysis/win_src.py (family, class t/m, genome).
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): python3 analysis/genome_counts.py > analysis/genome_counts.txt      ASCII only."""
+usage: see run_all.sh.      ASCII only."""
 import os, sys, json
 import numpy as np
 import pandas as pd

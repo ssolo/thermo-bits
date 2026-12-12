@@ -1,10 +1,10 @@
-"""Tables of the checks of the windows of growth temperature (SI Appendix, section S4; 4 Dec 2026):
+"""Tables of the checks of the windows of growth temperature (SI Appendix, section S4):
   tables/tab_draws.tex  draws of genomes and sample size (at most 32 against at most 14 genomes per class)
   tables/tab_jack.tex   jackknife over phyla in the windows
   tables/tab_meso.tex   mesophiles of 33 to 38 C against mesophiles of 20 to 27 C, four ways of drawing the classes
 Sources: analysis/win4.json (win4.py) and analysis/windows.json (windows.py); nothing is fitted here.
 Environment: WIN4_JSON, WINDOWS_JSON, SI_OUT (for tests).
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): python3 analysis/si_checks.py > analysis/si_checks.txt      ASCII only."""
+usage: see run_all.sh.      ASCII only."""
 import os, json, math
 import numpy as np
 import sys

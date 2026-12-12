@@ -1,6 +1,6 @@
 """SI figure (one column): excess of thermophile domains from the counts, family by family, with the control of two
-mesophile samples (200 families, measured growth temperatures, n = 8 lineages per class).  Panel B of the old Fig. 2.
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): /usr/bin/python3 figS_strips.py ../.. figS_strips        ASCII only."""
+mesophile samples (200 families, measured growth temperatures, n = 8 lineages per class).
+usage: see run_all.sh.        ASCII only."""
 import sys, os
 import numpy as np
 from pstyle import *

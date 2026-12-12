@@ -3,7 +3,7 @@ Uses the kernel code of committee_20261203/physics/window.py (hard lower wall at
 Gaussian steps N(-h, sigma^2)).  Z: deterministic limit of Zeldovich et al. (leading eigenvector of the kernel on
 the window; rate along a line of descent = m * leading eigenvalue).  R: rare mutations (psi ~ exp(-gamma x)).
 Prints, per window: gamma*ddG (bits), excess in Z and R (bits), shortfall of Z, rate ratios (Z exact, their Eq. 7, R).
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): python3 analysis/wall_model.py > analysis/wall_model.txt     ASCII only."""
+usage: see run_all.sh.     ASCII only."""
 import os, sys, json, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..')); import paths

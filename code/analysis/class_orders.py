@@ -1,6 +1,6 @@
 """Orders, taxonomic families and genomes per order in the two classes of every design (SI section S4): the draws replayed in
 ratefit/out3/draws (family, class t/m, genome) with the GTDB taxonomy of streamlined/genomes.tsv. Means over family-draws.
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): /usr/bin/python3 analysis/class_orders.py > analysis/class_orders.txt      (writes analysis/class_orders.json)  ASCII only."""
+usage: see run_all.sh.      (writes analysis/class_orders.json)  ASCII only."""
 import os, json
 import numpy as np
 import pandas as pd

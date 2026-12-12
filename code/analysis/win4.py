@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Four analyses on the windows of growth temperature, launched on 3 Dec 2026 (ratefit/out3, record in
-ratefit/out3/launch_ids.txt): i) the windows with at most 14 genomes per class, ii) the window of 70 C or above with
+"""Four analyses on the windows of growth temperature (ratefit/out3,
+launcher launch_win4.sh): i) the windows with at most 14 genomes per class, ii) the window of 70 C or above with
 two or four orders per phylum and IQ-TREE 2.3.6 or 3.0.1, iii) the jackknife over phyla for the windows, iv) mesophiles
 of 33 to 38 C against mesophiles of 20 to 27 C. Conventions of analysis/windows.py (free branch lengths: excess =
 iqfree_D_t - iqfree_D_m, bits per domain; per family the mean over draws, then the mean over families with a bootstrap
 over families) and of ratefit/jack_summ.py (delete-a-group jackknife over phyla). Reads ratefit/out3/cat (one file per
 run, collect3.sh), ratefit/out3/draws (genomes of every draw, replay4.py), ratefit/out2_runB and analysis/windows.json.
 Writes analysis/win4.json; reads only otherwise. Sections without output files are skipped. ASCII only.
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): python3 analysis/win4.py > analysis/win4.txt      (WIN4_CAT=<dir> for another copy of out3/cat,
+usage: see run_all.sh.      (WIN4_CAT=<dir> for another copy of out3/cat,
 WIN4_JSON=<file> for another output file)"""
 import glob, os, sys, json, warnings, numpy as np, pandas as pd
 warnings.filterwarnings('ignore'); rng = np.random.default_rng(1); LN2 = np.log(2)
@@ -169,7 +169,7 @@ for w in WN:
     d = pd.concat([pd.read_csv(f, sep='\t') for f in fs], ignore_index=True); RAWM[w] = derive(d[d.cog.notna()].copy())
 RAW = {w: derive(win_src.raw(w).copy()) for w in WN}; SP = tuple(win_src.SEEDS)
 P32 = {w: fam(RAW[w]) for w in WN}; PM = {w: fam(RAWM[w]) for w in WN}; TT = np.array([r['Tt'] for r in WJ['windows']])
-WJ2 = json.load(open(paths.ANALYSIS + '/two_draws_20261203/windows.json')); TT2 = np.array([r['Tt'] for r in WJ2['windows']])     # the two draws 71001 and 72001 (jackknife)
+WJ2 = json.load(open(paths.ANALYSIS + '/two_draws/windows.json')); TT2 = np.array([r['Tt'] for r in WJ2['windows']])     # the two draws 71001 and 72001 (jackknife)
 assert list(WJ.get('seeds', S2)) == list(SP), 'analysis/windows.json is not from the draws of win_src.py: run analysis/windows.py first'
 print('windows of the paper (n <= 32, source %s, draws %s): ' % (win_src.SRC, ', '.join(map(str, SP))) + '; '.join('%s %.2f (%d fam, %d family draws)' % (w, P32[w].free.mean(), len(P32[w]), len(RAW[w])) for w in WN))
 print('the two draws of run B (n <= 32): ' + '; '.join('%s %.2f (%d fam)' % (w, PM[w].free.mean(), len(PM[w])) for w in WN))

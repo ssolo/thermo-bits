@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Source of the windows of growth temperature for analysis/windows.py, windows_all.py and genome_counts.py.
 draws8 (default): eight draws (71001 to 78001) of every window, all fitted with IQ-TREE 3.0.1:
-  ratefit/out3/cat/w32_s<draw>_t<window>.tsv for the four cooler windows (set w32, launched 4 Dec 2026) and
-  ratefit/out3/cat/hot_o4_v3_s<draw>.tsv for 70 C or above (set hot, launched 3 Dec 2026); the genomes of every draw are
+  ratefit/out3/cat/w32_s<draw>_t<window>.tsv for the four cooler windows (set w32) and
+  ratefit/out3/cat/hot_o4_v3_s<draw>.tsv for 70 C or above (set hot); the genomes of every draw are
   in ratefit/out3/draws (replay4.py, no fit): win_s<draw>_t<window>.tsv and hot_o4_s<draw>.tsv.
 draws2: the two draws (71001, 72001) of a second, independent run of the same fits (ratefit/out2_runB), which win4.py
   compares with the first; the lists of genomes of this run are not part of the repository.

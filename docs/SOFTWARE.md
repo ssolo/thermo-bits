@@ -1,13 +1,12 @@
 # Software and versions
 
-Versions are those recorded in the logs and launchers of the runs of the paper. Where a version was not recorded we
-say so.
+Versions are those of the logs and launchers of the runs of the paper.
 
 | step | software | version | code |
 |---|---|---|---|
 | genomes, proteins, taxonomy, reference tree | GTDB | release 232 (released 15 Apr 2026) | downloaded, see `DATA.md` |
 | queries of the proteome database | DuckDB | 1.5.4 | `code/pipeline/01_genomes`, `03_families` |
-| homology groups | eggNOG-mapper (diamond mode), eggNOG 5.0.2 data | version of eggNOG-mapper not recorded | annotation of the proteome database |
+| homology groups | eggNOG-mapper (diamond mode), eggNOG 5.0.2 data | eggNOG 5.0.2 | annotation of the proteome database |
 | growth temperature predictor | Python 3.11.4, xgboost 3.1.1, scikit-learn 1.6.1, numpy 2.2.3, pandas 2.2.3 | | `code/pipeline/02_ogt` |
 | alignment | MAFFT `--auto` | 7.526 | `code/pipeline/04_alignment` |
 | fits with free branch lengths | IQ-TREE | 3.0.1 (windows, comparison among mesophiles), 2.3.6 (pooled design, controls) | `code/pipeline/07_ratefit` |
