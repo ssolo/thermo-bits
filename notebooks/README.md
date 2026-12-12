@@ -1,9 +1,16 @@
 # The notebook
 
 `thermo_bits.ipynb` goes through the paper in its own order: the data, the quantity measured (with the counts of one
-family worked out step by step), Figs. 1 to 3, the ten figures and the nine generated tables of the SI, one tree fit
-rerun from an alignment, and a description of the pipeline from the raw data. Every figure is drawn by the script of
-the repository in `code/figures`, called with the arguments of `run_all.sh`, and written to `figures/`.
+family worked out step by step), Figs. 1 to 3, the SI Appendix section by section (S2 to S8, with its ten figures and
+its tables), one tree fit rerun from an alignment, and a description of the pipeline from the raw data.
+
+Every figure is computed in the kernel. For each one the notebook gives the theory with the equations of the paper,
+loads the inputs as data frames, does the computation one step per cell, draws the figure from one data frame, and
+checks the result against the numbers stored in the repository. The data frames stay in memory (their names start
+with a prefix of the figure: `f1_`, `f2_`, `f3_`, `s1f_`, `s3_`, `s4_`, ...), and every subsection ends with a list of
+them, so they can be filtered, grouped and plotted in new cells. The scripts of `code/figures` are not called; the
+cells follow them with the same random streams. The fits of substitution models, the language-model scores and the
+codeml runs are products of the cluster: the notebook starts from their stored tables and says so at each place.
 
 ## How to run
 
@@ -13,7 +20,7 @@ From the root of the repository, with the packages of `requirements.txt` and Jup
 
 or open it in Jupyter and run all cells. The notebook finds the root of the repository from its own location, writes
 its temporary files to a temporary directory that it removes, and changes nothing in `code/`, `data/`, `results/`
-or `tables/`. It overwrites the figures in `figures/` with the same figures.
+or `tables/`. It does not write to `figures/` either.
 
 The run takes about a minute and a half on a laptop (Apple M-series), including the reruns below.
 
@@ -32,8 +39,13 @@ our model with one rate per class (`code/pipeline/07_ratefit/rf2.py`) need Pytho
 
 ## Regenerating the notebook
 
-The notebook is written by `build_notebook.py`, which holds every cell as text:
+The notebook is written by `build_notebook.py`, which holds the cells as text; the figure sections are in
+`sections/`, one file per section:
 
     python3 notebooks/build_notebook.py
 
 writes `thermo_bits.ipynb` without outputs. Execute it as above.
+
+To work on one section, run it alone (with the setup cell) into a directory of your choice:
+
+    python3 notebooks/sections/test_section.py <output directory> notebooks/sections/sec3b_fig3.py

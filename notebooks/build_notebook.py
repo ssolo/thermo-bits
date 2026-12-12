@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Writes notebooks/thermo_bits.ipynb (not executed). The notebook runs every figure script of the repository
-unchanged, shows every generated table, and works through one counts estimate and one tree fit.
+"""Writes notebooks/thermo_bits.ipynb (not executed). The notebook computes every figure of the paper in the kernel,
+step by step from the files of the repository, next to the theory, and keeps the data frames in memory. The figure
+sections are in notebooks/sections/, one file per section; sections/test_section.py runs one of them alone.
 usage:  python3 notebooks/build_notebook.py
         python3 -m jupyter nbconvert --to notebook --execute --inplace notebooks/thermo_bits.ipynb
 ASCII only in the code cells."""
@@ -11,30 +12,40 @@ CELLS = []
 def md(s): CELLS.append(new_markdown_cell(s.strip('\n')))
 def code(s):
     s = s.strip('\n'); assert all(ord(c) < 128 for c in s), 'non-ASCII in a code cell'; CELLS.append(new_code_cell(s))
+def section(name):
+    # the figure sections are kept one per file in notebooks/sections/ (each can be run alone with sections/test_section.py)
+    exec(compile(open(os.path.join(HERE, 'sections', name)).read(), name, 'exec'), globals())
 
 # =====================================================================================================================
 md(r"""
 # The information that selection maintains in bacterial proteins rises with growth temperature
 
-### A notebook that reproduces every figure and every generated table of the paper
+### A notebook that computes every figure of the paper step by step
 
 G. J. Szöllősi. Repository `thermo-bits`.
 
 This notebook goes through the paper in its own order. We first look at the data, then at the quantity that is
-measured, and then at each of the three figures of the main text, the ten figures of the SI Appendix and the nine SI
-tables that are written by code. Two worked examples show how the numbers behind the figures come about: the estimate
-from amino acid counts for one family, computed here step by step, and one fit of a substitution model with free
-branch lengths, rerun here with IQ-TREE and compared with the value stored in the repository. The last section
-describes the steps on the cluster that lead from the public databases to the tables that the figures read.
+measured, and then at each of the three figures of the main text and, section by section, the ten figures and the
+tables of the SI Appendix. For every figure the theory comes first, with the equations of the paper, then the inputs
+as data frames, the computation one step per cell, the figure drawn from one data frame, and a check against the
+numbers stored in the repository. Two worked examples show how the numbers that the figures start from come about:
+the estimate from amino acid counts for one family, computed here step by step, and one fit of a substitution model
+with free branch lengths, rerun here with IQ-TREE and compared with the value stored in the repository. The last
+section describes the steps on the cluster that lead from the public databases to the tables that the figures read.
 
-Three rules hold throughout.
+Four rules hold throughout.
 
-1. Every figure is drawn by the script of the repository, unchanged, with the arguments of `run_all.sh`. The notebook
-   starts the script as a separate process, shows what it prints, and shows the PNG that it writes to `figures/`.
-2. A number that appears in the text of the notebook is either printed by a neighbouring code cell or is quoted from
-   the LaTeX source of the paper, in which case we name the place.
-3. The notebook writes only to `figures/` (the figure scripts do) and to a temporary directory. It does not change
-   `data/`, `results/`, `tables/` or `code/`.
+1. Every figure is computed and drawn in the kernel. The scripts of `code/figures` (which `run_all.sh` runs to write
+   `figures/`) are not called; the cells follow them step by step, with the same random streams, so that the numbers
+   can be compared digit for digit.
+2. The data frames stay in memory, and each subsection ends with a list of them. Their names start with a prefix of
+   the figure (`f1_`, `f2_`, `f3_` for the main text, `s1f_`, `s3_`, `s4_`, ... for the SI), so any cell can be changed
+   and rerun, and any frame can be filtered, grouped or plotted in a new cell.
+3. A number that appears in the text of the notebook is either printed by a neighbouring code cell or is quoted from
+   the LaTeX source of the paper, in which case we name the place. Where a cell loads a stored result and does not
+   recompute it (the fits, language-model scores and codeml runs of the cluster), the text says so.
+4. The notebook writes only to a temporary directory. It does not change `data/`, `results/`, `tables/`, `figures/`
+   or `code/`.
 
 Section, figure, table and equation numbers of the SI Appendix are those printed in the compiled SI (taken from its
 `.aux` file). Section titles are those of the LaTeX source.
@@ -44,8 +55,8 @@ md(r"""
 ## 0. Setup and a map of the repository
 
 The first cell finds the root of the repository from the location of the notebook, so that no path of a particular
-machine is needed, and defines four helpers that the rest of the notebook uses: `run_fig` runs one figure script,
-`show_png` displays the figure it wrote, `show_table` displays one generated LaTeX table as a data frame, and
+machine is needed, loads the figure style of the paper (`code/figures/pstyle.py`), and defines two helpers that the
+rest of the notebook uses: `show_table` displays one generated LaTeX table as a data frame, and
 `mean_ci` is the bootstrap over families that the paper uses for its intervals.
 """)
 
@@ -70,37 +81,26 @@ def find_root():
     raise RuntimeError('start the notebook from inside the repository')
 ROOT = find_root(); os.chdir(ROOT)        # from here on every path is relative to the root of the repository
 
+# ---- style of the figures: the colours and helpers of code/figures (pstyle.py, figstyle.py), for the figures that the
+# notebook draws itself from data frames. pstyle selects a backend without display, so we switch back to inline.
+sys.path[:0] = [str(ROOT / 'code' / 'figures'), str(ROOT / 'code')]
+import pstyle as ST, ratefit_pool as rp
+ST_RC = {k: plt.rcParams[k] for k in ('font.family', 'font.size', 'axes.labelsize', 'xtick.labelsize', 'ytick.labelsize', 'legend.fontsize', 'axes.titlesize')}
+from pstyle import INK, INK2, GRID, GREY, PALE, HOT, COLD, EXC, OTHER, NULL, W1, W15, W2, DEG, GE, DDp, pts, zero, grid
+%matplotlib inline
+plt.rcParams.update(ST_RC)                # the inline backend resets the font size: set the style of the paper again
+plt.rcParams['figure.dpi'] = 170          # figures are drawn at the size of the paper (inches) and shown enlarged
+
 # ---- a temporary directory for everything the notebook writes itself (removed when the kernel stops)
 TMP = Path(tempfile.mkdtemp(prefix='thermo_bits_nb_')); atexit.register(shutil.rmtree, TMP, True)
-# figS_rate.py and figS1.py expect one directory that holds the run directories of two result folders (as on the
-# cluster). run_all.sh builds it from symbolic links, and so do we.
-LINKS = TMP / 'links'; LINKS.mkdir()
-for d in sorted(glob.glob('results/ratefit/out2_deigo/*')) + sorted(glob.glob('results/ratefit/out2_sims_fits/*')):
-    os.symlink(os.path.abspath(d), LINKS / os.path.basename(d))
-
 def scrub(s):
     # remove machine-specific paths from text that is shown in the notebook
-    return s.replace(str(LINKS), '<links>').replace(str(TMP), '<tmp>').replace(str(ROOT), '.')
+    return s.replace(str(TMP), '<tmp>').replace(str(ROOT), '.')
 
-# ---- environment of the figure scripts: exactly that of run_all.sh
+# ---- environment of the scripts that sections 2 and 5 run as separate processes: that of run_all.sh
 ENV = {k: v for k, v in os.environ.items()
        if k not in ('WINDOWS_SRC', 'WINDOWS_JSON', 'WINDOWS_ALL_JSON', 'WIN4_JSON', 'WIN4_CAT', 'SI_OUT', 'PANEL_LETTERS')}
 ENV.update(PYTHONWARNINGS='ignore', MPLBACKEND='Agg', PYTHONDONTWRITEBYTECODE='1')
-
-def run_fig(script, *args):
-    # run code/figures/<script> unchanged, from the root of the repository, and return what it prints
-    t0 = time.time()
-    r = subprocess.run([sys.executable, 'code/figures/' + script] + [str(a) for a in args], cwd=ROOT, env=ENV, capture_output=True, text=True)
-    if r.returncode != 0: raise RuntimeError(scrub(r.stderr)[-2000:])
-    print('python3 code/figures/%s %s   (%.0f s)' % (script, scrub(' '.join(str(a) for a in args)), time.time() - t0))
-    return scrub(r.stdout)
-
-def show_png(stem, width=1300):
-    # display figures/<stem>.png, reduced to a moderate width so that the notebook stays small
-    from PIL import Image as PILImage
-    im = PILImage.open('figures/%s.png' % stem)
-    if im.width > width: im = im.resize((width, round(im.height * width / im.width)), getattr(PILImage, 'Resampling', PILImage).LANCZOS)
-    b = io.BytesIO(); im.save(b, format='PNG', optimize=True); display(Image(data=b.getvalue()))
 
 def mean_ci(x, B=4000, seed=1):
     # mean over families with a 95% bootstrap interval over families (as code/figures/ratefit_pool.py: mci)
@@ -517,641 +517,31 @@ all families (in the data archive, see section 6).
 """)
 
 # =====================================================================================================================
-md(r"""
-## 3. The figures of the main text
-
-### Fig. 1. Why a domain of a thermophile should carry more information
-
-*Main text: Results, "A higher stability requirement is paid for in information", Eqs. 2 to 4. Methods: "Stability
-model". SI Appendix: section S5, "The stability model", with SI Tables S12 and S13 and SI Fig. S6 (shown in section 4
-below).*
-
-**What it shows.** Panel A plots stability against temperature for a domain of 140 residues of a mesophile that
-grows at 35 °C and of a thermophile that grows at 65 °C, each melting 14 K above the growth temperature of its
-organism. With the same entropy of unfolding the two curves differ by a constant $\Delta\Delta G$ (Eq. 4). Panel B
-shows what this costs. At a common temperature the density of sequences falls with stability with slope $-\gamma$
-(dashed line), and the wall below which the domain unfolds lies $\Delta\Delta G$ higher for the thermophile. The
-excess information is the drop of the dashed line between the two walls, $\gamma\,\Delta\Delta G$ (Eq. 3).
-
-**How to read it.** In A, the vertical distance between the curves is $\Delta\Delta G$. In B, the filled
-distributions are the populations when mutations are rare, and the lines are the deterministic limit of Zeldovich
-et al., with no sequences more than 20 kcal/mol above the mesophile wall.
-
-**Script and inputs.** `code/figures/fig1_pnas.py`. The figure is computed from the model alone and reads no data
-file.
-
-The numbers that the caption and the text quote are $\Delta\Delta G=8.6$ kcal/mol and $\gamma\Delta\Delta G=8.5$ bits
-with melting 14 K above growth, and 5.9 kcal/mol and 5.9 bits if the two domains are equally stable at the growth
-temperatures (Results, last paragraph of the same section). The next cell evaluates Eq. 4 in closed form with the
-entropy of the Methods and reproduces them.
-""")
-
-code(r"""
-provenance('fig:model')
-
-# Eq. 4 with Delta s(T) = 16.8 + 62 ln(T / 385 K) J/K/mol per residue (Methods, "Stability model"), L = 140 residues.
-# The integral of ln(T/385) is T ln(T/385) - T, so no numerical integration is needed.
-def ddG(T1, T2, L=140):
-    F = lambda T: 16.8 * T + 62.0 * (T * np.log(T / 385.0) - T)     # antiderivative of Delta s, J/mol per residue
-    return L * (F(T2) - F(T1)) / 4184.0                              # kcal/mol per domain
-gamma = json.load(open('results/analysis/windows.json'))['gamma']   # 0.69 per kcal/mol, the value of the text (2h/sigma^2 with h = 1, sigma = 1.7)
-print('2 h / sigma^2 = %.3f per kcal/mol; value used in the paper: %.2f per kcal/mol = %.3f bits per kcal/mol' % (2 / 1.7**2, gamma, gamma / np.log(2)))
-K = 273.15
-for name, off in (('melting 14 K above growth', 14.0), ('equal stability at the growth temperatures', 0.0)):
-    g = ddG(35 + K + off, 65 + K + off)
-    print('%-44s ddG = %.2f kcal/mol, gamma ddG = %.2f bits' % (name, g, gamma * g / np.log(2)))
-""")
-
-code(r"""
-# draw Fig. 1 with the script of the repository (arguments as in run_all.sh), show what it prints, then the figure
-print(run_fig('fig1_pnas.py', 'figures/fig1_pnas'))
-show_png('fig1_pnas', 1100)
-""")
-
-md(r"""
-### Fig. 2. Excess information and tree lengths in five windows of growth temperature
-
-*Main text: Results, "Stationary information in windows of growth temperature" (panel A, Eqs. 5 and 6), "The excess
-rises with growth temperature" (panel B) and "Thermophile trees are shorter" (panel C). SI Appendix: section S4,
-"Windows of growth temperature", with SI Tables S6 to S11 and SI Figs. S4 and S5, and section S6 for the line of
-panel C.*
-
-**What it shows.** Panel A is one draw for one family (COG0290, the family of the worked examples of this notebook):
-the GTDB tree pruned to the genomes drawn, one thermophile and one mesophile from each of 8 phyla, and the alignment
-of the same sequences in the same order. Residues that differ from the most common residue of their class in the
-column are colored, so that the more uniform columns of the thermophiles can be seen by eye. Panel B is the main
-result: the excess stationary information of thermophile over mesophile domains (Eq. 6, free branch lengths) in the
-five windows, against the mean growth temperature of the thermophiles drawn. Panel C is the length of the
-thermophile tree of a family relative to its mesophile tree, per unit of RED, in the same fits.
-
-**How to read it.** In B and C, filled points are all families of a window and open points are the families present
-in every window. The grey point compares two samples of mesophiles and should lie at zero in B and at one in C. The
-point at 26 °C compares mesophiles of 20 to 27 °C with mesophiles of 33 to 38 °C. The line of B is the prediction
-$\gamma\,\Delta\Delta G$ of Fig. 1 for the mean length of the families of each window, and the band goes from equal
-stability at the growth temperatures to melting 25 K above them.
-
-**Script and inputs.** `code/figures/fig2_pnas.py` reads `results/analysis/windows.json` (written by
-`code/analysis/windows.py` from the fits in `results/ratefit/out3`, which are the output of
-`code/pipeline/07_ratefit/launch_win4.sh` on the cluster), `results/analysis/win4.json` for the comparison among
-mesophiles, and for panel A `data/figdata/fig2_sample.tsv` with the alignment `data/testaln/COG0290.aln`.
-
-The next cell prints, per window, the numbers that the text quotes in "The excess rises with growth temperature" and
-"Thermophile trees are shorter".
-""")
-
-code(r"""
-provenance('fig:obs')
-
-# the windows: one entry per window of growth temperature, written by code/analysis/windows.py
-W = json.load(open('results/analysis/windows.json'))
-rows = []
-for x in W['windows']:
-    rows.append({'window (deg C)': x['w'].replace('_', ' to ').replace(' to 200', ' and above'), 'families': x['fam'],
-                 'mean T thermophiles': round(x['Tt'], 1), 'mean T mesophiles': round(x['Tm'], 1), 'genomes per class': round(x['n'], 1),
-                 'excess, free branch lengths (bits)': '%.1f (%.1f to %.1f)' % tuple(x['free']),
-                 'excess, counts (bits)': '%.1f' % x['counts'][0],
-                 'tree length ratio per RED': '%.2f (%.2f to %.2f)' % tuple(x['len_ratio_red'])})
-display(pd.DataFrame(rows).style.hide(axis='index'))
-print('families in at least one window: %d, in at least four: %d, in every window: %d' % (W['n_any'], W['n_four'], W['n_common']))
-print('control, two samples of mesophiles: %.1f bits (%.1f to %.1f), %d families' % (*W['control']['free'], W['control']['fam']))
-
-# the sample of panel A
-S = pd.read_csv('data/figdata/fig2_sample.tsv', sep='\t')
-print('\npanel A, data/figdata/fig2_sample.tsv: %d genomes, %d phyla' % (len(S), S.phylum.nunique())); display(S.head(4))
-""")
-
-code(r"""
-print(run_fig('fig2_pnas.py', 'figures/fig2_pnas'))
-show_png('fig2_pnas', 1400)
-""")
-
-md(r"""
-The script prints the mean temperature of the thermophiles of each window, the excess, the tree length ratio per
-unit of RED, and the comparison of cool with warm mesophiles together with the value of the model for it. These are
-the numbers of the text: the excess rises from window to window, and the thermophile trees are shorter than the
-mesophile trees in every window.
-
-### Fig. 3. The excess and the rate of lineages
-
-*Main text: Results, "The excess at equal lineage rate". SI Appendix: section S3, "Rate of evolution and stationary
-information" (SI Tables S3 and S4), and section S6, "The rate of evolution of thermophiles".*
-
-**What it shows.** Every row compares two classes of genomes on the same alignments, by the counts (Eq. 5, squares)
-and by the fit with free branch lengths (Eq. 6, circles). The upper rows compare thermophiles of at least 60 °C with
-mesophiles: drawn from the same phyla, drawn along the dated tree, and drawn from the same band of the rate of
-marker proteins. The lower rows compare classes that do not differ in growth temperature: two samples of mesophiles,
-slow against fast mesophiles, and large against small genomes.
-
-**How to read it.** The question is how much of the excess comes with the slow evolution of thermophile lineages.
-Among mesophiles the slow quarter of lineages carries more information than the fast quarter also by the fit with
-free branch lengths, while large and small genomes do not differ. When thermophiles and mesophiles are drawn from the
-same band of the marker rate, the excess is smaller than in the pooled design and stays above zero. The text
-concludes from these rows that up to about half of the excess of the pooled class may come with the slow evolution
-of thermophile lineages.
-
-**Script and inputs.** `code/figures/fig3_pnas.py` reads the fits of the pooled design in
-`results/ratefit/out2_deigo/` (one directory per design and draw, tables written by
-`code/pipeline/07_ratefit/axis.py` with IQ-TREE 2.3.6 on the cluster). The next cell computes the first row from
-these tables: the excess of each family is averaged over its draws, and the mean over families gets a bootstrap
-interval over families.
-""")
-
-code(r"""
-provenance('fig:rate')
-
-# first row of Fig. 3: thermophiles of at least 60 deg C against mesophiles from the same phyla, three draws of genomes
-d = pd.concat([pd.read_csv(f, sep='\t') for run in ('axisR_s7101', 'axisR_s8101', 'axisR_s9101')
-               for f in sorted(glob.glob('results/ratefit/out2_deigo/%s/part_*.tsv' % run))], ignore_index=True)
-print('rows (family x draw): %d' % len(d))
-display(d[['cog', 'seed', 'n', 'nphyla', 'L', 'counts_t', 'counts_m', 'iqfree_len_t', 'iqfree_len_m', 'iqfree_D_t', 'iqfree_D_m']].head(4))
-d['free'] = d.iqfree_D_t - d.iqfree_D_m          # excess with free branch lengths (Eq. 6), thermophiles minus mesophiles
-d['cnt'] = d.counts_t - d.counts_m                # excess by the counts (Eq. 5)
-f = d.groupby('cog')[['free', 'cnt']].mean()      # every family averaged over its draws
-f = f[np.isfinite(f.free)]
-print('families: %d' % len(f))
-print('excess, free branch lengths: %.2f bits (%.2f to %.2f)' % mean_ci(f.free))
-print('excess, counts:              %.2f bits (%.2f to %.2f)' % mean_ci(f.cnt))
-""")
-
-code(r"""
-out = run_fig('fig3_pnas.py', 'results/ratefit/out2_deigo', 'figures/fig3_pnas'); print(out)
-# the same text is stored in results/analysis: check that the rerun gives the same numbers
-print('identical to results/analysis/fig3_pnas.txt:', out == open('results/analysis/fig3_pnas.txt').read())
-show_png('fig3_pnas', 1100)
-""")
-
-md(r"""
-The lines printed by the script are the numbers of the paragraph "The excess at equal lineage rate": the excess of
-the pooled design, the same with genomes drawn along the dated tree, the two bands of rate, and the three controls.
-""")
+section("sec3a_fig1_fig2.py")
+section("sec3b_fig3.py")
 
 # =====================================================================================================================
 md(r"""
-## 4. The figures and generated tables of the SI Appendix
+## 4. The figures and tables of the SI Appendix
 
-The SI Appendix has ten figures and fifteen tables. Nine of the tables are written by `code/analysis` into
-`tables/` and are shown here as data frames, each in the section of the SI where it appears. The other six tables
-were typed by hand from summaries of cluster runs. They are not regenerated by the repository, and we list at the end
-of this section what `docs/provenance_map.tsv` records about each of them.
+The SI Appendix has ten figures and fifteen tables. We go through its sections S2 to S8 in order. As in section 3,
+each figure is computed in the kernel from the files of the repository and drawn from one data frame, and each
+subsection ends with a check against the stored numbers. Nine of the tables are written by `code/analysis` into
+`tables/`; they are recomputed here where the inputs are in the repository and compared with the stored files. The
+other six tables were typed by hand from summaries of cluster runs. Where a figure rests on them the section says
+so, and we list at the end of this section what `docs/provenance_map.tsv` records about each of them.
 
-The tables are shown as they are stored. `run_all.sh` rewrites them from `results/` (it runs
-`code/analysis/si_tables.py`, `si_checks.py` and `tab_rates.py` before the figures). The notebook does not rerun
-these scripts, because it does not write to `results/` or `tables/`.
-
-### SI section S2. Stationary information from the counts
-
-#### SI Fig. S1. Counts: dependence of the excess on the number of lineages, on temperature and on the site
-
-*Supports: main text, "Stationary information in windows of growth temperature" (the counts, Eq. 5) and Methods,
-"Counts". SI Table S1 (hand-typed) lists the designs.*
-
-**What it shows.** Four properties of the counts. (a) The median excess against the number of lineages sampled per
-class, uncorrected and corrected for missed residues, with the control of mesophiles against mesophiles. (b) The
-median excess against the difference in mean growth temperature of the two samples, for narrow bins of growth
-temperature and for other sets of genomes (Bacteria and Archaea, measured or predicted temperatures). (c) The excess
-per alignment column against the mean cost of a substitution at that position in a structure-conditioned language
-model. (d) The excess per column against burial, with its two parts, the difference in column entropy and the
-difference in the background term.
-
-**How to read it.** Panel a shows that the excess of the counts depends on the number of lineages, which is one
-reason why every comparison of the paper uses the same number of genomes in both classes. Panel b shows the rise of
-the counts with the temperature difference. Panels c and d ask where in the protein the excess lies.
-
-**Script and inputs.** `code/figures/figS_counts.py` reads the tables of `results/counts` (written on the cluster by
-the scripts of `code/pipeline/05_counts`), for panel c `results/plm`, and for panel d
-`results/analysis/burial_split.tsv`.
+What is not recomputed are the products of the cluster: the fits of substitution models, the language-model scores
+and the codeml runs. The notebook starts from their stored tables and says so at each place.
 """)
 
-code(r"""
-provenance('fig:counts')
-
-# panel a: the ladder of sample sizes (one row per family and number of lineages n)
-lad = pd.read_csv('results/counts/ladder/res_ladder_nmax64.tsv', sep='\t'); display(lad.head(3))
-print('families in the ladder: %d, numbers of lineages: %s' % (lad.cog.nunique(), sorted(int(v) for v in lad.n.unique())))
-
-# panel b: thermophiles of narrow bins of growth temperature against mesophiles, n = 8; excess of a family = (KL_hot - KL_meso) * L
-for b in ('50-55', '55-60', '60-65', '65-70', '70-80'):
-    t = pd.read_csv('results/counts/temp_bins/res_cog_n8_%s_vs_20-40.01.tsv' % b, sep='\t')
-    print('thermophiles of %s deg C: %3d families, median excess %.2f bits, temperature difference %.1f K'
-          % (b, len(t), np.median((t.KL_hot - t.KL_meso) * t.L), (t.ogt_hot - t.ogt_meso).mean()))
-
-# panel d: the excess per column by quintile of burial, with its entropy part and its background part
-display(pd.read_csv('results/analysis/burial_split.tsv', sep='\t')[['quintile', 'cn', 'total', 'entropy', 'background', 'columns']].style.hide(axis='index'))
-""")
-
-code(r"""
-out = run_fig('figS_counts.py', 'results/counts', 'figures/figS_counts'); print(out)
-print('identical to results/analysis/figS_counts.txt:', out == open('results/analysis/figS_counts.txt').read())
-show_png('figS_counts', 1300)
-""")
-
-md(r"""
-#### SI Fig. S2. The excess from the counts, family by family
-
-*Supports: Methods, "Counts" (the permutation control uses the same samples), and SI section S2.*
-
-**What it shows.** One point per family: the excess of thermophiles of at least 60 °C over mesophiles from the
-counts (purple) and the control of two samples of mesophiles (grey), for families with measured growth temperatures
-and $n=8$ lineages per class from 8 phyla. Lines mark the medians.
-
-**How to read it.** The figure shows the distribution behind a median. The caption quotes the median excess, the
-share of families in which the excess is positive, and the median of the control, and the next cell computes the
-three numbers from the table that the script reads. This is the same table format as in the worked example of
-section 2.
-
-**Script and inputs.** `code/figures/figS_strips.py` reads `results/counts/time_matched/res_meas_bac_hot60_n8.tsv`
-(`code/pipeline/05_counts`).
-""")
-
-code(r"""
-provenance('fig:strips')
-t = pd.read_csv('results/counts/time_matched/res_meas_bac_hot60_n8.tsv', sep='\t'); display(t.head(3))
-ex = (t.KL_hot - t.KL_meso) * t.L; ctl = (t.KL_meso - t.KL_meso2) * t.L       # as in figS_strips.py
-print('families %d; median excess %.2f bits, positive in %.1f%% of families; median control %.2f bits' % (len(t), np.median(ex), 100 * (ex > 0).mean(), np.median(ctl)))
-""")
-
-code(r"""
-print(run_fig('figS_strips.py', 'results/counts', 'figures/figS_strips'))
-show_png('figS_strips', 700)
-""")
-
-md(r"""
-### SI section S3. Rate of evolution and stationary information
-
-#### SI Fig. S3. All estimators
-
-*Supports: main text, "Stationary information in windows of growth temperature" (the simulations with a rate
-difference of 30%) and "The excess at equal lineage rate". SI Tables S2, S3 and S4 (hand-typed) hold the numbers.*
-
-**What it shows.** (A) Simulated alignments, one per family, in which the two classes differ in rate alone, in
-profiles alone, or in both. Plotted is the fitted minus the realized difference in stationary information for three
-estimators: the counts, one rate for both classes, and a rate per class. (B) The data, each design on one set of
-alignments, with every estimator: counts, a rate per class on the dated tree or on RED (our model and IQ-TREE), the
-branch lengths of the marker proteins, and free branch lengths, together with the control of two samples of
-mesophiles.
-
-**How to read it.** In A an estimator that separates rate from stationary information lies at zero when only the
-rate differs. In B the estimators can be compared on the same alignments, from the one that ignores the tree (counts)
-to the one that assumes no clock (free branch lengths).
-
-**Script and inputs.** `code/figures/figS_rate.py` reads the simulation fits in `results/ratefit/out2_sims_fits`
-(`code/pipeline/07_ratefit/rf2.py`) and the fits of the pooled design in `results/ratefit/out2_deigo` (`axis.py`).
-The script expects the run directories of both in one directory, which `run_all.sh` and this notebook build from
-symbolic links.
-""")
-
-code(r"""
-provenance('fig:allest')
-
-# panel A: one simulation run, rate difference of 30% alone, on RED. Columns true_* are the simulated values,
-# real_D_* the stationary information realized in the simulated alignment, D_* and counts_* the estimates.
-sim = pd.concat([pd.read_csv(f, sep='\t') for f in sorted(glob.glob('results/ratefit/out2_sims_fits/sim_LG_RED/part_*.tsv'))], ignore_index=True)
-print('runs of simulations and fits: %s' % ', '.join(sorted(os.listdir('results/ratefit/out2_sims_fits'))))
-print('sim_LG_RED: %d rows, simulation modes: %s' % (len(sim), dict(sim['mode'].value_counts())))
-display(sim[['cog', 'mode', 'n', 'L', 'true_mu_t', 'true_mu_m', 'real_D_t', 'real_D_m', 'D_t', 'D_m', 'counts_t', 'counts_m']].head(4))
-for mode, s in sim.groupby('mode'):
-    real = s.real_D_t - s.real_D_m
-    print('mode %-8s %3d families: fitted minus realized difference, rate per class %+.1f bits, counts %+.1f bits'
-          % (mode, len(s), ((s.D_t - s.D_m) - real).mean(), ((s.counts_t - s.counts_m) - real).mean()))
-""")
-
-code(r"""
-out = run_fig('figS_rate.py', LINKS, 'figures/figS_rate'); print(out if out.strip() else '(the script prints nothing)')
-show_png('figS_rate', 1300)
-""")
-
-md(r"""
-### SI section S4. Windows of growth temperature
-
-This section of the SI holds the design of the main analysis and its checks. We follow its paragraphs.
-
-#### SI Tables S6 and S7. Samples and excess in the windows
-
-*Supports: main text, "The excess rises with growth temperature", and Fig. 2B.*
-
-Table S6 lists the samples of the five windows (SI paragraph "Samples"). Table S7 gives the excess with free branch
-lengths next to the prediction of the model (paragraph "The excess in the windows"). Both are written by
-`code/analysis/si_tables.py` from `results/analysis/windows.json` and `windows_all.json`.
-""")
-
-code(r"""
-provenance('tab:windows')
-t_windows = show_table('tab_windows')
-t_winexcess = show_table('tab_winexcess')
-""")
-
-md(r"""
-#### SI Fig. S4. The windows of growth temperature with every estimator
-
-*Supports: main text, "The excess rises with growth temperature" and "Thermophile trees are shorter". SI paragraph
-"Every estimator". Table S8, shown after the figure, holds its numbers.*
-
-**What it shows.** (A) The excess of thermophile domains in the five windows from the counts (squares), with a rate
-per class on RED (diamonds) and with free branch lengths (filled circles, the estimate of the main text), against
-the mean growth temperature of the thermophiles drawn, with the curve and band of Fig. 2B. (B) The rate per RED of
-thermophiles relative to mesophiles from the marker proteins (triangles), the rate per class on RED (diamonds) and
-the free tree length (filled circles), with the curve of Fig. 2C. Grey points are two samples of mesophiles.
-
-**How to read it.** The three estimators of A order as expected if part of what the counts see is rate: the counts
-are highest, and the two fits on trees lie below them. In B every measure of rate puts the thermophiles below one.
-
-**Script and inputs.** `code/figures/figS_windows.py` reads `results/analysis/windows.json`, `windows_all.json` and
-`si_control.json`.
-""")
-
-code(r"""
-provenance('fig:windows')
-# every estimator per window: [mean, lower, upper, families]; l_* are log ratios of rates (thermophiles over mesophiles)
-WA = json.load(open('results/analysis/windows_all.json'))
-display(pd.DataFrame({w: {k: '%.2f (%.2f to %.2f)' % tuple(v[:3]) for k, v in d.items() if k in ('counts', 'red', 'free')} for w, d in WA.items()}).T
-        .rename(columns={'counts': 'counts (bits)', 'red': 'rate per class on RED (bits)', 'free': 'free branch lengths (bits)'}))
-C = json.load(open('results/analysis/si_control.json'))
-print('two samples of mesophiles: counts %.2f, rate per class on RED %.2f, free branch lengths %.2f bits' % (C['counts'][0], C['red'][0], C['free'][0]))
-""")
-
-code(r"""
-print(run_fig('figS_windows.py', 'figures/figS_windows') or '(the script prints nothing)')
-show_png('figS_windows', 1300)
-""")
-
-md(r"""
-#### SI Table S8. Every estimator in the windows
-
-*Supports: Fig. 2B and C and SI Fig. S4.* The excess by the three estimators and the rate of thermophiles relative
-to mesophiles by the three measures of rate. Written by `code/analysis/si_tables.py`.
-""")
-
-code(r"""
-t_winrates = show_table('tab_winrates')
-""")
-
-md(r"""
-#### SI Table S9 and SI Fig. S5. Draws of genomes, genomes per class, phyla, and mesophiles of 35 against 26 °C
-
-*Supports: main text, "The excess rises with growth temperature" (the comparison among mesophiles, the form of the
-rise) and Methods, "Rate and stationary profiles". SI paragraphs "Draws of genomes and genomes per class", "Phyla"
-and "Mesophiles of 35 against 26 °C".*
-
-Table S9 gives the excess of each window for the single draws of genomes. Fig. S5 shows three checks.
-
-**What the figure shows.** (A) The estimate of the main text (at most 32 genomes per class, eight draws, filled)
-and the same with at most 14 genomes per class (four draws, open), with the means of the single draws as small
-dots. (B) The intervals of the excess over families (thick bars) and over families and phyla (thin bars), and the
-estimates of the jackknife without one phylum. (C) Mesophiles of 33 to 38 °C against mesophiles of 20 to 27 °C: the
-excess of the warm class with free branch lengths and from the counts, against the ratio of the RED spanned by the
-trees of the two classes, for three ways of drawing the classes (Table S11).
-
-**How to read it.** A asks whether the result depends on which genomes were drawn and on how many. B asks how much
-wider the intervals become when phyla, and not only families, are resampled. C is the test of the model inside the
-mesophile range, where the difference in growth temperature is small and the predicted excess is small.
-
-**Script and inputs.** `code/figures/figS_checks.py` reads `results/analysis/windows.json` and `win4.json`
-(`code/analysis/win4.py`, from the fits in `results/ratefit/out3`). Tables S9 to S11 are written by
-`code/analysis/si_checks.py`.
-""")
-
-code(r"""
-provenance('tab:draws')
-t_draws = show_table('tab_draws')
-
-# the numbers behind panels A and C
-W4 = json.load(open('results/analysis/win4.json'))
-print('single draws, sd of the window means over the eight draws (bits): %s' % ', '.join('%.2f' % x['sd_draws'] for x in W['windows']))
-for k in ('meso', 'mesobal', 'mesomatch'):
-    print('mesophiles 33 to 38 against 20 to 27 deg C, classes drawn as "%s": %d families' % (k, W4['meso'][k]['fam']))
-""")
-
-code(r"""
-print(run_fig('figS_checks.py', 'figures/figS_checks'))
-show_png('figS_checks', 1400)
-""")
-
-md(r"""
-#### SI Tables S10 and S11. Jackknife over phyla, and the comparison among mesophiles
-
-Table S10 belongs to panel B of Fig. S5 and Table S11 to panel C. The text of the main paper quotes from Table S11
-the excess of mesophiles of 35 °C over mesophiles of 26 °C for the balanced and matched classes, together with the
-value of the model (Results, "The excess rises with growth temperature"). The script of Fig. 2 printed the same
-comparison above with the opposite sign (cool relative to warm).
-""")
-
-code(r"""
-t_jack = show_table('tab_jack')
-t_meso = show_table('tab_meso')
-""")
-
-md(r"""
-### SI section S5. The stability model
-
-#### SI Table S12, SI Fig. S6 and SI Table S13
-
-*Supports: main text, "A higher stability requirement is paid for in information" (Eqs. 2 to 4, Fig. 1) and Methods,
-"Stability model".*
-
-Table S12 evaluates the model with a hard wall and an upper limit of stability for the stability differences of the
-five windows, for rare mutations and in the deterministic limit (the two populations of Fig. 1B). Table S13 gives the
-stability difference $\Delta\Delta G$ of the five windows for five relations between melting and growth temperature.
-Both are written by `code/analysis/si_tables.py`.
-
-**What the figure shows.** Fig. S6 is the two-state form of the stability model. (a) The selection weight
-$e^{2Nw(G)}$ of a sequence against its stability $G$, for a mesophile and for a thermophile, whose requirement is
-shifted by $\Delta\Delta G$. (b) The density of sequences, which falls as $e^{-\gamma G}$, and the part of it that
-selection keeps in each of the two.
-
-**How to read it.** The figure is the smooth counterpart of the hard wall of Fig. 1B. The shift of the requirement
-moves the population along $G$ without changing its shape, which is the content of Eq. 3.
-
-**Script and inputs.** `code/figures/figS1.py` computes the model and reads no data. Its first argument is the stem
-of a second figure that the paper does not use, and the notebook sends it to the temporary directory, as
-`run_all.sh` does.
-""")
-
-code(r"""
-provenance('fig:S1')
-t_wall = show_table('tab_wall')
-t_tmrel = show_table('tab_tmrel')
-""")
-
-code(r"""
-print(run_fig('figS1.py', LINKS / 'prx_fig1', 'figures/figS1') or '(the script prints nothing)')
-show_png('figS1', 1100)
-""")
-
-md(r"""
-### SI section S6. The rate of evolution of thermophiles
-
-#### SI Table S14 (rows of the windows)
-
-*Supports: main text, "Thermophile trees are shorter" and "The excess at equal lineage rate" (the ratio of the
-marker rates of the two classes).*
-
-`code/analysis/tab_rates.py` writes the five rows of the windows of Table S14 into `tables/tab_rates_windows.tex`.
-The file holds rows only, and the column names below are those of the table in the SI source. The first three rows
-of the table in the SI (the main design and the dated-tree design) are typed by hand and are not in this file.
-""")
-
-code(r"""
-provenance('tab:rates')
-display(Markdown('**SI Table S14, rows of the windows** (`tables/tab_rates_windows.tex`). Ratio of thermophiles to mesophiles, geometric mean over families, 95% bootstrap interval.'))
-t_rates = show_table('tab_rates_windows', columns=['sample', 'families', 'RED', 'markers', 'rate per class', 'free'])
-""")
-
-md(r"""
-#### SI Fig. S7. Substitutions in thermophiles and mesophiles (SI section S6.1, "Substitution rates and dN/dS")
-
-*Supports: main text, "The excess at equal lineage rate", and SI section S6.1.*
-
-**What it shows.** (a) The share of alignment columns by the number of different residues among the eight
-sequences of a sample. (b) The difference in $\log_2 d_N/d_S$ between thermophiles of at least 60 °C and other
-genomes, from a regression on pairs of nearest genomes, without and with a fixed effect for each order. (c) The
-excess information of thermophile over mesophile samples with no matching, and when both samples are drawn from
-genomes with $d_N/d_S$ below, or above, 0.06.
-
-**How to read it.** Panel a is a direct view of the counts. Panel b asks whether selection on proteins is stronger
-in thermophiles as measured by $d_N/d_S$. Panel c asks whether the excess remains when the two classes have similar
-$d_N/d_S$.
-
-**Script and inputs.** `code/figures/figS4.py`. The numbers of this figure are typed into the script. They were
-copied from the summaries of the codeml runs on the cluster (`code/pipeline/09_dnds`), which are stored in
-`results/dnds/summary_robust.txt`, `summary_clean.txt` and `summary_all_gtdb.txt`. The next cell shows the head of
-each summary, so that the typed numbers can be compared with their source.
-""")
-
-code(r"""
-provenance('fig:dnds')
-for f in ('summary_robust.txt', 'summary_clean.txt', 'summary_all_gtdb.txt'):
-    lines = open('results/dnds/' + f).read().splitlines()
-    print('---- results/dnds/%s (%d lines), first lines:' % (f, len(lines)))
-    for l in lines[:6]: print('   ', l[:170])
-""")
-
-code(r"""
-print(run_fig('figS4.py', 'figures/figS4') or '(the script prints nothing)')
-show_png('figS4', 1300)
-""")
-
-md(r"""
-### SI section S7. Sites: language models, the tilt of accepted substitutions and burial
-
-#### SI Fig. S8. Steepening of selection measured on accepted substitutions (SI section S7.2)
-
-*Supports: main text, "Sites", and Methods, "Language models and tilt".*
-
-**What it shows.** If all sites contribute additively to stability, a higher requirement steepens selection at
-every site by a fraction $\varepsilon$. The figure measures this on the substitutions that were accepted: the tilt
-of accepted substitutions toward favorable scores of a structure-conditioned language model (ProSST), in
-thermophiles relative to mesophiles, $\kappa_t/\kappa_m-1$. Points are pairs of sequences binned by identity. The
-line and band are the estimate over all pairs matched on family and identity, and the dashed line is the estimate
-with all pairs of a family pooled. The grey band is what the estimator returns for selection steeper by 3 to 7% in
-simulations with exact site scores.
-
-**How to read it.** The pooled estimate and the matched estimate differ several fold. The text ("Sites") gives both
-and discusses the two explanations.
-
-**Script and inputs.** `code/figures/figS_tilt.py` reads `results/analysis/tilt_ml.npz` and `tilt_calib.npz`,
-written by `code/analysis/tilt_ml.py` and `tilt_calib.py` from the accepted substitutions in `results/plm`
-(`code/pipeline/08_plm_structure`, language model scores computed on GPUs).
-""")
-
-code(r"""
-provenance('fig:tilt')
-# the estimates as written by code/analysis/tilt_ml.py: first lines of its text output, and the bins of the figure
-for l in open('results/analysis/tilt_ml.txt').read().splitlines()[:2]: print(l)
-z = np.load('results/analysis/tilt_ml.npz')
-display(pd.DataFrame(z['bins'], columns=['identity from', 'identity to', 'families', 'steepening', 'lower', 'upper']).style.hide(axis='index').format(precision=4))
-print('matched on family and identity: %+.4f (%+.4f to %+.4f)' % tuple(z['matched']))
-print('all pairs of a family pooled:   %+.4f (%+.4f to %+.4f)' % tuple(z['unmatched']))
-""")
-
-code(r"""
-print(run_fig('figS_tilt.py', 'figures/figS_tilt') or '(the script prints nothing)')
-show_png('figS_tilt', 800)
-""")
-
-md(r"""
-#### Burial and the site relation (SI section S7.2): an open point
-
-SI section S7.2 also evaluates the site relation of the main text ("Sites") on buried and exposed columns. The
-script `code/analysis/burial_eq5.py` computes the steepening $\varepsilon$ that puts the measured excess into the
-site relation with the fitted profiles. Its stored output is shown below. It gives 59,011 columns and
-$\varepsilon=0.0302$, where the SI text has 58,960 columns (section S7.2, paragraph on the rate per class on RED)
-and $\varepsilon=0.031$ (0.020 to 0.042) (`si_new/s7_site.tex`). The number of families (442) agrees. The difference
-is small, and its origin was not found: the script of the repository and the text do not give the same count of
-columns. We state it here as an open point.
-""")
-
-code(r"""
-print(open('results/analysis/burial_eq5.txt').read())
-""")
-
-md(r"""
-### SI section S8. Other properties of genomes and the remaining variance
-
-#### SI Fig. S9. Counts: information per domain among mesophiles
-
-*Supports: SI section S8. The main text compares large and small genomes with the fit with free branch lengths
-(Fig. 3).*
-
-**What it shows.** Among mesophiles (20 to 40 °C, predicted temperatures, $n=8$): (a) the median difference in
-information of each eighth of genome size against samples of all mesophiles, and (b) the median difference between
-two classes of mesophile genomes, the first named against the second, for a series of genome properties.
-
-**How to read it.** The figure is the background against which the excess of thermophiles has to be seen: how much
-the counts differ between classes of genomes that do not differ in growth temperature.
-
-**Script and inputs.** `code/figures/figS2.py` reads the count tables in `results/counts/covariates` and
-`results/counts/lifestyle` (`code/pipeline/05_counts` on the classes of genomes defined by
-`code/pipeline/06_covariates`).
-""")
-
-code(r"""
-provenance('fig:meso')
-# panel a: eighths of genome size against all mesophiles. Median over families of (KL_hot - KL_meso) * L,
-# where "hot" is here the first class of the contrast (the eighth) and "meso" the second (all mesophiles).
-for k in range(8):
-    t = pd.read_csv('results/counts/covariates/res_oct_genome_size_%d.tsv' % k, sep='\t')
-    print('eighth %d of genome size: %3d families, median difference %+.2f bits' % (k + 1, len(t), np.median((t.KL_hot - t.KL_meso) * t.L)))
-""")
-
-code(r"""
-out = run_fig('figS2.py', 'results/counts', 'figures/figS2'); print(out)
-print('identical to results/analysis/figS2.txt:', out == open('results/analysis/figS2.txt').read())
-show_png('figS2', 1300)
-""")
-
-md(r"""
-#### SI Fig. S10. Counts: temperature crossed with other properties of genomes
-
-*Supports: SI section S8.*
-
-**What it shows.** (a) The median excess of thermophiles of at least 60 °C over mesophiles when both samples are
-drawn from the same class of genomes (a range of genome size, a range of the number of KEGG orthologs, free living,
-aerobes, anaerobes). (b) The median difference of large against small genomes inside three ranges of growth
-temperature. (c) The share of the variance of the mean information per domain over random samples of genomes that
-each block of covariates accounts for.
-
-**How to read it.** If the excess of thermophiles came from another property that thermophiles share, it would
-shrink when both samples are drawn from genomes with that property. Panel a shows the excess inside each class next
-to the excess over all genomes (black symbol and dashed line).
-
-**Script and inputs.** `code/figures/figS3.py` reads `results/counts/cross` (`code/pipeline/05_counts`). The
-numbers of panel c are typed into the script from `results/dnds/summary_regression4.txt` (the regression of
-`code/pipeline/09_dnds`).
-""")
-
-code(r"""
-provenance('fig:cross')
-t = pd.read_csv('results/counts/cross/res_tm_all.tsv', sep='\t'); display(t.head(3))
-print('all genomes: %d families, median excess %+.1f bits' % (len(t), np.median((t.KL_hot - t.KL_meso) * t.L)))
-print('---- results/dnds/summary_regression4.txt, first lines:')
-for l in open('results/dnds/summary_regression4.txt').read().splitlines()[:8]: print('   ', l[:170])
-""")
-
-code(r"""
-out = run_fig('figS3.py', 'results/counts', 'figures/figS3'); print(out)
-print('identical to results/analysis/figS3.txt:', out == open('results/analysis/figS3.txt').read())
-show_png('figS3', 1300)
-""")
+section("sec4a_S2_counts.py")
+section("sec4b_S3_rate.py")
+section("sec4c_S4_windows.py")
+section("sec4d_S5_model.py")
+section("sec4e_S6_lineage_rate.py")
+section("sec4f_S7_sites.py")
+section("sec4g_S8_covariates.py")
 
 md(r"""
 ### The hand-typed tables of the SI
@@ -1377,6 +767,7 @@ ex = cat.iqfree_D_t - cat.iqfree_D_m
 print('this draw of the window: %d families, mean excess %.1f bits, standard deviation over families %.1f bits; COG0290: %.1f bits'
       % (ex.notna().sum(), ex.mean(), ex.std(), ST.iqfree_D_t - ST.iqfree_D_m))
 # cluster against Mac for the same samples of the hottest window (code/analysis/win4.py)
+W4 = json.load(open('results/analysis/win4.json'))
 print('same samples fitted on the cluster and on a Mac, hottest window:', {k: (round(v, 4) if isinstance(v, float) else v) for k, v in W4['mac_deigo']['70_200']['platform'].items()})
 
 if IQ is not None:

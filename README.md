@@ -4,6 +4,12 @@ Data, code and notebook for
 
 > G. J. Szöllősi, *The information that selection maintains in bacterial proteins rises with growth temperature* (manuscript, December 2026).
 
+**Start with the notebook: [`notebooks/thermo_bits.ipynb`](notebooks/thermo_bits.ipynb).** It goes through the paper
+in order, main text then SI Appendix, and computes every figure step by step next to the theory: the equations of the
+paper, the inputs as data frames, the computation one step per cell, the figure, and a check against the stored
+numbers. GitHub shows it with all outputs; run locally (about a minute and a half on a laptop), the data frames
+behind every figure stay in memory and can be interrogated. See [`notebooks/README.md`](notebooks/README.md).
+
 We measure how much more information selection maintains in the protein families of thermophile bacteria than in
 those of mesophiles, in five windows of growth temperature, and compare it with a model of protein stability. This
 repository holds every table behind the figures, the scripts that draw them, the cluster pipeline that produced the
@@ -12,8 +18,9 @@ temperatures and genome features.
 
 ## Where to start
 
-- `notebooks/thermo_bits.ipynb`: the paper figure by figure, with explanations and references to the main text and
-  the SI Appendix; it reruns every figure script and one tree fit as a worked example.
+- `notebooks/thermo_bits.ipynb`: the paper figure by figure, with the theory and references to the main text and
+  the SI Appendix; every figure is computed in the kernel from live data frames, and one tree fit is rerun as a
+  worked example.
 - `DATA.md`: sources of all data (GTDB release 232, eggNOG 5 orthologous groups, measured and predicted growth
   temperatures) and the columns of the master table.
 - `data/genomes/master_genomes.tsv.gz`: 124,743 genomes (120,297 bacteria, 4,446 archaea) with taxonomy, quality,
@@ -48,7 +55,7 @@ temperatures and genome features.
 | `data/` | master table of genomes and its sources, family lists, profile bank (`bank64.*`), GTDB tree in RED units (`red_tree.npz`), covariates, inputs of the figures |
 | `results/` | cluster outputs read by the analysis (per family, class and draw) and the products of `code/analysis` |
 | `figures/`, `tables/` | the figures and generated tables as in the paper |
-| `notebooks/` | the notebook and its generator |
+| `notebooks/` | the notebook, its generator and the figure sections (`sections/`) |
 | `docs/` | software versions, provenance map, report of the port from the working project |
 
 ## Data archive
