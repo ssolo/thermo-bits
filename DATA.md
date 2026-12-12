@@ -30,8 +30,11 @@ NCBI assembly accession with a prefix, from which the assemblies can be download
 
 A family is a root-level COG of eggNOG 5 (Huerta-Cepas et al., Nucleic Acids Res. 47,
 D309 (2019)): the proteins whose first (broadest) eggNOG 5 group is `COGxxxx@1|root`.
-The proteins of all genomes were annotated with eggNOG-mapper in diamond mode against
-the eggNOG 5.0.2 data. Proteins that are
+The proteins of all genomes (the Prodigal protein sets of GTDB) were annotated with
+eggNOG-mapper 2.1.13 in diamond mode against the eggNOG 5.0.2 data (`emapper.py --itype
+proteins -m diamond --dbmem`, all thresholds at their defaults: sensitive mode, e-value
+0.001, automatic taxonomic scope); of the output only the column of orthologous groups was
+kept. Proteins that are
 assigned to two root groups (fusions) are counted in the first.
 
 Selection of families (`code/pipeline/03_families/select_fams.py`): median length 70 to
