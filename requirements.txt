@@ -1,9 +1,10 @@
-# versions with which run_all.sh and the notebook were run (Python 3.10.6)
+# versions with which run_all.sh and the notebook were run (Python 3.10.6: scipy 1.15.3, biopython 1.79;
+# also run with Python 3.12.8, scipy 1.18.1 and biopython 1.88). pandas 3 is not supported.
 numpy==2.2.6
 pandas==2.2.3
 matplotlib==3.10.0
-scipy==1.15.3
-biopython==1.79
+scipy>=1.15.3
+biopython>=1.79
 # notebook
 nbformat
 nbclient

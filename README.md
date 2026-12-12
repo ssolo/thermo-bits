@@ -30,8 +30,12 @@ temperatures and genome features.
 
 1. **Figures and tables from the derived results** (a laptop, about three minutes):
 
-       pip install -r requirements.txt
+       python3 -m venv .venv && source .venv/bin/activate
+       python -m pip install -r requirements.txt
        bash run_all.sh
+       python -m jupyter lab notebooks/thermo_bits.ipynb
+
+   (Python 3.10 to 3.12; a virtual environment, since current Python installations refuse `pip install` outside one.)
 
    regenerates `results/analysis`, the generated SI tables (`tables/`) and all 13 figures (`figures/`) from `data/`
    and `results/`. `docs/provenance_map.tsv` maps every figure and table to its script and inputs.
