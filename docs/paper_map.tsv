@@ -1,0 +1,53 @@
+document	kind	number	label	title
+main	title			The information that selection maintains in bacterial proteins rises with growth temperature
+main	equation	1	eq:F	
+main	figure	1	fig:model	Why a domain of a thermophile should carry more information
+main	equation	2	eq:gamma	
+main	equation	3	eq:dD	
+main	figure	2	fig:obs	Excess information and tree lengths in five windows of growth temperature
+main	equation	4	eq:ddG	
+main	equation	5	eq:Dsites	
+main	figure	3	fig:rate	The excess and the rate of lineages
+main	equation	6	eq:Dc	
+SI	section	S1	si:data	Data: genomes, families and growth temperatures
+SI	table	S1	tab:designs	Excess of thermophile domains from the counts (Eq. 5), Delta D in bits per domain (median over families, 95% bootstrap interval over families)
+SI	section	S2	si:counts	Stationary information from the counts
+SI	figure	S1	fig:counts	Counts: dependence of the excess on the number of lineages, on temperature and on the site
+SI	figure	S2	fig:strips	The excess from the counts, family by family. 200 families with measured growth temperatures, n=8 lineages per class from 8 phyla: thermophiles of at least 60 deg C against mesophiles (purple; median 10.7 bits, positive in 93% of families) and two samples of mesophiles (grey; median 0.02 bits)
+SI	section	S3	si:rate	Rate of evolution and stationary information
+SI	equation	S1	eq:rf	
+SI	equation	S2	eq:Dc	
+SI	table	S2	tab:sim	Simulations (Sec. si:rate): difference in stationary information, thermophiles minus mesophiles, realized in the simulated columns and fitted by the three estimators (bits per domain, mean over families), and the slope of the fitted on the realized difference across families for the fit with a rate per class
+SI	table	S3	tab:rate	Variants of the model, one draw (Sec. si:rate): difference in stationary information per domain, thermophiles minus mesophiles, with a rate per class (mean over families with 95% bootstrap interval, and median), with one shared rate and from the counts of the same samples, and the mean _2 ratio of the rates
+SI	table	S4	tab:axis	The same alignments fitted on every tree (bits per domain, thermophiles minus mesophiles; each family averaged over up to three draws, mean over families with 95% bootstrap interval), and _2 of the rate ratio of the two classes in our model
+SI	figure	S3	fig:allest	All estimators
+SI	table	S5	tab:hb	Mutation-selection simulations (124 families, RED trees, one simulation each): realized difference in stationary information and fitted minus realized difference for the three estimators (bits per domain, mean over families), and the fitted _2 rate ratio (true value in parentheses)
+SI	table	S6	tab:windows	The samples of the windows of growth temperature
+SI	section	S4	si:windows	Windows of growth temperature
+SI	table	S7	tab:winexcess	Excess of thermophile domains in the windows of growth temperature with free branch lengths, Delta D in bits per domain
+SI	figure	S4	fig:windows	The windows of growth temperature with every estimator
+SI	table	S8	tab:winrates	Every estimator in the windows of growth temperature
+SI	table	S9	tab:draws	Draws of genomes and sample size in the windows of growth temperature (excess with free branch lengths, Delta D in bits per domain)
+SI	figure	S5	fig:checks	Checks of the windows of growth temperature (excess with free branch lengths, in bits per domain)
+SI	table	S10	tab:jack	Jackknife over phyla in the windows of growth temperature (excess with free branch lengths, Delta D in bits per domain)
+SI	table	S11	tab:meso	Mesophiles of 33 to 38 deg C (warm class) against mesophiles of 20 to 27 deg C (cool class): eight draws of genomes, four orders per phylum, means over families with 95% bootstrap intervals, Delta D in bits per domain (warm minus cool)
+SI	section	S5	si:model	The stability model
+SI	table	S12	tab:wall	The model with a hard wall and an upper limit of stability, for the stability differences of the five windows (melting 14 K above the growth temperature; h=1, =1.7, =0.69 per kcal/mol)
+SI	equation	S3	eq:DG	
+SI	equation	S4	eq:Dmargin	
+SI	figure	S6	fig:S1	Selection and the density of sequences in the two-state form of the stability model
+SI	equation	S6	eq:soft	
+SI	section	S6	si:lineagerate	The rate of evolution of thermophiles
+SI	table	S13	tab:tmrel	Stability difference between thermophile and mesophile domains in the five windows (Eq. 4 with the entropy of unfolding of ), for five relations between the melting temperature T_m and the growth temperature T_g
+SI	table	S14	tab:rates	Rate of thermophile relative to mesophile lineages (geometric mean over families of the ratio thermophiles over mesophiles, each family averaged over its draws, 95% bootstrap interval)
+SI	table	S15	tab:ratesim	Simulated alignments with a known rate ratio (158 families; geometric mean over families of the fitted ratio, thermophiles over mesophiles, 95% bootstrap interval)
+SI	equation	S7	eq:Km	
+SI	section	S7	si:sites	Sites: language models, the tilt of accepted substitutions and burial
+SI	figure	S7	fig:dnds	Substitutions in thermophiles and mesophiles
+SI	equation	S8	eq:DLM	
+SI	equation	S9	eq:site	
+SI	figure	S8	fig:tilt	Steepening of selection measured on accepted substitutions
+SI	figure	S9	fig:meso	Counts: information per domain among mesophiles (20 to 40 deg C, predicted growth temperatures, n=8)
+SI	figure	S10	fig:cross	Counts: temperature crossed with other properties of genomes
+SI	section	S8	si:cov	Other properties of genomes and the remaining variance
+SI	subsection	S8.5	si:var	Lineage, genome size and the variance left

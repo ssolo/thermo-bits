@@ -21,6 +21,11 @@ temperatures and genome features.
 - `notebooks/thermo_bits.ipynb`: the paper figure by figure, with the theory and references to the main text and
   the SI Appendix; every figure is computed in the kernel from live data frames, and one tree fit is rerun as a
   worked example.
+- `CLAUDE.md`: **the context file for Claude Code** (and other coding agents): commands, rules of work, and a map
+  from every figure and table of the paper to its script, its notebook section and its printout. It is generated
+  (`docs/build_context.py`, last step of `run_all.sh`) from the numbering of the manuscript (`docs/paper_map.tsv`), the
+  provenance map and the notebook sections, and `python3 docs/build_context.py --check` fails if it is out of step
+  with any of them.
 - `DATA.md`: sources of all data (GTDB release 232, eggNOG 5 orthologous groups, measured and predicted growth
   temperatures) and the columns of the master table.
 - `data/genomes/master_genomes.tsv.gz`: 124,743 genomes (120,297 bacteria, 4,446 archaea) with taxonomy, quality,
@@ -60,7 +65,8 @@ temperatures and genome features.
 | `results/` | outputs of the pipeline read by the analysis (per family, class and draw) and the products of `code/analysis` |
 | `figures/`, `tables/` | the figures and generated tables as in the paper |
 | `notebooks/` | the notebook, its generator and the figure sections (`sections/`) |
-| `docs/` | software versions, provenance map |
+| `docs/` | software versions, provenance map, numbering of the manuscript (`paper_map.tsv`), generator of `CLAUDE.md` |
+| `CLAUDE.md` | context file for Claude Code, generated |
 
 ## Data archive
 

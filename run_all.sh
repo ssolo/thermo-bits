@@ -58,4 +58,7 @@ step "SI fig:dnds";       $PY $F/figS4.py figures/figS4
 step "SI fig:tilt";       $PY $F/figS_tilt.py figures/figS_tilt
 step "SI fig:meso";       $PY $F/figS2.py results/counts figures/figS2 > $O/figS2.txt
 step "SI fig:cross";      $PY $F/figS3.py results/counts figures/figS3 > $O/figS3.txt
+
+# ---- 3. context file for Claude Code (CLAUDE.md), from the maps, this script and the notebook sections
+step "CLAUDE.md";         $PY docs/build_context.py
 echo "done: results/analysis, tables/, figures/"
