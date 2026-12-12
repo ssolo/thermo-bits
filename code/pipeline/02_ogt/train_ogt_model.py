@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deigo: refit one per-split noise-robust OGT MoE (3-tuple clf/reg_lo/reg_hi).
+"""Refit one per-split noise-robust OGT MoE (3-tuple clf/reg_lo/reg_hi).
 Run under `module load python/3.11.4` (xgboost 3.1.1). One split per array task.
 Resume-safe: skips if the output pkl already exists.
 
@@ -15,7 +15,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-SAION = os.environ["OGT_TRAINING_DIR"]   # ogt_cog.csv and input_data/COGs/phylum/train_annot_* of Koldaeva et al.
+TRAIN_DIR = os.environ["OGT_TRAINING_DIR"]   # ogt_cog.csv and input_data/COGs/phylum/train_annot_* of Koldaeva et al.
 OUT = os.environ["OGT_MODEL_DIR"]        # one refit_split_<s>.pkl per split is written here
 OGT_BOUNDARY = 45.0
 XGB = dict(n_estimators=500, learning_rate=0.05, max_depth=5, subsample=0.7,
@@ -70,11 +70,11 @@ def main():
     if os.path.exists(out):
         print(f"exists {out}; skip", flush=True)
         return
-    df = pd.read_csv(f"{SAION}/ogt_cog.csv")
+    df = pd.read_csv(f"{TRAIN_DIR}/ogt_cog.csv")
     cog = [c for c in df.columns if c.startswith("COG")]
     M = df[cog].to_numpy().astype(np.float32)
     acc2i = {a: i for i, a in enumerate(df["accession"])}
-    tr = pd.read_csv(f"{SAION}/input_data/COGs/phylum/train_annot_phylum_tax_level_split_{s}", sep="\t")
+    tr = pd.read_csv(f"{TRAIN_DIR}/input_data/COGs/phylum/train_annot_phylum_tax_level_split_{s}", sep="\t")
     ycol = [c for c in tr.columns if c != "accession"][0]
     keep = [i for i, a in enumerate(tr["accession"]) if a in acc2i]
     rows = [acc2i[tr["accession"].iloc[i]] for i in keep]

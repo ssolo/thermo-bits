@@ -1,35 +1,34 @@
-paper_item	label	script	inputs	produced_on	original_path
-Fig. 1	fig:model	code/figures/fig1_pnas.py	none (analytic); imports code/figures/pstyle.py, figstyle.py	local	paper/pnas/fig1_pnas.py
-Fig. 2	fig:obs	code/figures/fig2_pnas.py	data/figdata/fig2_sample.tsv, fig2_aln.fa, fig2_tree.nwk; results/analysis/windows.json, win4.json	local (figdata from fig2_prep.py, not ported: needs the third-party bac120.tree.gz)	paper/pnas/fig2_pnas.py
-Fig. 3	fig:rate	code/figures/fig3_pnas.py	results/ratefit/out2_deigo/{axis_s*,axisR_s*}/part_*.tsv; imports code/figures/ratefit_pool.py	local from cluster fits (code/pipeline/07_ratefit/axis.py)	paper/pnas/fig3_pnas.py
-SI figure	fig:counts	code/figures/figS_counts.py	results/counts/{ladder,temp_bins,measured,time_matched,predicted,archaea_within_phylum}/res_*.tsv; results/plm/tsu/tsu.bins.tsv; results/plm/full.site.tsv; results/analysis/burial_split.tsv	local from cluster count tables (code/pipeline/05_counts)	paper/pnas/figS_counts.py
-SI figure	fig:strips	code/figures/figS_strips.py	results/counts/time_matched/res_meas_bac_hot60_n8.tsv	local	paper/pnas/figS_strips.py
-SI figure	fig:allest	code/figures/figS_rate.py	results/ratefit/out2_sims_fits/{sim_*,fit_*}/part_*.tsv and results/ratefit/out2_deigo/axis*/part_*.tsv (one directory of links, see run_all.sh)	local from cluster fits (code/pipeline/07_ratefit/rf2.py, axis.py)	paper/pnas/figS_rate.py
-SI figure	fig:windows	code/figures/figS_windows.py	results/analysis/windows.json, windows_all.json, si_control.json	local	paper/pnas/figS_windows.py
-SI figure	fig:checks	code/figures/figS_checks.py	results/analysis/windows.json, win4.json	local	paper/pnas/figS_checks.py
-SI figure	fig:S1	code/figures/figS1.py	none (analytic)	local	paper/fig1.py (renamed; second output is the SI figure)
-SI figure	fig:dnds	code/figures/figS4.py	no file read; numbers typed in the script from results/dnds/summary_robust.txt (panel a), summary_clean.txt (b), summary_all_gtdb.txt (c)	cluster (code/pipeline/09_dnds: robust_cols.py + robust_summ.py; dnds_clean_summ.py; analyze_dnds.sbatch + dnds_all_summ.py), figure local	paper/figS4.py
-SI figure	fig:tilt	code/figures/figS_tilt.py	results/analysis/tilt_ml.npz, tilt_calib.npz	local	paper/pnas/figS_tilt.py
-SI figure	fig:meso	code/figures/figS2.py	results/counts/covariates/res_oct_genome_size_{0..7}.tsv, covariates/x2/res_*.tsv, covariates/res_{trna,coding}_hi_lo.tsv, lifestyle/res_*.tsv	local from cluster count tables (code/pipeline/05_counts, 06_covariates)	paper/figS2.py
-SI figure	fig:cross	code/figures/figS3.py	results/counts/cross/res_*.tsv, covariates/x2/res_size_hi_lo.tsv; panel c typed from results/dnds/summary_regression4.txt	local; panel c cluster (code/pipeline/09_dnds/analyze_reg2.py, reg_fit2.py)	paper/figS3.py
-SI tables	tab:windows, tab:winexcess, tab:winrates, tab:tmrel, tab:wall (tables/tab_{windows,winexcess,winrates,tmrel,wall}.tex)	code/analysis/si_tables.py	results/analysis/windows.json, windows_all.json; results/ratefit/out2_deigo/axisR_s{7201,8201}_mm/part_*.tsv; imports code/analysis/physics/window.py; writes results/analysis/si_control.json	local	paper/pnas/analysis/si_tables.py
-SI tables	tab:draws, tab:jack, tab:meso (tables/tab_{draws,jack,meso}.tex)	code/analysis/si_checks.py	results/analysis/windows.json, win4.json	local	paper/pnas/analysis/si_checks.py
-SI table	tab:rates, generated rows (tables/tab_rates_windows.tex)	code/analysis/tab_rates.py	results/analysis/windows.json, windows_all.json; writes results/analysis/tab_rates.json	local	paper/pnas/analysis/tab_rates.py
-analysis product	windows.json	code/analysis/windows.py	data/streamlined/genomes.tsv; results/ratefit/out3/cat, out3/draws (eight Deigo draws, default of win_src.py); results/analysis/pooled_designs.json	local from cluster fits (code/pipeline/07_ratefit/launch_win4.sh, collect3.sh)	paper/pnas/analysis/windows.py
-analysis product	windows_all.json	code/analysis/windows_all.py	as windows.py, through code/analysis/win_src.py	local	paper/pnas/analysis/windows_all.py
-analysis product	win4.json	code/analysis/win4.py	results/ratefit/out3/cat/*.tsv, out3/draws/*; data/streamlined/genomes.tsv; data/rate_cov.tsv; results/analysis/windows.json; results/ratefit/out2_mac; results/analysis/two_draws_20261203/windows.json	local	paper/pnas/analysis/win4.py
-analysis product	genome_counts.json	code/analysis/genome_counts.py	data/streamlined/genomes.tsv	local	paper/pnas/analysis/genome_counts.py
-analysis product	meso_pools.json	code/analysis/meso_pools.py	data/streamlined/genomes.tsv; data/testaln/COG0290.aln	local	paper/pnas/analysis/meso_pools.py
-analysis product	class_orders.json	code/analysis/class_orders.py	results/ratefit/out3/draws; data/streamlined/genomes.tsv	local	paper/pnas/analysis/class_orders.py
-analysis product	pooled_designs.json	none (shipped as archived; read by code/analysis/windows.py; its writer was not found)	-	not traced	paper/pnas/analysis/pooled_designs.json
-in-text numbers	misc_numbers.txt	code/analysis/misc_numbers.py	results/analysis/windows.json and the JSON products above	local	paper/pnas/analysis/misc_numbers.py
-in-text numbers	wall_model.txt	code/analysis/wall_model.py	results/analysis/windows.json; code/analysis/physics/window.py	local	paper/pnas/analysis/wall_model.py
-in-text numbers	band_pairs.txt	code/analysis/band_pairs.py	results/ratefit/out2_deigo (the part reading the replay directory is skipped: not local)	local	paper/pnas/analysis/band_pairs.py
-analysis product	tilt_ml.npz, tilt_calib.npz, tilt_matched.txt	code/analysis/tilt_ml.py, code/analysis/tilt_calib.py, code/analysis/tilt_matched.py	results/plm/accept_curves2.npz; data/bank64.npy, bank64_w.npy, lg.dat; code/pipeline/07_ratefit/rf2.py (amino-acid order)	local from the cluster product of code/pipeline/08_plm_structure/accept_curves2.py	paper/pnas/analysis/tilt_{ml,calib,matched}.py
-in-text numbers	burial (SI text)	code/analysis/burial_rate.py, code/analysis/burial_eq5.py, code/analysis/burial_split.py	results/ratefit/out2_sims_fits/fit_LG_RED_tm_cols*_s*/part_*.tsv.cols.tsv; data/structure/burial.tsv.gz, percol_hot60_n16.cols.tsv.gz	local from cluster fits; burial_eq5 differs from the SI text, see PORT_REPORT.md	paper/pnas/analysis/burial_{rate,eq5}.py, paper/figdata/burial_split.py
-SI table, hand-typed	tab:designs	code/pipeline/05_counts/summ_res.py	results/counts/time_matched/res_meas_bac_hot60_n8.tsv, res_pred_bac_hot60_n8.tsv; archaea_within_phylum/res_arc_wp_n8.tsv, res_arc_wp_n8_hyper75.tsv; temp_bins/res_cog_n8_33-40.01_vs_20-28.tsv	cluster counts, summarised by hand. Verified: family counts and point estimates of these five rows reproduced; interval ends differ by up to 0.1 (bootstrap). Rows with 420, 730, 547 families (matched divergence), 168 (series in n), 643 (Pfam): not traced	summ_res.py
-SI table, hand-typed	tab:rate	code/pipeline/07_ratefit/rf2_summ.py	results/ratefit/out2_sims_fits/fit_*	cluster. Verified: point values of the rows checked (K32, K128, mesobank, F81 CHRONO, one rate, counts, 597 and 591 families) reproduced; intervals within 0.2 (bootstrap)	ratefit/rf2_summ.py
-SI table, hand-typed	tab:sim	code/pipeline/07_ratefit/rf2_summ.py	results/ratefit/out2_sims_fits/sim_LG_RED, sim_LG_RED_clock03, sim_LG_RED_offbank50, sim_LG_CHRONO	cluster. Verified: every row reproduced	ratefit/rf2_summ.py
-SI table, hand-typed	tab:axis	code/pipeline/07_ratefit/axis_summ.py	results/ratefit/out2_deigo/axisR_s{7101,8101,9101} (main design), axis_s{7001,8001,9001} (dated-tree design)	cluster. Verified: point values of both designs reproduced (614 and 609 families)	ratefit/axis_summ.py
-SI table, hand-typed	tab:hb	code/pipeline/07_ratefit/hb_summ.py	run directories out2/hbsim_* (not local, not shipped)	cluster. Numbers found in the project log paper/pnas/results_log.md only; not reproduced	ratefit/hb_summ.py
-SI table, hand-typed	tab:ratesim	code/pipeline/07_ratefit/simiq_summ.py (presumed)	simiq run directories (not local, not shipped)	not traced	ratefit/simiq_summ.py
+paper_item	label	script	inputs
+Fig. 1	fig:model	code/figures/fig1_pnas.py	none (analytic); imports code/figures/pstyle.py, figstyle.py
+Fig. 2	fig:obs	code/figures/fig2_pnas.py	data/figdata/fig2_sample.tsv, fig2_aln.fa, fig2_tree.nwk; results/analysis/windows.json, win4.json
+Fig. 3	fig:rate	code/figures/fig3_pnas.py	results/ratefit/out2_pooled/{axis_s*,axisR_s*}/part_*.tsv; imports code/figures/ratefit_pool.py
+SI figure	fig:counts	code/figures/figS_counts.py	results/counts/{ladder,temp_bins,measured,time_matched,predicted,archaea_within_phylum}/res_*.tsv; results/plm/tsu/tsu.bins.tsv; results/plm/full.site.tsv; results/analysis/burial_split.tsv
+SI figure	fig:strips	code/figures/figS_strips.py	results/counts/time_matched/res_meas_bac_hot60_n8.tsv
+SI figure	fig:allest	code/figures/figS_rate.py	results/ratefit/out2_sims_fits/{sim_*,fit_*}/part_*.tsv and results/ratefit/out2_pooled/axis*/part_*.tsv (one directory of links, see run_all.sh)
+SI figure	fig:windows	code/figures/figS_windows.py	results/analysis/windows.json, windows_all.json, si_control.json
+SI figure	fig:checks	code/figures/figS_checks.py	results/analysis/windows.json, win4.json
+SI figure	fig:S1	code/figures/figS1.py	none (analytic)
+SI figure	fig:dnds	code/figures/figS4.py	no file read; numbers typed in the script from results/dnds/summary_robust.txt (panel a), summary_clean.txt (b), summary_all_gtdb.txt (c)
+SI figure	fig:tilt	code/figures/figS_tilt.py	results/analysis/tilt_ml.npz, tilt_calib.npz
+SI figure	fig:meso	code/figures/figS2.py	results/counts/covariates/res_oct_genome_size_{0..7}.tsv, covariates/x2/res_*.tsv, covariates/res_{trna,coding}_hi_lo.tsv, lifestyle/res_*.tsv
+SI figure	fig:cross	code/figures/figS3.py	results/counts/cross/res_*.tsv, covariates/x2/res_size_hi_lo.tsv; panel c typed from results/dnds/summary_regression4.txt
+SI tables	tab:windows, tab:winexcess, tab:winrates, tab:tmrel, tab:wall (tables/tab_{windows,winexcess,winrates,tmrel,wall}.tex)	code/analysis/si_tables.py	results/analysis/windows.json, windows_all.json; results/ratefit/out2_pooled/axisR_s{7201,8201}_mm/part_*.tsv; imports code/analysis/physics/window.py; writes results/analysis/si_control.json
+SI tables	tab:draws, tab:jack, tab:meso (tables/tab_{draws,jack,meso}.tex)	code/analysis/si_checks.py	results/analysis/windows.json, win4.json
+SI table	tab:rates, generated rows (tables/tab_rates_windows.tex)	code/analysis/tab_rates.py	results/analysis/windows.json, windows_all.json, results/ratefit/out3/cat (through code/analysis/win_src.py); writes results/analysis/tab_rates.json
+analysis product	windows.json	code/analysis/windows.py	data/streamlined/genomes.tsv; results/ratefit/out3/cat, out3/draws (eight draws, default of win_src.py); results/analysis/pooled_designs.json
+analysis product	windows_all.json	code/analysis/windows_all.py	as windows.py, through code/analysis/win_src.py
+analysis product	win4.json	code/analysis/win4.py	results/ratefit/out3/cat/*.tsv, out3/draws/*; data/streamlined/genomes.tsv; data/rate_cov.tsv; results/analysis/windows.json; results/ratefit/out2_runB; results/analysis/two_draws_20261203/windows.json
+analysis product	genome_counts.json	code/analysis/genome_counts.py	data/streamlined/genomes.tsv
+analysis product	meso_pools.json	code/analysis/meso_pools.py	data/streamlined/genomes.tsv; data/testaln/COG0290.aln
+analysis product	class_orders.json	code/analysis/class_orders.py	results/ratefit/out3/draws; data/streamlined/genomes.tsv
+analysis product	pooled_designs.json	none (stored; read by code/analysis/windows.py)	-
+in-text numbers	misc_numbers.txt	code/analysis/misc_numbers.py	results/analysis/windows.json and the JSON products above
+in-text numbers	wall_model.txt	code/analysis/wall_model.py	results/analysis/windows.json; code/analysis/physics/window.py
+in-text numbers	band_pairs.txt	code/analysis/band_pairs.py	results/ratefit/out2_pooled (the part reading the replay directory is skipped: not local)
+analysis product	tilt_ml.npz, tilt_calib.npz, tilt_matched.txt	code/analysis/tilt_ml.py, code/analysis/tilt_calib.py, code/analysis/tilt_matched.py	results/plm/accept_curves2.npz; data/bank64.npy, bank64_w.npy, lg.dat; code/pipeline/07_ratefit/rf2.py (amino-acid order)
+in-text numbers	burial (SI text)	code/analysis/burial_rate.py, code/analysis/burial_eq5.py, code/analysis/burial_split.py	results/ratefit/out2_sims_fits/fit_LG_RED_tm_cols*_s*/part_*.tsv.cols.tsv; data/structure/burial.tsv.gz, percol_hot60_n16.cols.tsv.gz
+SI table	tab:designs	code/pipeline/05_counts/summ_res.py	results/counts/time_matched/res_meas_bac_hot60_n8.tsv, res_pred_bac_hot60_n8.tsv; archaea_within_phylum/res_arc_wp_n8.tsv, res_arc_wp_n8_hyper75.tsv; temp_bins/res_cog_n8_33-40.01_vs_20-28.tsv; tree_matched/res_tm_{meas,pred}_hot60_n8.tsv, res_tm_pred_hot60_n16.tsv; large_n/res_cog_hot60_n{8,16,32,64}.tsv; pfam/res_pfam_hot60_n64.tsv
+SI text, section S2	permutation control	code/pipeline/05_counts/analyze_shuf.py	results/counts/permutation/res_cog_n8.tsv, res_cog_n16.tsv
+SI table	tab:rate	code/pipeline/07_ratefit/rf2_summ.py	results/ratefit/out2_sims_fits/fit_*
+SI table	tab:sim	code/pipeline/07_ratefit/rf2_summ.py	results/ratefit/out2_sims_fits/sim_LG_RED, sim_LG_RED_clock03, sim_LG_RED_offbank50, sim_LG_CHRONO
+SI table	tab:axis	code/pipeline/07_ratefit/axis_summ.py	results/ratefit/out2_pooled/axisR_s{7101,8101,9101} (main design), axis_s{7001,8001,9001} (dated-tree design)

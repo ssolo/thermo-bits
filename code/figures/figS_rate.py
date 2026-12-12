@@ -1,6 +1,6 @@
-"""SI figure (former PNAS Fig. 3): rate of evolution and stationary information separated, all estimators. A) simulations (rf2 sim runs): fitted minus
+"""SI Fig. S3 (former PNAS Fig. 3): rate of evolution and stationary information separated, all estimators. A) simulations (rf2 sim runs): fitted minus
 realized difference in stationary information for the plug-in counts, one shared rate and a rate per class, with a
-rate difference alone and with both differences, in four settings. B) data: difference per domain from the three
+rate difference alone, a difference of profiles alone and both differences, in four settings. B) data: difference per domain from the three
 estimators and from fits with lineage rates free, for the two sampling designs, and the mesophile controls (two
 samples of mesophiles: every fit in the main design, axisR_s7201_mm and axisR_s8201_mm; a rate per class on the dated
 tree in the dated-tree design, chr_ctrl); every family averaged over draws, mean over families, 95% bootstrap

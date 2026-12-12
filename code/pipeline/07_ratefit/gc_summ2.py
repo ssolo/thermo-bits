@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Thermophiles against mesophiles within bands of GC content of the genome (launch11.sh, run_gc_mac.sh): excess in
+"""Thermophiles against mesophiles within bands of GC content of the genome (launch11.sh, run_gc_runB.sh): excess in
 bits per domain per band, mean over families of the mean over draws, 95% bootstrap over families.
-usage: gc_summ.py out2_mac     ASCII only."""
+usage: gc_summ.py out2_runB     ASCII only."""
 import sys, glob, os, numpy as np, pandas as pd
 rng = np.random.default_rng(1)
 def mci(x):

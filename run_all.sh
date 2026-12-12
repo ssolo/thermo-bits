@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Regenerates every product of code/analysis (results/analysis), every generated table (tables/) and every figure
-# (figures/) from results/ and data/. No cluster, no IQ-TREE. About two minutes on a laptop.
+# (figures/) from results/ and data/. No IQ-TREE. About two minutes on a laptop.
 # usage: bash run_all.sh            (PYTHON=<interpreter> to use another python3; needs numpy, pandas, matplotlib, Bio)
 set -euo pipefail
 cd "$(dirname "$0")"
 PY=${PYTHON:-python3}
 export PYTHONWARNINGS=ignore MPLBACKEND=Agg
-unset WINDOWS_SRC WINDOWS_JSON WINDOWS_ALL_JSON WIN4_JSON WIN4_CAT SI_OUT PANEL_LETTERS || true   # the paper uses the defaults (eight Deigo draws)
+unset WINDOWS_SRC WINDOWS_JSON WINDOWS_ALL_JSON WIN4_JSON WIN4_CAT SI_OUT PANEL_LETTERS || true   # the paper uses the defaults (eight draws)
 A=code/analysis; F=code/figures; O=results/analysis; RF=results/ratefit
 mkdir -p $O tables figures
 TMP=$(mktemp -d); trap 'rm -r "$TMP"' EXIT
@@ -24,7 +24,7 @@ step si_checks;      $PY $A/si_checks.py     > $O/si_checks.txt        # -> tabl
 step tab_rates;      $PY $A/tab_rates.py     > $O/tab_rates.txt        # -> tab_rates.json, tables/tab_rates_windows.tex
 step misc_numbers;   $PY $A/misc_numbers.py  > $O/misc_numbers.txt
 step wall_model;     $PY $A/wall_model.py    > $O/wall_model.txt 2> $O/wall_model.err
-step band_pairs;     $PY $A/band_pairs.py $RF/out2_deigo > $O/band_pairs.txt
+step band_pairs;     $PY $A/band_pairs.py $RF/out2_pooled > $O/band_pairs.txt
 step tilt_ml;        $PY $A/tilt_ml.py results/plm/accept_curves2.npz 2000 $O/tilt_ml.npz > $O/tilt_ml.txt
 step tilt_calib;     $PY $A/tilt_calib.py results/plm/accept_curves2.npz 0.04 0.03,0.07 $O/tilt_calib.npz > $O/tilt_calib.txt
 step tilt_matched;   $PY $A/tilt_matched.py results/plm/accept_curves2.npz > $O/tilt_matched.txt
@@ -33,12 +33,12 @@ step burial_rate;    $PY $A/burial_rate.py "$RF/out2_sims_fits/fit_LG_RED_tm_col
 step burial_eq5;     $PY $A/burial_eq5.py "$RF/out2_sims_fits/fit_LG_RED_tm_colsv_s*/part_*.tsv.cols.tsv" data/structure/burial.tsv.gz > $O/burial_eq5.txt
 
 # ---- 2. figures
-# figS_rate.py reads the pooled designs (out2_deigo) and the rf2 fits and simulations (out2_sims_fits) from one
-# directory, as on the cluster (ratefit/out2): a temporary directory of links stands in for it.
-ln -s "$PWD"/$RF/out2_deigo/* "$PWD"/$RF/out2_sims_fits/* "$TMP"/
+# figS_rate.py reads the pooled designs (out2_pooled) and the rf2 fits and simulations (out2_sims_fits) from one
+# directory, as in the pipeline (ratefit/out2): a temporary directory of links stands in for it.
+ln -s "$PWD"/$RF/out2_pooled/* "$PWD"/$RF/out2_sims_fits/* "$TMP"/
 step "Fig. 1";            $PY $F/fig1_pnas.py figures/fig1_pnas
 step "Fig. 2";            $PY $F/fig2_pnas.py figures/fig2_pnas
-step "Fig. 3";            $PY $F/fig3_pnas.py $RF/out2_deigo figures/fig3_pnas > $O/fig3_pnas.txt
+step "Fig. 3";            $PY $F/fig3_pnas.py $RF/out2_pooled figures/fig3_pnas > $O/fig3_pnas.txt
 step "SI fig:counts";     $PY $F/figS_counts.py results/counts figures/figS_counts > $O/figS_counts.txt
 step "SI fig:strips";     $PY $F/figS_strips.py results/counts figures/figS_strips
 step "SI fig:allest";     $PY $F/figS_rate.py "$TMP" figures/figS_rate > $O/figS_rate.txt

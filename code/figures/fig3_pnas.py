@@ -34,7 +34,7 @@ for r in ROWS:
         y += 0.25; a.text(-0.60, y, r[1], transform=a.get_yaxis_transform(), color=r[2], va='center', ha='left'); y += 1.0; continue
     tag, lab, (prefix, seeds), col, filled = r; d = tab(prefix, seeds)
     for key, mk, ms, al in (('counts', 's', 3.4, 0.42), ('iqfree', 'o', 4.4, 1.0)):
-        s_ = per(d, key); m, lo, hi = rp.mci(s_, B=2000); out[(tag, key)] = (m, lo, hi, s_.size)
+        s_ = per(d, key); m, lo, hi = rp.mci(s_, B=2000); out[(tag, key)] = (m, lo, hi, int(np.isfinite(s_).sum()))
         e = pts(a, y, m, lo, hi, col=col, marker=mk, horiz=True, ms=ms, filled=filled, z=3 if key == 'counts' else 4)
         if al < 1:
             for art in [e.lines[0]] + list(e.lines[2]): art.set_alpha(al)

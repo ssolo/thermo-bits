@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Thermophiles of one band of growth temperature against mesophiles (run_tb_mac.sh; axis.sbatch with a temperature
-window on Deigo): excess in bits per domain per band, mean over families of the mean over draws, 95% bootstrap over
+"""Thermophiles of one band of growth temperature against mesophiles (run_tb_runB.sh; axis.sbatch with a temperature
+window): excess in bits per domain per band, mean over families of the mean over draws, 95% bootstrap over
 families; also restricted to the families present in every band of a resolution. usage: tb_summ.py <out dir>  ASCII only."""
 import sys, glob, os, numpy as np, pandas as pd
 rng = np.random.default_rng(1)

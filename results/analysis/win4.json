@@ -101,12 +101,12 @@
      "over_05": 0,
      "class_fits": 402,
      "class_over_05": 0,
-     "deigo_higher": 0,
-     "mac_higher": 0,
+     "runA_higher": 0,
+     "runB_higher": 0,
      "dll_over_05": NaN,
      "dll_maxabs": 0.0
     },
-    "platform_mac": {
+    "platform_runB": {
      "pairs": 102,
      "mean": -0.02817647058823375,
      "sd": 0.5722858700550328,
@@ -114,8 +114,8 @@
      "over_05": 13,
      "class_fits": 204,
      "class_over_05": 11,
-     "deigo_higher": 4,
-     "mac_higher": 6,
+     "runA_higher": 4,
+     "runB_higher": 6,
      "dll_over_05": 0.061999999999877466,
      "dll_maxabs": 0.16899999999986903
     },
@@ -196,12 +196,12 @@
      "over_05": 0,
      "class_fits": 732,
      "class_over_05": 0,
-     "deigo_higher": 0,
-     "mac_higher": 0,
+     "runA_higher": 0,
+     "runB_higher": 0,
      "dll_over_05": NaN,
      "dll_maxabs": 0.0
     },
-    "platform_mac": {
+    "platform_runB": {
      "pairs": 180,
      "mean": 0.0377111111111115,
      "sd": 0.42593753953525915,
@@ -209,8 +209,8 @@
      "over_05": 22,
      "class_fits": 360,
      "class_over_05": 25,
-     "deigo_higher": 12,
-     "mac_higher": 12,
+     "runA_higher": 12,
+     "runB_higher": 12,
      "dll_over_05": 0.08551999999995359,
      "dll_maxabs": 0.7249999999999659
     },
@@ -291,12 +291,12 @@
      "over_05": 0,
      "class_fits": 1128,
      "class_over_05": 0,
-     "deigo_higher": 0,
-     "mac_higher": 0,
+     "runA_higher": 0,
+     "runB_higher": 0,
      "dll_over_05": NaN,
      "dll_maxabs": 0.0
     },
-    "platform_mac": {
+    "platform_runB": {
      "pairs": 279,
      "mean": -0.008448028673834155,
      "sd": 0.48121635076761504,
@@ -304,8 +304,8 @@
      "over_05": 37,
      "class_fits": 558,
      "class_over_05": 44,
-     "deigo_higher": 23,
-     "mac_higher": 19,
+     "runA_higher": 23,
+     "runB_higher": 19,
      "dll_over_05": 0.06252272727272157,
      "dll_maxabs": 0.8079999999999927
     },
@@ -386,12 +386,12 @@
      "over_05": 0,
      "class_fits": 742,
      "class_over_05": 0,
-     "deigo_higher": 0,
-     "mac_higher": 0,
+     "runA_higher": 0,
+     "runB_higher": 0,
      "dll_over_05": NaN,
      "dll_maxabs": 0.0
     },
-    "platform_mac": {
+    "platform_runB": {
      "pairs": 183,
      "mean": -0.011770491803279057,
      "sd": 0.4167192269016867,
@@ -399,8 +399,8 @@
      "over_05": 31,
      "class_fits": 366,
      "class_over_05": 35,
-     "deigo_higher": 17,
-     "mac_higher": 14,
+     "runA_higher": 17,
+     "runB_higher": 14,
      "dll_over_05": 0.058028571428621945,
      "dll_maxabs": 0.9280000000003383
     },
@@ -481,12 +481,12 @@
      "over_05": 0,
      "class_fits": 704,
      "class_over_05": 0,
-     "deigo_higher": 0,
-     "mac_higher": 0,
+     "runA_higher": 0,
+     "runB_higher": 0,
      "dll_over_05": NaN,
      "dll_maxabs": 0.0
     },
-    "platform_mac": {
+    "platform_runB": {
      "pairs": 176,
      "mean": 0.03280113636363376,
      "sd": 0.5861523743375582,
@@ -494,8 +494,8 @@
      "over_05": 31,
      "class_fits": 352,
      "class_over_05": 31,
-     "deigo_higher": 17,
-     "mac_higher": 11,
+     "runA_higher": 17,
+     "runB_higher": 11,
      "dll_over_05": 0.10996774193552762,
      "dll_maxabs": 1.9649999999996908
     },
@@ -1078,9 +1078,9 @@
     "n4": 14.666666666666666
    }
   },
-  "mac": {
-   "deigo_rows": 314,
-   "mac_rows": 314,
+  "runB": {
+   "runA_rows": 314,
+   "runB_rows": 314,
    "both": 314,
    "platform": {
     "pairs": 314,
@@ -1090,23 +1090,23 @@
     "over_05": 51,
     "class_fits": 628,
     "class_over_05": 54,
-    "deigo_higher": 29,
-    "mac_higher": 20,
+    "runA_higher": 29,
+    "runB_higher": 20,
     "dll_over_05": 0.12466666666671455,
     "dll_maxabs": 1.9649999999996908
    },
-   "deigo": [
+   "runA": [
     15.724777070063695,
     11.988734952229299,
     19.560096417197446
    ],
-   "deigo_fam": 157,
-   "mac": [
+   "runA_fam": 157,
+   "runB": [
     15.710334394904459,
     11.909865047770701,
     19.449901194267518
    ],
-   "mac_fam": 157
+   "runB_fam": 157
   },
   "line8": {
    "slope": 0.4852934762397786,
@@ -1140,10 +1140,10 @@
    "prop_chi2": 23.568931421047562
   }
  },
- "mac_deigo": {
+ "runB_runA": {
   "50_55": {
-   "deigo_rows": 1646,
-   "mac_rows": 1646,
+   "runA_rows": 1646,
+   "runB_rows": 1646,
    "both": 1646,
    "platform": {
     "pairs": 1646,
@@ -1153,19 +1153,19 @@
     "over_05": 120,
     "class_fits": 3292,
     "class_over_05": 121,
-    "deigo_higher": 53,
-    "mac_higher": 61,
+    "runA_higher": 53,
+    "runB_higher": 61,
     "dll_over_05": 0.2415702479339051,
     "dll_maxabs": 5.644999999999527
    },
-   "deigo": 3.2545411124546555,
-   "deigo_fam": 827,
-   "mac": 3.2599292623941962,
-   "mac_fam": 827
+   "runA": 3.2545411124546555,
+   "runA_fam": 827,
+   "runB": 3.2599292623941962,
+   "runB_fam": 827
   },
   "55_60": {
-   "deigo_rows": 1554,
-   "mac_rows": 1554,
+   "runA_rows": 1554,
+   "runB_rows": 1554,
    "both": 1554,
    "platform": {
     "pairs": 1554,
@@ -1175,19 +1175,19 @@
     "over_05": 140,
     "class_fits": 3108,
     "class_over_05": 139,
-    "deigo_higher": 50,
-    "mac_higher": 81,
+    "runA_higher": 50,
+    "runB_higher": 81,
     "dll_over_05": 0.18971942446045728,
     "dll_maxabs": 5.352999999999611
    },
-   "deigo": 5.95035576923077,
-   "deigo_fam": 780,
-   "mac": 5.949308974358973,
-   "mac_fam": 780
+   "runA": 5.95035576923077,
+   "runA_fam": 780,
+   "runB": 5.949308974358973,
+   "runB_fam": 780
   },
   "60_65": {
-   "deigo_rows": 1308,
-   "mac_rows": 1308,
+   "runA_rows": 1308,
+   "runB_rows": 1308,
    "both": 1308,
    "platform": {
     "pairs": 1308,
@@ -1197,19 +1197,19 @@
     "over_05": 120,
     "class_fits": 2616,
     "class_over_05": 132,
-    "deigo_higher": 56,
-    "mac_higher": 68,
+    "runA_higher": 56,
+    "runB_higher": 68,
     "dll_over_05": 0.09844696969695337,
     "dll_maxabs": 3.6900000000005093
    },
-   "deigo": 8.395021308980214,
-   "deigo_fam": 657,
-   "mac": 8.401736681887366,
-   "mac_fam": 657
+   "runA": 8.395021308980214,
+   "runA_fam": 657,
+   "runB": 8.401736681887366,
+   "runB_fam": 657
   },
   "65_70": {
-   "deigo_rows": 791,
-   "mac_rows": 791,
+   "runA_rows": 791,
+   "runB_rows": 791,
    "both": 791,
    "platform": {
     "pairs": 791,
@@ -1219,19 +1219,19 @@
     "over_05": 93,
     "class_fits": 1582,
     "class_over_05": 90,
-    "deigo_higher": 47,
-    "mac_higher": 39,
+    "runA_higher": 47,
+    "runB_higher": 39,
     "dll_over_05": 0.15571111111124386,
     "dll_maxabs": 4.167999999999665
    },
-   "deigo": 10.642790201005026,
-   "deigo_fam": 398,
-   "mac": 10.640393216080403,
-   "mac_fam": 398
+   "runA": 10.642790201005026,
+   "runA_fam": 398,
+   "runB": 10.640393216080403,
+   "runB_fam": 398
   },
   "70_200": {
-   "deigo_rows": 314,
-   "mac_rows": 314,
+   "runA_rows": 314,
+   "runB_rows": 314,
    "both": 314,
    "platform": {
     "pairs": 314,
@@ -1241,15 +1241,15 @@
     "over_05": 51,
     "class_fits": 628,
     "class_over_05": 54,
-    "deigo_higher": 29,
-    "mac_higher": 20,
+    "runA_higher": 29,
+    "runB_higher": 20,
     "dll_over_05": 0.12466666666671455,
     "dll_maxabs": 1.9649999999996908
    },
-   "deigo": 15.724777070063695,
-   "deigo_fam": 157,
-   "mac": 15.710334394904459,
-   "mac_fam": 157
+   "runA": 15.724777070063695,
+   "runA_fam": 157,
+   "runB": 15.710334394904459,
+   "runB_fam": 157
   }
  },
  "jack": {
@@ -1367,14 +1367,14 @@
     "len_ratio": 0.9429112729602797,
     "se_lr_phyla": 0.04801334549349235,
     "se_both": 1.8972481132467482,
-    "mac": {
+    "runB": {
      "both": 1646,
      "missing": 0,
      "mean": -0.006733292831105655,
      "maxabs": 10.306999999999988,
-     "mac_rows": 1646
+     "runB_rows": 1646
     },
-    "deigo": {
+    "runA": {
      "both": 1646,
      "missing": 0,
      "mean": 0.0,
@@ -1481,14 +1481,14 @@
     "len_ratio": 0.9180201838240554,
     "se_lr_phyla": 0.04598901579870964,
     "se_both": 1.6755065257059991,
-    "mac": {
+    "runB": {
      "both": 1554,
      "missing": 0,
      "mean": 0.001660875160875356,
      "maxabs": 9.780999999999977,
-     "mac_rows": 1554
+     "runB_rows": 1554
     },
-    "deigo": {
+    "runA": {
      "both": 1554,
      "missing": 0,
      "mean": 0.0,
@@ -1576,14 +1576,14 @@
     "len_ratio": 0.8960017634573955,
     "se_lr_phyla": 0.051993842332709164,
     "se_both": 2.426399380701353,
-    "mac": {
+    "runB": {
      "both": 1308,
      "missing": 0,
      "mean": -0.005152140672781868,
      "maxabs": 3.2679999999999865,
-     "mac_rows": 1308
+     "runB_rows": 1308
     },
-    "deigo": {
+    "runA": {
      "both": 1308,
      "missing": 0,
      "mean": 0.0,
@@ -1657,14 +1657,14 @@
     "len_ratio": 0.9026064027276449,
     "se_lr_phyla": 0.049385327347023354,
     "se_both": 4.311143553523614,
-    "mac": {
+    "runB": {
      "both": 791,
      "missing": 0,
      "mean": 0.0008874841972184476,
      "maxabs": 8.706000000000017,
-     "mac_rows": 791
+     "runB_rows": 791
     },
-    "deigo": {
+    "runA": {
      "both": 791,
      "missing": 0,
      "mean": 0.0,
@@ -1730,14 +1730,14 @@
     "len_ratio": 0.8721332056908437,
     "se_lr_phyla": 0.059920695259938365,
     "se_both": 3.9953442723889476,
-    "mac": {
+    "runB": {
      "both": 314,
      "missing": 0,
      "mean": 0.0144426751592343,
      "maxabs": 6.358000000000004,
-     "mac_rows": 314
+     "runB_rows": 314
     },
-    "deigo": {
+    "runA": {
      "both": 314,
      "missing": 0,
      "mean": 0.0,

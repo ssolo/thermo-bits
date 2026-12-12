@@ -3,7 +3,7 @@ md(r"""
 
 This section of the SI holds the design of the main analysis and its checks. We follow its paragraphs, and compute
 every number of its two figures (SI Figs. S4 and S5) and six generated tables (SI Tables S6 to S11) in the kernel,
-from the fits and the lists of genomes that the cluster runs returned (`results/ratefit/out3`).
+from the fits and the lists of genomes that the pipeline runs returned (`results/ratefit/out3`).
 
 **The design (SI paragraph "Design").** The thermophiles are divided into five windows of predicted growth
 temperature (50 to 55, 55 to 60, 60 to 65, 65 to 70, and 70 °C or above), and the genomes of each window are compared
@@ -42,7 +42,7 @@ are the melting temperatures of the two classes: the growth temperatures themsel
 the growth temperatures, or the growth temperatures plus 14 K (the curve of the figures) or plus 25 K (upper edge
 of the band).
 
-All fits were computed on the cluster (`code/pipeline/07_ratefit`); they are loaded here as stored. Everything
+All fits were computed (`code/pipeline/07_ratefit`); they are loaded here as stored. Everything
 downstream of the fits (differences, means over draws and families, bootstrap intervals, the model for the genomes
 drawn, the jackknife over phyla) is computed in the cells below.
 """)
@@ -401,13 +401,13 @@ print('free tree length ratio, raw and per RED, agree with windows.json to 1e-9'
 md(r"""
 **Two samples of mesophiles (grey points).** As a control, two samples of mesophiles were drawn from the same phyla
 and fitted by every estimator (the pooled design of Fig. 3 and SI section S3, runs `axisR_s7201_mm` and
-`axisR_s8201_mm` of `results/ratefit/out2_deigo`). `si_tables.py` uses for them the bootstrap of Fig. 3 (2000
+`axisR_s8201_mm` of `results/ratefit/out2_pooled`). `si_tables.py` uses for them the bootstrap of Fig. 3 (2000
 samples, seed 1 for every quantity), which is the helper `mean_ci` of the setup.
 """)
 
 code(r"""
 s4_ctl_raw = pd.concat([pd.read_csv(f, sep='\t') for s in ('7201_mm', '8201_mm')
-                        for f in sorted(glob.glob('results/ratefit/out2_deigo/axisR_s%s/part_*.tsv' % s)) if os.path.getsize(f) > 0], ignore_index=True)
+                        for f in sorted(glob.glob('results/ratefit/out2_pooled/axisR_s%s/part_*.tsv' % s)) if os.path.getsize(f) > 0], ignore_index=True)
 s4_ctl_raw = s4_ctl_raw[s4_ctl_raw.cog.notna()]
 d = s4_ctl_raw
 s4_ctl_fd = pd.DataFrame({'cog': d.cog, 'counts': d.counts_t - d.counts_m, 'red': d.red_D_t - d.red_D_m, 'free': d.iqfree_D_t - d.iqfree_D_m,

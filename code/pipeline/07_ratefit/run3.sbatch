@@ -1,6 +1,5 @@
 #!/bin/bash
 #SBATCH -c 1 --mem=2G -o logs/%x_%A_%a.txt
-#SBATCH --exclude=deigo011901,deigo011905,deigo011912,deigo011927,deigo011910,deigo011019
 source "${THERMO_BITS_CONFIG:?source code/pipeline/config.sh before submitting}"
 # usage: sbatch -p <partition> -t <time> --array=<tasks> -J <name> run3.sbatch <axis|jack> <2|3> <out dir> <cog list> <families per task> <options ...>
 #   axis: axis.py --design RED --classes tm --lean (counts, rate per class on RED, free branch lengths); jack: jack_win.py

@@ -54,7 +54,7 @@ inside clades, while with a sharper profile the few residues that are allowed re
 
 **Script and inputs.** `code/figures/figS_rate.py` reads the fits of the simulated alignments
 (`results/ratefit/out2_sims_fits/sim_*`, written by `code/pipeline/07_ratefit/rf2.py`) and the fits of the real
-samples (`results/ratefit/out2_deigo/`, written by `axis.py`). All of these are cluster runs and are stored; the
+samples (`results/ratefit/out2_pooled/`, written by `axis.py`). All of these are pipeline runs and are stored; the
 notebook starts from their per-family tables and redoes everything after them.
 """)
 
@@ -75,7 +75,7 @@ The columns: `real_D_t`, `real_D_m` are the stationary information realized in t
 
 code(r"""
 def s3_parts(directory):
-    # the tables of one run: one file per array job of the cluster; empty files are skipped
+    # the tables of one run: one file per array job of the pipeline; empty files are skipped
     files = [f for f in sorted(glob.glob(os.path.join(directory, 'part_*.tsv'))) if os.path.getsize(f) > 0]
     return pd.concat([pd.read_csv(f, sep='\t') for f in files], ignore_index=True)
 
@@ -144,7 +144,7 @@ code(r"""
 s3_designs = [('main', 'Main design', 'axisR_s', ['7101', '8101', '9101']),
               ('dated', 'Dated-tree design', 'axis_s', ['7001', '8001', '9001']),
               ('mm', 'Mesophiles against mesophiles', 'axisR_s', ['7201_mm', '8201_mm'])]
-s3_data = pd.concat([s3_parts('results/ratefit/out2_deigo/%s%s' % (prefix, s)).assign(design=tag)
+s3_data = pd.concat([s3_parts('results/ratefit/out2_pooled/%s%s' % (prefix, s)).assign(design=tag)
                      for tag, title, prefix, draws in s3_designs for s in draws], ignore_index=True)
 print('rows (design x family x draw): %d' % len(s3_data))
 display(s3_data[['design', 'cog', 'seed', 'n', 'L', 'counts_t', 'counts_m', 'red_mu_t', 'red_mu_m', 'red_D_t', 'red_D_m', 'iqfree_D_t', 'iqfree_D_m']].head(4))
@@ -263,12 +263,12 @@ md(r"""
 is empty), so there is no stored printout of the plotted values. What is stored is in the paper: SI Table S2 gives,
 for the same twelve rows, the mean over families of the realized difference and of the three fitted differences, with
 one decimal, and the slope of the fitted on the realized difference across families for the fit with a rate per
-class. We recompute these from `s3_sim` and compare with the table as typed in the SI (values copied below). A mean
+class. We recompute these from `s3_sim` and compare with the table of the SI (values copied below). A mean
 printed with one decimal can be off by 0.05, hence the tolerance; the slopes have two decimals.
 """)
 
 code(r"""
-# SI Table S2 as typed in the paper: realized, rate per class, one rate, counts, slope
+# SI Table S2 of the paper: realized, rate per class, one rate, counts, slope
 s3_S2 = pd.DataFrame([
     ('RED', 'rate', 2.8, 4.1, 14.1, 20.5, 0.91), ('RED', 'profiles', -1.6, -3.8, -3.9, 1.0, 0.92), ('RED', 'both', 2.5, 5.5, 16.1, 23.6, 0.89),
     ('RED, relaxed clock', 'rate', 1.4, 2.4, 13.1, 21.2, 0.97), ('RED, relaxed clock', 'profiles', 1.5, 1.1, 0.6, 0.6, 0.94),
@@ -302,7 +302,7 @@ stays within a few bits.
 the counts and the free branch lengths of the same three designs, computed by the same steps (agreement within the
 two printed decimals); (ii) `results/analysis/pooled_designs.json`, written by `code/analysis/windows.py`, with the
 free branch lengths of the three designs (the same means; its intervals are from another bootstrap, with another seed
-and number of resamples, and differ in the second decimal); (iii) SI Table S4, typed in the paper with one decimal,
+and number of resamples, and differ in the second decimal); (iii) SI Table S4, given in the paper with one decimal,
 which has all rows of the panel.
 """)
 
@@ -329,7 +329,7 @@ print('(ii) means agree with results/analysis/pooled_designs.json within 0.001 b
 """)
 
 code(r"""
-# (iii) SI Table S4 as typed in the paper: mean (interval), bits per domain
+# (iii) SI Table S4 of the paper: mean (interval), bits per domain
 s3_S4 = pd.DataFrame([
     ('main', 'counts', 15.0, 13.8, 16.3), ('main', 'red', 6.7, 4.8, 8.7), ('main', 'sub', 9.0, 7.0, 10.9), ('main', 'iqred', 4.6, 2.8, 6.4), ('main', 'iqfree', 7.9, 6.3, 9.6),
     ('dated', 'counts', 14.6, 13.4, 16.0), ('dated', 'chr', 10.8, 9.2, 12.4), ('dated', 'red', 10.1, 8.5, 11.8), ('dated', 'sub', 11.1, 9.3, 12.9),
@@ -345,8 +345,8 @@ assert np.allclose(s3_c3['mean'].values, s3_c3.mean_S4.values, atol=0.0501)
 """)
 
 md(r"""
-The means agree with SI Table S4 within its one decimal. The ends of the intervals of the table were typed from
-bootstraps of other scripts (other seeds), so that they can differ from ours by slightly more than the rounding (by
+The means agree with SI Table S4 within its one decimal. The ends of the intervals of the table are from
+bootstraps with other seeds, so that they can differ from ours by slightly more than the rounding (by
 up to 0.09 bits); the cell prints the largest difference and asserts only the means.
 
 **Data frames in memory:** `s3_sim` (one row per simulation setting, family and scenario, with the truth and the three

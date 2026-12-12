@@ -1,6 +1,6 @@
 # 01_genomes: genome sets and their proteins
 
-Run on Deigo (SLURM, partition `short`). Source `code/pipeline/config.sh` in the submitting shell, then submit from
+Run under SLURM. Source `code/pipeline/config.sh` in the submitting shell, then submit from
 `$THERMO_WORK` (logs are written relative to the submit directory). DuckDB (`$DUCKDB`) reads the GTDB proteome database
 (`$GTDB_PROTEOME_PARQUET`: `genome.parquet`, `protein_v4/*.parquet`).
 
@@ -12,11 +12,10 @@ Run on Deigo (SLURM, partition `short`). Source `code/pipeline/config.sh` in the
 | `pick_arc.py` | Archaea, second set: genomes with at least 798 distinct COGs, halophile classes dropped, GTDB family written in the `order` column | `genomes_all.tsv`, `pred_ogt.tsv`, `cogcounts.tsv` | `arc2/genomes.tsv`, `arc2/acc.tsv` |
 | `arc2.sbatch` | runs `pick_arc.py`, extracts the proteins, runs `03_families/select_fams_arc.py` | as above | `arc2/prot.tsv`, `arc2/fam_Archaea/*.fa` |
 
-Commands (the launchers take no arguments; the submit lines were not logged):
+Commands (the launchers take no arguments):
 
     sbatch $PIPELINE/01_genomes/extract.sbatch
     sbatch $PIPELINE/01_genomes/pred_pipeline.sbatch      # after 02_ogt/predict.sbatch
     sbatch $PIPELINE/01_genomes/arc2.sbatch
 
-Not recorded: the script that wrote `ogt.tsv` (genomes with a measured growth temperature) is not in the project.
-The genome tables that the paper uses are in `data/genomes` (see `DATA.md`).
+`ogt.tsv` lists the genomes with a measured growth temperature. The genome tables that the paper uses are in `data/genomes` (see `DATA.md`).

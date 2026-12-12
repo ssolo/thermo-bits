@@ -5,7 +5,7 @@ import os
 ROOT = os.path.abspath(os.environ.get('THERMO_BITS_ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 CODE = os.path.join(ROOT, 'code')
 DATA = os.path.join(ROOT, 'data')                      # small redistributable inputs
-RESULTS = os.path.join(ROOT, 'results')                # cluster outputs and the products of code/analysis
+RESULTS = os.path.join(ROOT, 'results')                # outputs of code/pipeline and the products of code/analysis
 FIGURES = os.path.join(ROOT, 'figures')                # written by code/figures
 TABLES = os.path.join(ROOT, 'tables')                  # LaTeX tables written by code/analysis
 # data/
@@ -20,9 +20,9 @@ TESTALN = os.path.join(DATA, 'testaln')                # one alignment of the pr
 # results/
 ANALYSIS = os.path.join(RESULTS, 'analysis')           # JSON / NPZ / txt products of code/analysis
 RATEFIT = os.path.join(RESULTS, 'ratefit')
-OUT2_DEIGO = os.path.join(RATEFIT, 'out2_deigo')       # pooled designs and controls (IQ-TREE 2.3.6, Deigo)
-OUT2_MAC = os.path.join(RATEFIT, 'out2_mac')           # two draws of the windows fitted on a Mac (IQ-TREE 3.0.1)
-OUT2_MAC_DRAWS = os.path.join(OUT2_MAC, 'draws')       # genomes of those two draws: NOT shipped (only WINDOWS_SRC=mac2 reads it; see docs/PORT_REPORT.md)
+OUT2_POOLED = os.path.join(RATEFIT, 'out2_pooled')       # pooled designs and controls (IQ-TREE 2.3.6)
+OUT2_RUNB = os.path.join(RATEFIT, 'out2_runB')           # two draws of the windows fitted a second time (IQ-TREE 3.0.1), compared by win4.py
+OUT2_RUNB_DRAWS = os.path.join(OUT2_RUNB, 'draws')       # genomes of those two draws (read only with WINDOWS_SRC=draws2)
 OUT2_SIMS_FITS = os.path.join(RATEFIT, 'out2_sims_fits')   # rf2.py fits and simulations
 OUT3_CAT = os.path.join(RATEFIT, 'out3', 'cat')        # collected fits of the windows and checks (collect3.sh)
 OUT3_DRAWS = os.path.join(RATEFIT, 'out3', 'draws')    # genomes of every draw (replay4.py)

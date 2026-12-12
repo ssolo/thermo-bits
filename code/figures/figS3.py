@@ -1,5 +1,5 @@
-"""Fig. 5: temperature crossed with genome properties, and the share of the variation between samples that each variable
-accounts for (second regression, ../dnds/summary_regression4.txt). usage: fig5.py <thermophily dir> <out stem>"""
+"""SI Fig. S10 (formerly Fig. 5): temperature crossed with genome properties, and the share of the variation between samples that each variable
+accounts for (second regression, ../dnds/summary_regression4.txt). usage: figS3.py <counts dir> <out stem>"""
 import sys
 from figstyle import *
 R, stem = sys.argv[1:3]

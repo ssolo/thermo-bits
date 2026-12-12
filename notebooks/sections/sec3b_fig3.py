@@ -41,7 +41,7 @@ $$\mathcal{D}_c=L\sum_k w_{ck}\,D_{\mathrm{KL}}(P_k\,\|\,\varphi_c),$$
 
 in bits, with $\varphi_c$ the composition of the class sample of the family. A slower rate shortens the branches and
 leaves $\psi$ unchanged, while a profile that allows few residues makes them recur on separate branches of the tree.
-The fits are IQ-TREE runs (LG+BANK+G4) on the cluster; they are stored, and the notebook starts from their output.
+The fits are IQ-TREE runs (LG+BANK+G4); they are stored, and the notebook starts from their output.
 
 **Why the rate of lineages matters.** Slowly evolving lineages could carry more site-wise information whatever their
 growth temperature, and a fit without a clock could attribute part of a difference in rate to the profiles. The rows
@@ -51,8 +51,8 @@ lower and upper quarter of this rate, and in the rows "same rate" both classes a
 $-0.1$ to 0.15; fast, at least 0.15).
 
 **Script and inputs.** `code/figures/fig3_pnas.py` (with `ratefit_pool.py` for the bootstrap) reads
-`results/ratefit/out2_deigo/`: one directory per design and draw of genomes, with tables written by
-`code/pipeline/07_ratefit/axis.py` with IQ-TREE 2.3.6 on the cluster. We do here what the script does, step by step.
+`results/ratefit/out2_pooled/`: one directory per design and draw of genomes, with tables written by
+`code/pipeline/07_ratefit/axis.py` with IQ-TREE 2.3.6. We do here what the script does, step by step.
 The first cell lists the seven rows of the figure and the run directories behind each.
 """)
 
@@ -75,7 +75,7 @@ display(f3_design.style.hide(axis='index'))
 
 md(r"""
 **Step 1. Load the fits: one row per comparison, family and draw.** Every run directory holds files `part_*.tsv`,
-written by the array jobs of the cluster. In each row of these tables the suffix `_t` is the first class of the
+written by the array jobs of the pipeline. In each row of these tables the suffix `_t` is the first class of the
 comparison and `_m` the second (thermophiles and mesophiles in the upper rows of the figure; in the controls sample 1
 and sample 2, slow and fast, large and small). The columns we need are `counts_t`, `counts_m` (Eq. 5, bits per
 domain), `iqfree_D_t`, `iqfree_D_m` (Eq. 6 from the IQ-TREE fit with free branch lengths) and `iqfree_len_t`,
@@ -87,7 +87,7 @@ lengths of the GTDB marker proteins.
 code(r"""
 def f3_load(prefix, draws):
     # all part files of the draws of one comparison (empty files are jobs without a family)
-    files = [f for s in draws for f in sorted(glob.glob('results/ratefit/out2_deigo/%s%s/part_*.tsv' % (prefix, s))) if os.path.getsize(f) > 0]
+    files = [f for s in draws for f in sorted(glob.glob('results/ratefit/out2_pooled/%s%s/part_*.tsv' % (prefix, s))) if os.path.getsize(f) > 0]
     return pd.concat([pd.read_csv(f, sep='\t') for f in files], ignore_index=True)
 
 f3_raw = pd.concat([f3_load(r.prefix, r.draws).assign(row=r.row) for r in f3_design.itertuples()], ignore_index=True)
@@ -182,7 +182,7 @@ md(r"""
 **Step 6. Check against the stored printout.** `results/analysis/fig3_pnas.txt` is what the script printed when the
 figure of the paper was made: mean, interval and number of families of every point. The numbers are printed with two
 decimals, so we ask for agreement within 0.005 bits. The number of families that the script prints is the number of
-families of the comparison; for the control of two samples, two of the 674 families have no fit with free branch
+families with a value; for the control of two samples, two of the 674 families have no fit with free branch
 lengths in any draw (column `families_with_fit` above), which is why the caption of the figure says "674 families,
 672 with free branch lengths".
 """)
@@ -194,10 +194,10 @@ f3_stored = pd.DataFrame([(m.group(1), m.group(2), float(m.group(3)), float(m.gr
 f3_stored['estimator'] = f3_stored.key.map({'counts': 'counts', 'iqfree': 'free branch lengths'})
 f3_cmp = f3_tidy.merge(f3_stored, on=['row', 'estimator'])
 assert len(f3_cmp) == len(f3_tidy) == len(f3_stored) == 14
-display(f3_cmp[['row', 'estimator', 'mean', 'mean_stored', 'lo', 'lo_stored', 'hi', 'hi_stored', 'families', 'families_stored']]
+display(f3_cmp[['row', 'estimator', 'mean', 'mean_stored', 'lo', 'lo_stored', 'hi', 'hi_stored', 'families_with_fit', 'families_stored']]
         .style.hide(axis='index').format(precision=2))
 assert np.allclose(f3_cmp[['mean', 'lo', 'hi']].values, f3_cmp[['mean_stored', 'lo_stored', 'hi_stored']].values, atol=0.00501)
-assert (f3_cmp.families == f3_cmp.families_stored).all()
+assert (f3_cmp.families_with_fit == f3_cmp.families_stored).all()
 print('all 14 points agree with results/analysis/fig3_pnas.txt within 0.005 bits; numbers of families identical')
 """)
 

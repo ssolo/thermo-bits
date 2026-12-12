@@ -1,4 +1,4 @@
-source deigo8, draws 71001 72001 73001 74001 75001 76001 77001 78001
+source draws8, draws 71001 72001 73001 74001 75001 76001 77001 78001
 replay check (window, family-draws fitted, missing in replay, share with n_t equal, share with n_m equal):
    ('50_55', 6586, 0, 1.0, 1.0)
    ('55_60', 6226, 0, 1.0, 1.0)

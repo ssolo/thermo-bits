@@ -1,9 +1,9 @@
 #!/bin/bash
 source "${THERMO_BITS_CONFIG:?source code/pipeline/config.sh before submitting}"
-# robustness runs of ratefit v2 on Deigo (short and compute in parallel); banks first, dependent runs after them
+# robustness runs of ratefit v2 (two partitions in parallel); banks first, dependent runs after them
 set -u
 cd $THERMO_WORK/ratefit
-X="--exclude=deigo011901,deigo011905,deigo011912,deigo011927,deigo011910"
+X=""
 shuf --random-source=<(yes) cogs_all.txt | head -150 > cogs_sim3.txt
 b32=$(sbatch --parsable -p short -t 2:00:00 -c 4 --mem=32G -J rf_bank32 -o logs/bank32_%j.txt $X --wrap "module load python/3.11.4; python3 $PIPELINE/07_ratefit/bank.py ../pred/fam_Bacteria/aln 32 bank32.npy")
 b128=$(sbatch --parsable -p short -t 2:00:00 -c 4 --mem=48G -J rf_bank128 -o logs/bank128_%j.txt $X --wrap "module load python/3.11.4; python3 $PIPELINE/07_ratefit/bank.py ../pred/fam_Bacteria/aln 128 bank128.npy")

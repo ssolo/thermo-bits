@@ -1,6 +1,5 @@
 #!/bin/bash
 #SBATCH -t 4:00:00 -c 2 --mem=6G -o logs/%x_%A_%a.txt
-#SBATCH --exclude=deigo011901,deigo011905,deigo011912,deigo011927,deigo011910
 source "${THERMO_BITS_CONFIG:?source code/pipeline/config.sh before submitting}"
 # usage: sbatch -p <partition> --array=0-N -J name hbsim.sbatch <eps> <seed> <cog list> <families per task>; resume-safe
 set -uo pipefail

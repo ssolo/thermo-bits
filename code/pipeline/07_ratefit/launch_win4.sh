@@ -1,16 +1,16 @@
 #!/bin/bash
 source "${THERMO_BITS_CONFIG:?source code/pipeline/config.sh before submitting}"
-# The four analyses of 3 Dec 2026 on the windows of growth temperature (Deigo). Submits arrays of run3.sbatch only:
+# The four analyses of 3 Dec 2026 on the windows of growth temperature. Submits arrays of run3.sbatch only:
 # nothing is deleted and nothing is cancelled. A run directory that is already in out3/launch_ids.txt is skipped,
 # so a set that was submitted in part (limit on submitted jobs) can be submitted again without duplicates.
 # usage: bash launch_win4.sh <set> [partition, default compute]      sets:
 #   n14       five windows, four orders per phylum, at most 14 genomes per class, IQ-TREE 3.0.1, draws 71001 to 74001
 #   hot       >= 70 C, {2, 4} orders per phylum x IQ-TREE {2.3.6, 3.0.1}, draws 71001 to 78001 (the same seed gives the
-#             same sample to both versions; four orders, 3.0.1, 71001 and 72001 repeat the run on the Mac)
-#   v2        the four cooler windows as on the Mac (four orders, at most 32, draws 71001 and 72001) with IQ-TREE 2.3.6
-#   w32       the four cooler windows as on the Mac (four orders, at most 32 genomes per class) with IQ-TREE 3.0.1, draws
-#             71001 to 78001 (71001 and 72001 repeat the run on the Mac; with hot, four orders, 3.0.1: eight draws of all five)
-#   jack      jackknife over phyla, five windows as on the Mac (four orders, at most 32, draws 71001 and 72001), 3.0.1
+#             same sample to both versions; four orders, 3.0.1, 71001 and 72001 repeat run B)
+#   v2        the four cooler windows as in run B (four orders, at most 32, draws 71001 and 72001) with IQ-TREE 2.3.6
+#   w32       the four cooler windows as in run B (four orders, at most 32 genomes per class) with IQ-TREE 3.0.1, draws
+#             71001 to 78001 (71001 and 72001 repeat run B; with hot, four orders, 3.0.1: eight draws of all five)
+#   jack      jackknife over phyla, five windows as in run B (four orders, at most 32, draws 71001 and 72001), 3.0.1
 #   meso      mesophiles of 33 to 38 C against mesophiles of 20 to 27 C, four orders, 3.0.1, draws 71001 to 78001
 #   mesofree  the same from genomes annotated as free-living (host_any = 0 in rate_cov.tsv)
 #   mesobal   as meso, with the same numbers of orders per phylum and of genomes per order in the two classes (--balance)

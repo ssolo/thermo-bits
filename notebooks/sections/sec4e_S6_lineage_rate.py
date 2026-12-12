@@ -28,14 +28,14 @@ over the draws of the family, the mean over families, and the exponential of tha
 
 **What it shows.** For each window of growth temperature of the thermophiles (eight draws of genomes, up to four
 orders per phylum): the number of families, the ratio of the RED spanned by the two sample trees, and the three
-estimates above with 95% bootstrap intervals over families. The first rows of the table in the SI (main and
-dated-tree design) are typed by hand; the rows of the windows are generated.
+estimates above with 95% bootstrap intervals over families. The first rows of the table in the SI are the main and
+the dated-tree design, followed by the rows of the windows.
 
 **How to read it.** Thermophiles are slower by every measure in every window. Markers and free are ratios of tree
 lengths, to be divided by the column RED for a rate per RED; the rate per class is already a rate per RED.
 
 **Script and inputs.** `code/analysis/tab_rates.py` reads the fits of the windows through `code/analysis/win_src.py`
-(`results/ratefit/out3/cat/`: one table per window and draw, written on the cluster by
+(`results/ratefit/out3/cat/`: one table per window and draw, written by
 `code/pipeline/07_ratefit/axis.py`; stored) and writes `tables/tab_rates_windows.tex` and
 `results/analysis/tab_rates.json`.
 """)
@@ -48,7 +48,7 @@ md(r"""
 **Step 1. Load the fits of the windows: one row per window, family and draw.** The tables have the columns of
 `axis.py` (see SI Fig. S3 above): here we need the lengths of the two sample trees in RED (`tred_t`, `tred_m`), in
 marker branch lengths (`tsub_t`, `tsub_m`) and with free branch lengths (`iqfree_len_t`, `iqfree_len_m`), and the
-rates of the model on RED (`red_mu_t`, `red_mu_m`). The concatenated files of the cluster contain repeated header
+rates of the model on RED (`red_mu_t`, `red_mu_m`). The concatenated files of the pipeline contain repeated header
 lines and, for jobs that were run again, repeated rows; as in `win_src.py` we drop the former and keep the last of
 the latter.
 """)
@@ -188,7 +188,7 @@ display(s6_table.style.hide(axis='index'))
 
 md(r"""
 The first three rows of SI Table S14 (main design, 614 families: RED 1.00, markers 0.82, rate per class 0.77, free
-0.91; dated-tree design, 609 families: 1.03, 0.84, 0.82, 0.94) are typed by hand in the SI; the free tree lengths of
+0.91; dated-tree design, 609 families: 1.03, 0.84, 0.82, 0.94) are those of the pooled designs; the free tree lengths of
 these designs are in `results/analysis/pooled_designs.json`.
 
 #### What the stability model gives for the rate (SI Eq. S7)
@@ -290,7 +290,7 @@ $\log_2 d_N/d_S$ on GC content, genome size and the divergence of the pair, with
 stability model $d_N/d_S$ is expected to differ little: for a steepening of selection by 4% the SI gives a rate of
 substitution lower by 2.5%, i.e. 0.04 in $\log_2 d_N/d_S$, well below what these estimates resolve.
 
-**Script and inputs.** `code/figures/figS4.py` reads no file: its numbers are typed from three printouts of cluster
+**Script and inputs.** `code/figures/figS4.py` reads no file: its numbers are taken from three printouts of the
 runs of `code/pipeline/09_dnds` (codeml on 132,130 pairs of genomes cannot be rerun here). The notebook goes one step
 further upstream than the script and reads the numbers from the printouts themselves:
 `results/dnds/summary_robust.txt` (a), `summary_clean.txt` (b) and `summary_all_gtdb.txt` (c).
@@ -425,7 +425,7 @@ md(r"""
 **Data frames in memory:** `s7f_a` (one row per number of different residues: share of columns in the two classes),
 `s7f_b` (one row per set of genes and regression: coefficient of thermophiles with interval, number of pairs and of
 orders that contain both kinds of pairs), `s7f_c` (one row per design of panel c). The numbers behind them are
-products of the cluster, so that the questions one can ask here are about the printouts: for instance, which share of
+products of the pipeline, so that the questions one can ask here are about the printouts: for instance, which share of
 columns has at most three different residues (the SI quotes 0.513 against 0.456)?
 """)
 

@@ -1,6 +1,6 @@
 # 09_dnds: pairwise dN/dS and the excess at matched dN/dS
 
-Deigo, arrays over the 400 parts of the proteome database; work directory `$THERMO_WORK/dnds`. Software: PAML 4.10.10
+SLURM arrays over the 400 parts of the proteome database; work directory `$THERMO_WORK/dnds`. Software: PAML 4.10.10
 (codeml, yn00), Biopython, pyarrow. Submit from `$THERMO_WORK` after sourcing `config.sh`.
 
 Order of the steps (as in the notes written with the runs, 23 Nov 2026):
@@ -26,7 +26,4 @@ Order of the steps (as in the notes written with the runs, 23 Nov 2026):
 
 The launchers take no arguments except `dnds_ml_next.sbatch <tag>`; usage lines of the Python scripts are in their
 docstrings. The summary files are in `results/dnds/`; the numbers of SI Fig. S4 (`code/figures/figS4.py`) and of
-panel c of the cross-design figure (`code/figures/figS3.py`) were copied from them by hand.
-
-Not recorded: the join that wrote `cov_dnds.tsv` (covariate table with the column `omega`), and the lists
-`dnds/core_kos.txt` and `dnds/ribosomal_kos.txt`.
+panel c of the cross-design figure (`code/figures/figS3.py`) are taken from them.

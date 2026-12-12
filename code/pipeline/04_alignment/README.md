@@ -13,4 +13,4 @@ Commands as run (from `$THERMO_WORK`, after sourcing `config.sh`):
     sbatch $PIPELINE/04_alignment/align.sbatch arc2/fam_Archaea
 
 The argument is the only thing that differs between the runs; the launcher takes it as `$1`. The five invocations above
-are inferred from the alignment directories that the later steps read; the submit lines themselves were not logged.
+give the alignment directories that the later steps read.

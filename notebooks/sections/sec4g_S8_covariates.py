@@ -24,7 +24,7 @@ $n=8$ sequences per class, each from a different order, the same phyla in both s
 reference class B as control. These are counts and not the fit with free branch lengths: they include differences
 in the rate of evolution between the classes (property 4 of the estimator in SI section S2).
 
-**What the cluster wrote.** The counting was done on the cluster by `code/pipeline/05_counts/analyze_x.py` and
+**What the pipeline wrote.** The counting was done by `code/pipeline/05_counts/analyze_x.py` and
 `analyze_x2.py`, on classes defined from the table of properties of the genomes (`code/pipeline/06_covariates`; the
 properties are columns of `data/genomes/master_genomes.tsv.gz`). The repository holds one table per comparison in
 `results/counts/covariates`, `results/counts/lifestyle` and `results/counts/cross`, with **one row per family**: the
@@ -391,8 +391,8 @@ s10f_b = s10f_summary('b', s10f_rows_b); display(s10f_b.round(2))
 
 md(r"""
 **Step 3 (panel c). Shares of variance: a stored product.** The regression needs the information of every family
-in each of 2000 random samples of genomes (1.65 million rows), which were computed on the cluster
-(`code/pipeline/09_dnds/analyze_reg2.py`) and are not in the repository. The fit (`reg_fit2.py` there) wrote
+in each of 2000 random samples of genomes (1.65 million rows), which were computed by
+`code/pipeline/09_dnds/analyze_reg2.py`. The fit (`reg_fit2.py` there) wrote
 `results/dnds/summary_regression4.txt`. We read the table of the blocks from it.
 """)
 
@@ -491,24 +491,22 @@ print('all genomes: thermophile samples %.2f Mb, mesophile samples %.2f Mb on av
 """)
 
 md(r"""
-*How much of the lower column entropy of thermophiles is composition?* The tables of `analyze_x2.py` hold the
-permutation control of Methods, "Counts": the residues of every sampled sequence are permuted among its own aligned
-positions, which keeps the composition of each sequence and destroys the columns. What is left of the difference in
-column entropy is due to composition. SI section S2 ("Composition") quotes for predicted temperatures and the same
-phyla at $n=8$: thermophile columns have 11.1 bits less entropy (10.1 to 12.2, 729 families), and after the
-permutation 0.6 bits (0.5 to 0.8). We did not find a table with 729 families in `results/counts`. The nearest one is the first row of panel a,
-`cross/res_tm_all.tsv` (732 families, thermophiles against mesophiles on all genomes). It reproduces the entropy
-difference but gives a somewhat larger value after the permutation, so we print its numbers next to those of the SI
-and do not assert equality.
+*How much of the lower column entropy of thermophiles is composition?* The permutation control of Methods,
+"Counts": the residues of every sampled sequence are permuted among its own aligned positions, which keeps the
+composition of each sequence and destroys the columns. What is left of the difference in column entropy is due to
+composition. The tables are in `results/counts/permutation` (written by `code/pipeline/05_counts/analyze_shuf.py`,
+predicted temperatures, $n=8$ and $n=16$ genomes per class; columns `Hs_*` hold the entropies after the
+permutation). SI section S2 ("Composition") quotes for $n=8$ 11.1 bits less entropy in thermophile columns (10.1 to
+12.2, 729 families) and 0.6 bits (0.5 to 0.8) after the permutation, and for $n=16$ 14.3 bits (543 families) and 1.4
+bits (1.2 to 1.7).
 """)
 
 code(r"""
-t = s10f_fam[(s10f_fam.panel == 'a') & (s10f_fam.row == 'all genomes')].copy()
-t['entropy_diff'] = (t.H_meso - t.H_hot) * t.L                    # bits per domain less column entropy in thermophiles
-t['entropy_diff_permuted'] = (t.Hs_meso - t.Hs_hot) * t.L         # the same after the permutation
 rng = np.random.default_rng(1)
-for label, col, si in (('columns as they are', 'entropy_diff', '11.1 (10.1 to 12.2)'), ('residues permuted', 'entropy_diff_permuted', '0.6 (0.5 to 0.8)')):
-    m, lo, hi = s10f_median_ci(t[col].values, rng)
-    print('%-20s median entropy difference %.2f bits (%.2f to %.2f), %d families   | SI text, 729 families: %s' % (label, m, lo, hi, len(t), si))
-print('share of the entropy difference that survives the permutation: %.0f%%' % (100 * t.entropy_diff_permuted.median() / t.entropy_diff.median()))
+for n in (8, 16):
+    t = pd.read_csv('results/counts/permutation/res_cog_n%d.tsv' % n, sep='\t')
+    for label, a, b in (('columns as they are', 'H_meso', 'H_hot'), ('residues permuted', 'Hs_meso', 'Hs_hot')):
+        m, lo, hi = s10f_median_ci(((t[a] - t[b]) * t.L).values, rng)   # bits per domain less column entropy in thermophiles
+        print('n = %2d  %-20s median entropy difference %5.2f bits (%.2f to %.2f), %d families' % (n, label, m, lo, hi, len(t)))
+        if n == 8: assert abs(m - (11.1 if a == 'H_meso' else 0.6)) < 0.06 and len(t) == 729
 """)

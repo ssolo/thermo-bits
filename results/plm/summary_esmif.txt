@@ -1,5 +1,5 @@
 ==== 1. measured stability changes (Tsuboyama 2023)
-/saion_work/SzollosiU/gergely-szollosi/thermo_plm/sets/tsu: ProSST 360, ESM-IF1 360, both 360
+sets/tsu: ProSST 360, ESM-IF1 360, both 360
 domains 298, substitutions 271231
   prosst   score mean -5.77 sd 3.49 | pooled Pearson 0.616 Spearman 0.560 | per domain median Pearson 0.667 Spearman 0.620 (298 domains) | score = 2.145 x ddG -4.20; sd ratio 3.48 score units per kcal/mol
   if_full  score mean -5.59 sd 4.92 | pooled Pearson 0.592 Spearman 0.553 | per domain median Pearson 0.635 Spearman 0.612 (298 domains) | score = 2.912 x ddG -3.46; sd ratio 4.92 score units per kcal/mol
@@ -11,7 +11,7 @@ domains 298, substitutions 271231
   mean of standardised scores prosst + if_site: pooled Pearson 0.647 Spearman 0.593
   partial correlation with ddG: prosst given if_full 0.330, if_full given prosst 0.260
 ==== 2. thermophiles against mesophiles
-/saion_work/SzollosiU/gergely-szollosi/thermo_plm/sets/plm: ProSST 12096, ESM-IF1 12096, both 12096
+sets/plm: ProSST 12096, ESM-IF1 12096, both 12096
 proteins 12096, families with at least 4 + 4: 756
 quantity         hot      meso   difference per family, median [95% interval], share positive
 L            176.062   178.500   -0.312 [-1.000, +0.000]  46%

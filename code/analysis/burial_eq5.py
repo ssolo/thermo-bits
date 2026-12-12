@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Where a uniform steepening of site-wise selection would put the excess (Eq. 5, per column) against where it is.
+"""Where a uniform steepening of site-wise selection would put the excess (the site relation, SI Eq. S9, per column) against where it is.
 Per column, from rf2 --savecols with the variance (fit_LG_RED_tm_colsv_s*/part_*.tsv.cols.tsv; rate per class on RED):
 the measured stationary excess Dpost_t - Dpost_m (bits) and Vpost_m = sum_k p_m(k|i) Var_{P_k}[ln(P_k/phi_m)] (nats^2),
-so that Eq. 5 predicts eps * Vpost_m / ln 2 bits for the column. Averaged over draws per family and column, joined with
+so that SI Eq. S9 predicts eps * Vpost_m / ln 2 bits for the column. Averaged over draws per family and column, joined with
 the contact numbers (structure/burial.tsv.gz), by quintile of contact number: the measured excess, the prediction per
 unit eps, the prediction with the matched steepening (eps 0.010), and the prediction scaled to the measured total (the
 shape of a uniform steepening); bootstrap over families. usage: burial_eq5.py '<cols glob>' <burial.tsv.gz>     ASCII only."""
@@ -22,8 +22,8 @@ for _ in range(500):
 bs = np.array(bs); lo, hi = np.percentile(bs, 2.5, 0), np.percentile(bs, 97.5, 0)
 cn = d.groupby('q').cn.mean().values
 print('columns %d, families %d (files %d)' % (len(d), d.cog.nunique(), len(fs)))
-print('eps that puts the measured total into Eq. 5 with these profiles: %.4f (%.4f to %.4f)' % (k0, *np.percentile(ks, [2.5, 97.5])))
-print('fifth  contact  measured excess          Eq.5 per unit eps   uniform steepening, same total   eps 0.010   D_m per column')
+print('eps that puts the measured total into SI Eq. S9 with these profiles: %.4f (%.4f to %.4f)' % (k0, *np.percentile(ks, [2.5, 97.5])))
+print('fifth  contact  measured excess          Eq.S9 per unit eps  uniform steepening, same total   eps 0.010   D_m per column')
 for q in range(5):
     print('  %d    %5.1f    %+.4f (%+.4f to %+.4f)   %.3f                %+.4f (%+.4f to %+.4f)          %+.4f     %.3f' % (
         q + 1, cn[q], pt[q, 0], lo[q, 0], hi[q, 0], pt[q, 1], pt[q, 2], lo[q, 2], hi[q, 2], 0.010 * pt[q, 1], pt[q, 3]))

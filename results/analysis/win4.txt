@@ -1,8 +1,8 @@
-windows of the paper (n <= 32, source deigo8, draws 71001, 72001, 73001, 74001, 75001, 76001, 77001, 78001): 50_55 3.70 (829 fam, 6586 family draws); 55_60 5.44 (783 fam, 6226 family draws); 60_65 8.68 (668 fam, 5247 family draws); 65_70 11.27 (400 fam, 3160 family draws); 70_200 12.84 (157 fam, 1256 family draws)
-the two draws fitted on the Mac (n <= 32): 50_55 3.26 (827 fam); 55_60 5.95 (780 fam); 60_65 8.40 (657 fam); 65_70 10.64 (398 fam); 70_200 15.71 (157 fam)
+windows of the paper (n <= 32, source draws8, draws 71001, 72001, 73001, 74001, 75001, 76001, 77001, 78001): 50_55 3.70 (829 fam, 6586 family draws); 55_60 5.44 (783 fam, 6226 family draws); 60_65 8.68 (668 fam, 5247 family draws); 65_70 11.27 (400 fam, 3160 family draws); 70_200 12.84 (157 fam, 1256 family draws)
+the two draws of run B (n <= 32): 50_55 3.26 (827 fam); 55_60 5.95 (780 fam); 60_65 8.40 (657 fam); 65_70 10.64 (398 fam); 70_200 15.71 (157 fam)
 replays of the draws of these windows: the same genomes in 6586/6226/5247/3160/1256 of 6586/6226/5247/3160/1256 family draws; T_t 52.29 57.16 61.86 67.07 72.90 (windows.json 52.29 57.16 61.86 67.07 72.90); model 4.27 5.81 7.60 9.94 12.59 (windows.json 4.27 5.81 7.60 9.94 12.59)
 
-== i) windows with at most 14 genomes per class (four orders per phylum, IQ-TREE 3.0.1 on Deigo, draws 71001, 72001, 73001, 74001)
+== i) windows with at most 14 genomes per class (four orders per phylum, IQ-TREE 3.0.1, draws 71001, 72001, 73001, 74001)
 window  fam draws  n/class phyla(t) L   T_t   T_m  | excess mean (95%)       se  median | by draw                 | model | n<=32 all fam | common: n<=14, n<=32, difference (95%) | same draws, paired
 50_55    828 3.98   13.8   9.1  133.6 52.28 33.59 |  4.93 ( 3.83 to  6.01) 0.57  4.07 |  6.12  3.67  5.06  4.92 |  4.27 |  3.70 ( 2.80 to  4.57) | 828:  4.93  3.70  1.23 ( 0.34 to  2.14) | 3289 pairs  1.48 ( 0.55 to  2.43)
 55_60    783 3.98   13.8   8.4  136.0 57.16 33.77 |  5.78 ( 4.59 to  6.97) 0.62  4.80 |  4.99  6.98  6.46  4.70 |  5.81 |  5.44 ( 4.40 to  6.53) | 783:  5.78  5.44  0.34 (-0.60 to  1.27) | 3113 pairs -0.04 (-0.98 to  0.90)
@@ -11,19 +11,19 @@ window  fam draws  n/class phyla(t) L   T_t   T_m  | excess mean (95%)       se 
 70_200   157 4.00   12.8   5.6  151.2 72.89 35.10 | 13.10 ( 9.64 to 16.55) 1.78 11.68 | 15.24 14.89 11.89 10.41 | 12.58 | 12.84 ( 9.54 to 16.14) | 157: 13.10 12.84  0.26 (-1.65 to  2.00) |  628 pairs -0.33 (-1.72 to  1.12)
    replay check 50_55: 3292 family draws, 0 not in the replay, 3292 with the same genomes (n and RED spanned by both classes), 0 without replay
    50_55, family draws with the same genomes in the runs with n <= 32: 201 family draws; excess n <= 14 - n <= 32 mean +0.000, sd 0.00, max |.| 0.00 bits, 0 above 0.5 bits; of 402 class fits 0 differ by more than 0.5 bits (log-likelihood higher for n <= 14 in 0, for n <= 32 in 0; mean |difference| nan)
-   50_55, the same genomes fitted on the Mac (draws 71001 and 72001): 102 family draws; excess Deigo - the Mac mean -0.028, sd 0.57, max |.| 4.56 bits, 13 above 0.5 bits; of 204 class fits 11 differ by more than 0.5 bits (log-likelihood higher for Deigo in 4, for the Mac in 6; mean |difference| 0.06)
+   50_55, the same genomes fitted in run B (draws 71001 and 72001): 102 family draws; excess run A - run B mean -0.028, sd 0.57, max |.| 4.56 bits, 13 above 0.5 bits; of 204 class fits 11 differ by more than 0.5 bits (log-likelihood higher for run A in 4, for run B in 6; mean |difference| 0.06)
    replay check 55_60: 3115 family draws, 0 not in the replay, 3115 with the same genomes (n and RED spanned by both classes), 0 without replay
    55_60, family draws with the same genomes in the runs with n <= 32: 366 family draws; excess n <= 14 - n <= 32 mean +0.000, sd 0.00, max |.| 0.00 bits, 0 above 0.5 bits; of 732 class fits 0 differ by more than 0.5 bits (log-likelihood higher for n <= 14 in 0, for n <= 32 in 0; mean |difference| nan)
-   55_60, the same genomes fitted on the Mac (draws 71001 and 72001): 180 family draws; excess Deigo - the Mac mean +0.038, sd 0.43, max |.| 2.53 bits, 22 above 0.5 bits; of 360 class fits 25 differ by more than 0.5 bits (log-likelihood higher for Deigo in 12, for the Mac in 12; mean |difference| 0.09)
+   55_60, the same genomes fitted in run B (draws 71001 and 72001): 180 family draws; excess run A - run B mean +0.038, sd 0.43, max |.| 2.53 bits, 22 above 0.5 bits; of 360 class fits 25 differ by more than 0.5 bits (log-likelihood higher for run A in 12, for run B in 12; mean |difference| 0.09)
    replay check 60_65: 2624 family draws, 0 not in the replay, 2624 with the same genomes (n and RED spanned by both classes), 0 without replay
    60_65, family draws with the same genomes in the runs with n <= 32: 564 family draws; excess n <= 14 - n <= 32 mean +0.000, sd 0.00, max |.| 0.00 bits, 0 above 0.5 bits; of 1128 class fits 0 differ by more than 0.5 bits (log-likelihood higher for n <= 14 in 0, for n <= 32 in 0; mean |difference| nan)
-   60_65, the same genomes fitted on the Mac (draws 71001 and 72001): 279 family draws; excess Deigo - the Mac mean -0.008, sd 0.48, max |.| 3.27 bits, 37 above 0.5 bits; of 558 class fits 44 differ by more than 0.5 bits (log-likelihood higher for Deigo in 23, for the Mac in 19; mean |difference| 0.06)
+   60_65, the same genomes fitted in run B (draws 71001 and 72001): 279 family draws; excess run A - run B mean -0.008, sd 0.48, max |.| 3.27 bits, 37 above 0.5 bits; of 558 class fits 44 differ by more than 0.5 bits (log-likelihood higher for run A in 23, for run B in 19; mean |difference| 0.06)
    replay check 65_70: 1584 family draws, 0 not in the replay, 1584 with the same genomes (n and RED spanned by both classes), 0 without replay
    65_70, family draws with the same genomes in the runs with n <= 32: 371 family draws; excess n <= 14 - n <= 32 mean +0.000, sd 0.00, max |.| 0.00 bits, 0 above 0.5 bits; of 742 class fits 0 differ by more than 0.5 bits (log-likelihood higher for n <= 14 in 0, for n <= 32 in 0; mean |difference| nan)
-   65_70, the same genomes fitted on the Mac (draws 71001 and 72001): 183 family draws; excess Deigo - the Mac mean -0.012, sd 0.42, max |.| 2.14 bits, 31 above 0.5 bits; of 366 class fits 35 differ by more than 0.5 bits (log-likelihood higher for Deigo in 17, for the Mac in 14; mean |difference| 0.06)
+   65_70, the same genomes fitted in run B (draws 71001 and 72001): 183 family draws; excess run A - run B mean -0.012, sd 0.42, max |.| 2.14 bits, 31 above 0.5 bits; of 366 class fits 35 differ by more than 0.5 bits (log-likelihood higher for run A in 17, for run B in 14; mean |difference| 0.06)
    replay check 70_200: 628 family draws, 0 not in the replay, 628 with the same genomes (n and RED spanned by both classes), 0 without replay
    70_200, family draws with the same genomes in the runs with n <= 32: 352 family draws; excess n <= 14 - n <= 32 mean +0.000, sd 0.00, max |.| 0.00 bits, 0 above 0.5 bits; of 704 class fits 0 differ by more than 0.5 bits (log-likelihood higher for n <= 14 in 0, for n <= 32 in 0; mean |difference| nan)
-   70_200, the same genomes fitted on the Mac (draws 71001 and 72001): 176 family draws; excess Deigo - the Mac mean +0.033, sd 0.59, max |.| 4.12 bits, 31 above 0.5 bits; of 352 class fits 31 differ by more than 0.5 bits (log-likelihood higher for Deigo in 17, for the Mac in 11; mean |difference| 0.11)
+   70_200, the same genomes fitted in run B (draws 71001 and 72001): 176 family draws; excess run A - run B mean +0.033, sd 0.59, max |.| 4.12 bits, 31 above 0.5 bits; of 352 class fits 31 differ by more than 0.5 bits (log-likelihood higher for run A in 17, for run B in 11; mean |difference| 0.11)
 line, n <= 14      : slope 0.474 bits/K (0.359 to 0.595), zero at 42.9 C (se 2.1), chi2 6.5 (3 d.f.); hottest/coolest 2.7 (1.8 to 3.7)
 line, n <= 32      : slope 0.486 bits/K (0.382 to 0.582), zero at 45.0 C (se 1.4), chi2 2.7 (3 d.f.); hottest/coolest 3.5 (2.4 to 4.8)
 proportional to (T - 34.1): 0.304 bits/K, chi2 14.8 (4 d.f.)
@@ -31,7 +31,7 @@ families fitted in all five windows (157): 5.02 3.66 7.06 9.67 13.10; within-fam
 model (gamma 0.69, Tm = Tg + 14 K, genomes drawn): 4.27 5.81 7.58 9.92 12.58; chi2 10.3 (5 d.f.)
 tree length ratio (thermophiles/mesophiles), raw: 0.964 0.931 0.922 0.924 0.850; per RED: 0.953 0.921 0.914 0.935 0.864
 
-== ii) 70 C or above: two or four orders per phylum, IQ-TREE 2.3.6 (v2) or 3.0.1 (v3), on Deigo, draws 71001, 72001, 73001, 74001, 75001, 76001, 77001, 78001
+== ii) 70 C or above: two or four orders per phylum, IQ-TREE 2.3.6 (v2) or 3.0.1 (v3), draws 71001, 72001, 73001, 74001, 75001, 76001, 77001, 78001
 orders IQ-TREE  fam draws family-draws n/class phyla(t) L   T_t   T_m  | excess mean (95%)       se  median | pairs of draws          | counts | RED fit | len ratio, per RED | model
 2      2.3.6   123 7.28   895   11.4   6.2  148.8 72.84 35.09 | 10.76 ( 7.43 to 14.15) 1.75  7.29 | 11.34 10.27  9.30 13.14 |  16.5 |  11.2 | 0.884 0.892 | 12.38
 2      3.0.1   123 7.28   895   11.4   6.2  148.8 72.84 35.09 | 10.76 ( 7.36 to 14.16) 1.69  7.29 | 11.34 10.27  9.30 13.14 |  16.5 |  11.2 | 0.884 0.892 | 12.38
@@ -49,18 +49,18 @@ versions, 2 orders: 895 family draws fitted by both (same n in 895); excess 2.3.
 versions, 4 orders: 1256 family draws fitted by both (same n in 1256); excess 2.3.6 - 3.0.1: mean +0.0000, max |.| 0.000 bits (per class 0.000), 0 above 0.01 bits
 orders, IQ-TREE v2: 123 families in both: two orders 10.76 (n 11.4), four orders 10.64 (n 14.7), four - two -0.12 (-2.64 to  2.42); 34 families only with four orders: 20.82; only with two: 0
 orders, IQ-TREE v3: 123 families in both: two orders 10.76 (n 11.4), four orders 10.64 (n 14.7), four - two -0.12 (-2.67 to  2.46); 34 families only with four orders: 20.82; only with two: 0
-Mac run repeated on Deigo (four orders, 3.0.1, draws 71001 and 72001): 314 family draws on Deigo, 314 on the Mac, 314 in both; the same genomes: 314 family draws; excess Deigo - the Mac mean +0.014, sd 0.70, max |.| 6.36 bits, 51 above 0.5 bits; of 628 class fits 54 differ by more than 0.5 bits (log-likelihood higher for Deigo in 29, for the Mac in 20; mean |difference| 0.12)
-   window: Deigo 15.72 (11.99 to 19.56) (157 fam), Mac 15.71 (11.91 to 19.45) (157 fam)
+run B repeated in run A (four orders, 3.0.1, draws 71001 and 72001): 314 family draws in run A, 314 in run B, 314 in both; the same genomes: 314 family draws; excess run A - run B mean +0.014, sd 0.70, max |.| 6.36 bits, 51 above 0.5 bits; of 628 class fits 54 differ by more than 0.5 bits (log-likelihood higher for run A in 29, for run B in 20; mean |difference| 0.12)
+   window: run A 15.72 (11.99 to 19.56) (157 fam), run B 15.71 (11.91 to 19.45) (157 fam)
 line through the windows of the paper (n <= 32, every draw) (3.70 5.44 8.68 11.27 12.84): slope 0.485 bits/K (0.383 to 0.591), zero at 45.1 C (se 1.4), chi2 2.6 (3 d.f.); hottest/coolest 3.5 (2.5 to 4.9); proportional to (T - 34.1): 0.260 bits/K, chi2 23.6 (4 d.f.)
 
-== the draws 71001 and 72001 on Deigo against the fits of the same draws on the Mac (n <= 32)
-50_55   1646 family draws on Deigo, 1646 on the Mac, 1646 in both; window mean 3.25 (Deigo, 827 fam) against 3.26 (Mac, 827 fam); the same genomes: 1646 family draws; excess Deigo - the Mac mean -0.007, sd 0.47, max |.| 10.31 bits, 120 above 0.5 bits; of 3292 class fits 121 differ by more than 0.5 bits (log-likelihood higher for Deigo in 53, for the Mac in 61; mean |difference| 0.24)
-55_60   1554 family draws on Deigo, 1554 on the Mac, 1554 in both; window mean 5.95 (Deigo, 780 fam) against 5.95 (Mac, 780 fam); the same genomes: 1554 family draws; excess Deigo - the Mac mean +0.002, sd 0.43, max |.| 9.78 bits, 140 above 0.5 bits; of 3108 class fits 139 differ by more than 0.5 bits (log-likelihood higher for Deigo in 50, for the Mac in 81; mean |difference| 0.19)
-60_65   1308 family draws on Deigo, 1308 on the Mac, 1308 in both; window mean 8.40 (Deigo, 657 fam) against 8.40 (Mac, 657 fam); the same genomes: 1308 family draws; excess Deigo - the Mac mean -0.005, sd 0.37, max |.| 3.27 bits, 120 above 0.5 bits; of 2616 class fits 132 differ by more than 0.5 bits (log-likelihood higher for Deigo in 56, for the Mac in 68; mean |difference| 0.10)
-65_70   791 family draws on Deigo, 791 on the Mac, 791 in both; window mean 10.64 (Deigo, 398 fam) against 10.64 (Mac, 398 fam); the same genomes: 791 family draws; excess Deigo - the Mac mean +0.001, sd 0.57, max |.| 8.71 bits, 93 above 0.5 bits; of 1582 class fits 90 differ by more than 0.5 bits (log-likelihood higher for Deigo in 47, for the Mac in 39; mean |difference| 0.16)
-70_200  314 family draws on Deigo, 314 on the Mac, 314 in both; window mean 15.72 (Deigo, 157 fam) against 15.71 (Mac, 157 fam); the same genomes: 314 family draws; excess Deigo - the Mac mean +0.014, sd 0.70, max |.| 6.36 bits, 51 above 0.5 bits; of 628 class fits 54 differ by more than 0.5 bits (log-likelihood higher for Deigo in 29, for the Mac in 20; mean |difference| 0.12)
+== the draws 71001 and 72001 of run A against the fits of the same draws in run B (n <= 32)
+50_55   1646 family draws in run A, 1646 in run B, 1646 in both; window mean 3.25 (run A, 827 fam) against 3.26 (run B, 827 fam); the same genomes: 1646 family draws; excess run A - run B mean -0.007, sd 0.47, max |.| 10.31 bits, 120 above 0.5 bits; of 3292 class fits 121 differ by more than 0.5 bits (log-likelihood higher for run A in 53, for run B in 61; mean |difference| 0.24)
+55_60   1554 family draws in run A, 1554 in run B, 1554 in both; window mean 5.95 (run A, 780 fam) against 5.95 (run B, 780 fam); the same genomes: 1554 family draws; excess run A - run B mean +0.002, sd 0.43, max |.| 9.78 bits, 140 above 0.5 bits; of 3108 class fits 139 differ by more than 0.5 bits (log-likelihood higher for run A in 50, for run B in 81; mean |difference| 0.19)
+60_65   1308 family draws in run A, 1308 in run B, 1308 in both; window mean 8.40 (run A, 657 fam) against 8.40 (run B, 657 fam); the same genomes: 1308 family draws; excess run A - run B mean -0.005, sd 0.37, max |.| 3.27 bits, 120 above 0.5 bits; of 2616 class fits 132 differ by more than 0.5 bits (log-likelihood higher for run A in 56, for run B in 68; mean |difference| 0.10)
+65_70   791 family draws in run A, 791 in run B, 791 in both; window mean 10.64 (run A, 398 fam) against 10.64 (run B, 398 fam); the same genomes: 791 family draws; excess run A - run B mean +0.001, sd 0.57, max |.| 8.71 bits, 93 above 0.5 bits; of 1582 class fits 90 differ by more than 0.5 bits (log-likelihood higher for run A in 47, for run B in 39; mean |difference| 0.16)
+70_200  314 family draws in run A, 314 in run B, 314 in both; window mean 15.72 (run A, 157 fam) against 15.71 (run B, 157 fam); the same genomes: 314 family draws; excess run A - run B mean +0.014, sd 0.70, max |.| 6.36 bits, 51 above 0.5 bits; of 628 class fits 54 differ by more than 0.5 bits (log-likelihood higher for run A in 29, for run B in 20; mean |difference| 0.12)
 
-== iii) jackknife over phyla for the windows (four orders, n <= 32, IQ-TREE 3.0.1 on Deigo, draws 71001 and 72001; a phylum is removed from both classes and both are fitted again)
+== iii) jackknife over phyla for the windows (four orders, n <= 32, IQ-TREE 3.0.1, draws 71001 and 72001; a phylum is removed from both classes and both are fitted again)
    replay check 50_55: 1646 family draws, 0 not in the replay, 1646 with the same genomes (n and RED spanned by both classes), 0 without replay
    replay check 55_60: 1554 family draws, 0 not in the replay, 1554 with the same genomes (n and RED spanned by both classes), 0 without replay
    replay check 60_65: 1308 family draws, 0 not in the replay, 1308 with the same genomes (n and RED spanned by both classes), 0 without replay
@@ -78,16 +78,16 @@ window  fam   family-draws phyla | excess  se families  se phyla (kept / dropped
    60_65 tree length ratio per RED 0.886 (log: se families 0.012, se phyla 0.030); raw 0.896 (se phyla of the log 0.052)
    65_70 tree length ratio per RED 0.917 (log: se families 0.017, se phyla 0.070); raw 0.903 (se phyla of the log 0.049)
    70_200 tree length ratio per RED 0.888 (log: se families 0.028, se phyla 0.100); raw 0.872 (se phyla of the log 0.060)
-   50_55 whole samples, Deigo - Mac: 1646 family draws (1646 on the Mac, 0 not on the Mac), mean -0.007, max |.| 10.31 bits
-   50_55 whole samples, jackknife run - window run on Deigo (the same draws): 1646 family draws (0 not in the window run), mean +0.0000, max |.| 0.000 bits
-   55_60 whole samples, Deigo - Mac: 1554 family draws (1554 on the Mac, 0 not on the Mac), mean +0.002, max |.| 9.78 bits
-   55_60 whole samples, jackknife run - window run on Deigo (the same draws): 1554 family draws (0 not in the window run), mean +0.0000, max |.| 0.000 bits
-   60_65 whole samples, Deigo - Mac: 1308 family draws (1308 on the Mac, 0 not on the Mac), mean -0.005, max |.| 3.27 bits
-   60_65 whole samples, jackknife run - window run on Deigo (the same draws): 1308 family draws (0 not in the window run), mean +0.0000, max |.| 0.000 bits
-   65_70 whole samples, Deigo - Mac: 791 family draws (791 on the Mac, 0 not on the Mac), mean +0.001, max |.| 8.71 bits
-   65_70 whole samples, jackknife run - window run on Deigo (the same draws): 791 family draws (0 not in the window run), mean +0.0000, max |.| 0.000 bits
-   70_200 whole samples, Deigo - Mac: 314 family draws (314 on the Mac, 0 not on the Mac), mean +0.014, max |.| 6.36 bits
-   70_200 whole samples, jackknife run - window run on Deigo (the same draws): 314 family draws (0 not in the window run), mean +0.0000, max |.| 0.000 bits
+   50_55 whole samples, run A - run B: 1646 family draws (1646 in run B, 0 not in run B), mean -0.007, max |.| 10.31 bits
+   50_55 whole samples, jackknife run - window run (the same draws): 1646 family draws (0 not in the window run), mean +0.0000, max |.| 0.000 bits
+   55_60 whole samples, run A - run B: 1554 family draws (1554 in run B, 0 not in run B), mean +0.002, max |.| 9.78 bits
+   55_60 whole samples, jackknife run - window run (the same draws): 1554 family draws (0 not in the window run), mean +0.0000, max |.| 0.000 bits
+   60_65 whole samples, run A - run B: 1308 family draws (1308 in run B, 0 not in run B), mean -0.005, max |.| 3.27 bits
+   60_65 whole samples, jackknife run - window run (the same draws): 1308 family draws (0 not in the window run), mean +0.0000, max |.| 0.000 bits
+   65_70 whole samples, run A - run B: 791 family draws (791 in run B, 0 not in run B), mean +0.001, max |.| 8.71 bits
+   65_70 whole samples, jackknife run - window run (the same draws): 791 family draws (0 not in the window run), mean +0.0000, max |.| 0.000 bits
+   70_200 whole samples, run A - run B: 314 family draws (314 in run B, 0 not in run B), mean +0.014, max |.| 6.36 bits
+   70_200 whole samples, jackknife run - window run (the same draws): 314 family draws (0 not in the window run), mean +0.0000, max |.| 0.000 bits
 joint, families that cannot lose a phylum kept: hottest - coolest 12.47 (se phyla 3.97; families 1.95), ratio 4.8 (se 3.0), slope 0.547 bits/K (se phyla 0.140; families 0.063), zero at 46.4 C (se phyla 3.6; families 1.4)
    largest shifts of diff: Patescibacteriota -2.849; Armatimonadota -1.667; Omnitrophota +1.143; Bacillota -1.071
    largest shifts of slope: Bacteroidota -0.056; Bacillota -0.055; Omnitrophota +0.049; Acidobacteriota +0.046
@@ -100,7 +100,7 @@ log tree length ratio per RED, hottest - coolest: -0.039 (se phyla 0.097)
    65_70 every draw (8): excess 11.27, se families 1.11, with the se over phyla of the jackknife 4.29: 2.86 to 19.68
    70_200 every draw (8): excess 12.84, se families 1.64, with the se over phyla of the jackknife 3.88: 5.24 to 20.45
 
-== iv) mesophiles of 33 to 38 C (class t) against mesophiles of 20 to 27 C (class m), four orders, IQ-TREE 3.0.1 on Deigo, draws 71001, 72001, 73001, 74001, 75001, 76001, 77001, 78001
+== iv) mesophiles of 33 to 38 C (class t) against mesophiles of 20 to 27 C (class m), four orders, IQ-TREE 3.0.1, draws 71001, 72001, 73001, 74001, 75001, 76001, 77001, 78001
 arms: meso all genomes; mesofree genomes labeled free-living; mesobal all genomes, the same numbers of orders per phylum and of genomes per order in the two classes; mesomatch as mesobal, of 256 draws of a family the one in which the two classes span the most similar RED
 arm       fam draws family-draws n/class phyla(t,m) L   T_warm T_cool | excess mean (95%)       se  median | pairs of draws          | counts (95%)            | RED fit (95%)           | len ratio, per RED | model Tg+14 (Tg, Tg+25)
 meso       581 7.70  4474   15.0  5.1  5.3  134.9 35.00 25.58 |  4.13 ( 2.68 to  5.70) 0.78  3.14 |  3.48  3.43  5.17  4.53 | -5.10 (-6.32 to -3.96) |  5.44 ( 3.59 to  7.23) | 1.137 0.991 | 1.46 (0.62, 2.10)

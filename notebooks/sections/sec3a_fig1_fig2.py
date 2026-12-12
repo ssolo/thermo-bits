@@ -321,7 +321,7 @@ stability at the growth temperatures to melting 25 K above them.
 
 **Script and inputs.** `code/figures/fig2_pnas.py` reads `results/analysis/windows.json` (written by
 `code/analysis/windows.py` from the fits in `results/ratefit/out3`, which are the output of
-`code/pipeline/07_ratefit/launch_win4.sh` on the cluster), `results/analysis/win4.json` (written by
+`code/pipeline/07_ratefit/launch_win4.sh`), `results/analysis/win4.json` (written by
 `code/analysis/win4.py`) for the comparison among mesophiles, and for panel A the three files of `data/figdata`.
 Below we do not read the two JSON files for the figure. We recompute their numbers from the per-family fit tables and
 use the JSON files only in the check at the end.
@@ -459,7 +459,7 @@ panels B and C.
 #### Panels B and C: the windows
 
 **Step 3. The fit tables.** `results/ratefit/out3/cat` holds one file per window and draw, with one row per family:
-the output of `code/pipeline/07_ratefit` on the cluster (IQ-TREE fits; they are stored and cannot be rerun here,
+the output of `code/pipeline/07_ratefit` (IQ-TREE fits; they are stored and cannot be rerun here,
 section 5 of this notebook reruns one of them). The four cooler windows are the files `w32_s<draw>_t<window>.tsv`,
 the window of 70 °C or above is `hot_o4_v3_s<draw>.tsv` (this is `code/analysis/win_src.py`). We load all forty
 files into one data frame, `f2_fits`, with one row per window, draw and family.
@@ -695,7 +695,7 @@ window in `f2_win`; with equal stability at the growth temperatures it gives 2.7
 
 **Step 9. The control: two samples of mesophiles.** In the control the orders of each phylum are assigned
 alternately to two samples of mesophiles, which are then fitted as the two classes. The fits are in
-`results/ratefit/out2_deigo/axisR_s7201_mm` and `axisR_s8201_mm` (two draws; IQ-TREE 2.3.6 on the cluster), one
+`results/ratefit/out2_pooled/axisR_s7201_mm` and `axisR_s8201_mm` (two draws; IQ-TREE 2.3.6), one
 file per batch of families. We compute the family means and their mean as above. The **interval** that the figure
 shows is a stored product: `windows.py` takes it from `results/analysis/pooled_designs.json`, where the bootstrap of
 the pooled designs was kept as first computed, so that it does not move with the random numbers that the windows
@@ -704,7 +704,7 @@ show that nothing depends on this.
 """)
 
 code(r"""
-fs = [f for s in ('7201_mm', '8201_mm') for f in sorted(glob.glob('results/ratefit/out2_deigo/axisR_s%s/part_*.tsv' % s)) if os.path.getsize(f) > 0]
+fs = [f for s in ('7201_mm', '8201_mm') for f in sorted(glob.glob('results/ratefit/out2_pooled/axisR_s%s/part_*.tsv' % s)) if os.path.getsize(f) > 0]
 d = pd.concat([pd.read_csv(f, sep='\t') for f in fs], ignore_index=True); d = d[d.cog.notna()]
 f2_ctl_fd = pd.DataFrame({'cog': d.cog, 'seed': d.seed, 'L': d.L, 'n': d.n, 'free': d.iqfree_D_t - d.iqfree_D_m,
                           'lr': np.log(d.iqfree_len_t / d.iqfree_len_m)})
@@ -963,7 +963,7 @@ print('tree length per RED, cool / warm mesophiles: %.3f (%.3f, %.3f); model cur
 md(r"""
 What was verified: all numbers of panels B and C, means and intervals, follow from the per-family fit tables of
 `results/ratefit` and the lists of genomes drawn, and agree with `windows.json` and `win4.json`. What was not
-recomputed: the fits themselves (IQ-TREE on the cluster; section 5 reruns one), the interval of the control, which is
+recomputed: the fits themselves (IQ-TREE; section 5 reruns one), the interval of the control, which is
 the stored one of `pooled_designs.json`, and the choice of the sample of panel A (`fig2_prep.py`, not in the
 repository, since it needs the full GTDB tree). The model curve is drawn to first order in $\varepsilon$ in panel C,
 which differs from the exact accepted fraction in the third decimal.

@@ -1,4 +1,4 @@
-"""SI figure of the counts (PNAS SI Appendix, section S1), a copy of ../fig3.py (PRX Fig. 3, left as it is) without the
+"""SI figure of the counts (PNAS SI Appendix, section S2, SI Fig. S1), a copy of ../fig3.py (PRX Fig. 3, left as it is) without the
 dashed mean-cost line and the legend of c, the y axes named as the excess from the counts, and the legend of b at
 6.5 pt: a) sample-size ladder, b) excess against the growth temperature difference: narrow temperature bins (line) and
 Bacteria and Archaea, measured or predicted temperatures (points; open: same phyla in both samples), c) excess per

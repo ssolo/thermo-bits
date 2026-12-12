@@ -2,10 +2,9 @@
 """Windows of growth temperature (five windows, eight draws, free branch lengths): the table of the SI, the prediction
 gamma ddG(T) for the genomes drawn and for the pools, fits and sensitivity, tree length ratios, and the additive-sites
 expectation for the accepted fraction. Writes analysis/windows.json (read by fig2_pnas.py and the SI tables) and prints a summary. The fits and the genomes
-of every draw come from analysis/win_src.py: by default the eight draws fitted on Deigo (sets w32 and hot of ratefit/out3),
-with WINDOWS_SRC=mac2 the two draws fitted on the Mac (the version up to 3 Dec 2026, kept in analysis/two_draws_20261203;
-with WINDOWS_JSON set, the output goes there instead of analysis/windows.json). Reads only. ASCII only.
-usage (as run in the original project, from paper/pnas; here: see run_all.sh): python3 analysis/windows.py > analysis/windows.txt"""
+of every draw come from analysis/win_src.py: by default the eight draws of the paper (sets w32 and hot of ratefit/out3);
+with WINDOWS_JSON set, the output goes there instead of analysis/windows.json. Reads only. ASCII only.
+usage (see run_all.sh): python3 analysis/windows.py > analysis/windows.txt"""
 import glob, os, sys, json, warnings, numpy as np, pandas as pd
 from math import erf, sqrt, pi, exp
 warnings.filterwarnings('ignore'); rng = np.random.default_rng(1); LN2 = np.log(2)
@@ -143,7 +142,7 @@ print('share of the observed reduction: raw %s, per RED %s' % (np.round((1 - acc
 print('reduction per bit: expected %.4f (L = 140; a = z H(z) = %.2f); observed raw %s, per RED %s' % (OUT['accepted']['per_bit_L140'], z * Hz, np.round((1 - obs) / y, 4), np.round((1 - obr) / y, 4)))
 # ---- main design and control (free branch lengths), for reference
 def tab(prefix, seeds):
-    fs = [f for s in seeds for f in glob.glob(paths.OUT2_DEIGO + '/' + prefix + s + '/part_*.tsv') if os.path.getsize(f) > 0]
+    fs = [f for s in seeds for f in glob.glob(paths.OUT2_POOLED + '/' + prefix + s + '/part_*.tsv') if os.path.getsize(f) > 0]
     d = pd.concat([pd.read_csv(f, sep='\t') for f in fs], ignore_index=True); d = d[d.cog.notna()]
     d['free'] = d.iqfree_D_t - d.iqfree_D_m; d['lr'] = np.log(d.iqfree_len_t / d.iqfree_len_m); d['lrr'] = d.lr - np.log(d.tred_t / d.tred_m)
     d = d[np.isfinite(d.free) & np.isfinite(d.lr)]; return d.groupby('cog')[['free', 'lr', 'lrr', 'L', 'n', 'nphyla']].mean()

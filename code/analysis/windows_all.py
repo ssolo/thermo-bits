@@ -2,7 +2,7 @@
 """Windows of growth temperature, every estimator on the same alignments (SI table and figure): counts, free branch
 lengths (IQ-TREE), a rate per class on RED (our model; IQ-TREE with the RED tree scaled), marker branch lengths, and
 the three rate ratios (markers per RED, rate per class on RED, free tree length per RED). Family means over the
-draws of analysis/win_src.py (eight on Deigo by default; WINDOWS_SRC=mac2 for the two of 3 Dec), mean over families, 95% bootstrap over families. Writes analysis/windows_all.json. Reads only. ASCII only.
+draws of analysis/win_src.py (eight by default; WINDOWS_SRC=draws2 for the two of 3 Dec), mean over families, 95% bootstrap over families. Writes analysis/windows_all.json. Reads only. ASCII only.
 usage (as run in the original project, from paper/pnas; here: see run_all.sh): python3 analysis/windows_all.py > analysis/windows_all.txt"""
 import glob, os, sys, json, warnings, numpy as np, pandas as pd
 warnings.filterwarnings('ignore'); rng = np.random.default_rng(2)

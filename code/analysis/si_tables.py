@@ -6,7 +6,7 @@
   tables/tab_wall.tex       the model with a hard wall and an upper limit of stability, two regimes
   analysis/si_control.json  two samples of mesophiles by every estimator (same recipe as windows_all.py)
 and, on stdout, the stability differences for 140 residues at 35 and 65 C and the numbers quoted in the SI text.
-Sources: analysis/windows.json (windows.py), analysis/windows_all.json (windows_all.py), ratefit/out2_deigo,
+Sources: analysis/windows.json (windows.py), analysis/windows_all.json (windows_all.py), ratefit/out2_pooled,
 committee_20261203/physics/window.py.
 usage (as run in the original project, from paper/pnas; here: see run_all.sh): python3 analysis/si_tables.py > analysis/si_tables.txt      ASCII only."""
 import sys, os, json, math, glob
@@ -47,7 +47,7 @@ def boot(v, B=4000, seed=1):
 # ---- control: two samples of mesophiles (pooled design), every estimator; family means over the draws.
 # Every fit on all the families that have it (674 with our model, 672 with free branch lengths), with the bootstrap of Fig. 3
 # (figdata/ratefit_pool.mci, B = 2000, seed 1), so that the intervals are those printed in Fig. 3, in the main text and in section S3.
-fs = [f for s in ('7201_mm', '8201_mm') for f in glob.glob(paths.OUT2_DEIGO + '/axisR_s' + s + '/part_*.tsv') if os.path.getsize(f) > 0]
+fs = [f for s in ('7201_mm', '8201_mm') for f in glob.glob(paths.OUT2_POOLED + '/axisR_s' + s + '/part_*.tsv') if os.path.getsize(f) > 0]
 d = pd.concat([pd.read_csv(f, sep='\t') for f in fs], ignore_index=True); d = d[d.cog.notna()]
 def mci(x, B=2000, seed=1):
     r = np.random.default_rng(seed); x = np.asarray(x, float); x = x[np.isfinite(x)]

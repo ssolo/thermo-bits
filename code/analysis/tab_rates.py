@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Window rows of the SI table of rates (tab:rates): geometric mean over families of the ratio thermophiles over mesophiles of
 the RED spanned, the marker tree length, the rate per class on RED and the free tree length (each family averaged over its
-draws, 95% bootstrap over families). Draws of analysis/win_src.py (eight on Deigo by default; WINDOWS_SRC=mac2 for the two of
+draws, 95% bootstrap over families). Draws of analysis/win_src.py (eight by default; WINDOWS_SRC=draws2 for the two of
 3 Dec). Writes tables/tab_rates_windows.tex and results/analysis/tab_rates.json. Reads only. ASCII only.
 usage (as run in the original project, from paper/pnas; here: see run_all.sh): /usr/bin/python3 analysis/tab_rates.py > analysis/tab_rates.txt"""
 import os, sys, json, warnings, numpy as np, pandas as pd
@@ -22,10 +22,10 @@ for w, nm in zip(WN, NM):
     o = {}
     for k, v in q.items():
         s = pd.Series(np.asarray(v, float), index=d.cog.values); s = s[np.isfinite(s)].groupby(level=0).mean(); o[k] = ci(s.values)
-    if win_src.SRC == 'deigo8':                      # the same values as in tab:winrates and tab:winexcess (one bootstrap per quantity in the SI)
+    if win_src.SRC == 'draws8':                      # the same values as in tab:winrates and tab:winexcess (one bootstrap per quantity in the SI)
         i = WN.index(w); o['rate'] = [float(np.exp(v)) for v in A[w]['l_red'][:3]] + [A[w]['l_red'][3]]; o['free'] = list(J['windows'][i]['len_ratio'][:3]) + [J['windows'][i]['fam']]
     OUT[w] = o; fam = d.cog.nunique()
     rows.append('%s & %d & %.2f & %s & %s & %s\\\\' % (nm, fam, o['red'][0], iv(o['markers']), iv(o['rate']), iv(o['free'])))
     print(rows[-1])
-if win_src.SRC == 'deigo8':
+if win_src.SRC == 'draws8':
     open(os.path.join(paths.TABLES, 'tab_rates_windows.tex'), 'w').write('\n'.join(rows) + '\n'); json.dump(OUT, open(os.path.join(paths.ANALYSIS, 'tab_rates.json'), 'w'), indent=1)

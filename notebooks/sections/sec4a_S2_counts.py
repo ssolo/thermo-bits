@@ -30,15 +30,15 @@ per domain. SI section S2 lists four properties of this estimator that have to b
    sequence. Part of the excess from the counts is therefore a slower clock and not stationary information (SI
    section S3).
 
-**What the cluster wrote, and what a row of the tables is.** The counting itself needs the alignments of all
-families, which are not in the repository. It was done on the cluster by the scripts of `code/pipeline/05_counts`
+**What the pipeline wrote, and what a row of the tables is.** The counting itself needs the alignments of all
+families, which are in the data archive (section 6). It was done by the scripts of `code/pipeline/05_counts`
 (`analyze.py` and its variants, see the README there), and the repository holds their output in `results/counts/`:
 one table per comparison, **one row per family**. For every family the script draws 200 times $n$ genomes per class
 (each from a different order, with the same number of orders per phylum in both classes, so that the two samples
 have the same taxonomic profile), and in every draw also a second, independent sample of the reference class with
 the same profile. It keeps the columns of the alignment with less than 20% gaps and at most one gap in each of the
 three samples, evaluates Eq. 5 for the three samples, and writes the **mean over the draws**. The 200 draws
-themselves were not kept, so a family is the smallest unit that we can look at here. (The worked example of
+themselves are not stored, so a family is the smallest unit that we can look at here. (The worked example of
 section 2 does the counting for one family from its alignment.)
 
 | column | meaning |
@@ -59,7 +59,7 @@ reports the **median**, with a 95% bootstrap interval over families (2000 resamp
 #### SI Fig. S1. Counts: dependence of the excess on the number of lineages, on temperature and on the site
 
 *Supports: main text, "Stationary information in windows of growth temperature" (the counts, Eq. 5) and Methods,
-"Counts". SI Table S1 (hand-typed) lists the designs.*
+"Counts". SI Table S1 lists the designs.*
 
 **What it shows.** Four properties of the counts. (a) The median excess against the number of lineages sampled per
 class, uncorrected and corrected for missed residues, with the control of mesophiles against mesophiles. (b) The
@@ -74,7 +74,7 @@ above), which is one reason why every comparison of the paper uses the same numb
 Panel b shows the rise of the counts with the temperature difference. Panels c and d ask where in the protein the
 excess lies.
 
-**Script and inputs.** `code/figures/figS_counts.py` reads the tables of `results/counts` (written on the cluster by
+**Script and inputs.** `code/figures/figS_counts.py` reads the tables of `results/counts` (written by
 the scripts of `code/pipeline/05_counts`), for panel c `results/plm/full.site.tsv`, and for panel d
 `results/analysis/burial_split.tsv`. Below we compute the plotted values of panels a, b and d in the kernel. Panel c
 is loaded as stored.
@@ -212,10 +212,10 @@ display(s1f_b.drop(columns=['marker', 'filled']).round(2))
 
 md(r"""
 **Step 4 (panel c). Excess per column against the cost of a substitution: a stored product.** For 121,907
-alignment columns of 756 families the cluster step `code/pipeline/08_plm_structure/site_test.py` computed the excess
+alignment columns of 756 families the pipeline step `code/pipeline/08_plm_structure/site_test.py` computed the excess
 of the column (Eq. 5 for one column, thermophiles minus mesophiles) and the mean cost of the 19 substitutions at
 that position in a structure-conditioned language model (ProSST), and wrote the means per decile of cost to
-`results/plm/full.site.tsv`. The columns and the scores are not in the repository, so we load the ten rows. The bars
+`results/plm/full.site.tsv`. We load the ten rows. The bars
 of the panel are 1.96 standard errors.
 """)
 

@@ -1,6 +1,6 @@
 columns 59011, families 442 (files 420)
-eps that puts the measured total into Eq. 5 with these profiles: 0.0302 (0.0195 to 0.0419)
-fifth  contact  measured excess          Eq.5 per unit eps   uniform steepening, same total   eps 0.010   D_m per column
+eps that puts the measured total into SI Eq. S9 with these profiles: 0.0302 (0.0195 to 0.0419)
+fifth  contact  measured excess          Eq.S9 per unit eps  uniform steepening, same total   eps 0.010   D_m per column
   1      9.3    +0.0399 (+0.0244 to +0.0552)   1.415                +0.0427 (+0.0275 to +0.0590)          +0.0141     0.966
   2     12.8    +0.0385 (+0.0236 to +0.0535)   1.374                +0.0415 (+0.0269 to +0.0570)          +0.0137     0.963
   3     16.3    +0.0492 (+0.0301 to +0.0675)   1.440                +0.0435 (+0.0281 to +0.0598)          +0.0144     1.047

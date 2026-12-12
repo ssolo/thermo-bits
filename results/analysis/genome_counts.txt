@@ -15,7 +15,7 @@ mesophile pool, 20 to 40 C: 20395 genomes, 105 phyla, mean 32.66 C
 60 C and above: 739 genomes, 62 phyla, mean 64.44 C
 60 to 65 C: 495 genomes, 56 phyla, mean 61.99 C
 
-source deigo8, draws 71001 72001 73001 74001 75001 76001 77001 78001 (family-draws fitted only)
+source draws8, draws 71001 72001 73001 74001 75001 76001 77001 78001 (family-draws fitted only)
 window: thermophile genomes drawn (distinct, all draws), their phyla, mean T | mesophile genomes drawn, their phyla, mean T | phyla of either class
    50_55    1473  72 52.27 |  17544  72 32.80 |  72   (families 829)
    55_60     912  52 57.21 |  15665  52 32.80 |  52   (families 783)

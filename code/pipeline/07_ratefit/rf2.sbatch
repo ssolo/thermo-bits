@@ -1,6 +1,5 @@
 #!/bin/bash
 #SBATCH -t 2:00:00 -c 1 --mem=8G -o logs/%x_%A_%a.txt
-#SBATCH --exclude=deigo011901,deigo011905,deigo011912,deigo011927,deigo011910
 source "${THERMO_BITS_CONFIG:?source code/pipeline/config.sh before submitting}"
 # usage: sbatch --array=a-b -J name rf2.sbatch <mode> <outdir> <cog list> <families per task> [rf2 options...]; resume-safe
 set -uo pipefail

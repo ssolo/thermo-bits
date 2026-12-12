@@ -1,6 +1,5 @@
 #!/bin/bash
 #SBATCH -p short -t 1:30:00 -c 1 --mem=6G -o logs/%x_%j.txt
-#SBATCH --exclude=deigo011901,deigo011905,deigo011912,deigo011927,deigo011910
 source "${THERMO_BITS_CONFIG:?source code/pipeline/config.sh before submitting}"
 set -uo pipefail
 D=$THERMO_WORK/ratefit; cd $D

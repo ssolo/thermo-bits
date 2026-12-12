@@ -1,5 +1,5 @@
-"""Fig. 6: a) alignment columns by number of different residues, b) effect of thermophily on log2 dN/dS, c) excess at matched dN/dS.
-usage: fig6.py out_stem
+"""SI Fig. S7 (formerly Fig. 6): a) alignment columns by number of different residues, b) effect of thermophily on log2 dN/dS, c) excess at matched dN/dS.
+usage: figS4.py out_stem
 Numbers copied from ../dnds/summary_robust.txt (a; rb/all_tm_n8.tsv), ../dnds/summary_clean.txt (b; set A, all pairs, '60 up' of the
 regression without and with order fixed effects, gene sets all, core and ribo) and ../dnds/summary_all_gtdb.txt (c; tm_any, tm_lo,
 tm_hi at n=6)."""

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Four analyses on the windows of growth temperature, launched on Deigo on 3 Dec 2026 (ratefit/out3, record in
+"""Four analyses on the windows of growth temperature, launched on 3 Dec 2026 (ratefit/out3, record in
 ratefit/out3/launch_ids.txt): i) the windows with at most 14 genomes per class, ii) the window of 70 C or above with
 two or four orders per phylum and IQ-TREE 2.3.6 or 3.0.1, iii) the jackknife over phyla for the windows, iv) mesophiles
 of 33 to 38 C against mesophiles of 20 to 27 C. Conventions of analysis/windows.py (free branch lengths: excess =
 iqfree_D_t - iqfree_D_m, bits per domain; per family the mean over draws, then the mean over families with a bootstrap
 over families) and of ratefit/jack_summ.py (delete-a-group jackknife over phyla). Reads ratefit/out3/cat (one file per
-run, collect3.sh), ratefit/out3/draws (genomes of every draw, replay4.py), ratefit/out2_mac and analysis/windows.json.
+run, collect3.sh), ratefit/out3/draws (genomes of every draw, replay4.py), ratefit/out2_runB and analysis/windows.json.
 Writes analysis/win4.json; reads only otherwise. Sections without output files are skipped. ASCII only.
 usage (as run in the original project, from paper/pnas; here: see run_all.sh): python3 analysis/win4.py > analysis/win4.txt      (WIN4_CAT=<dir> for another copy of out3/cat,
 WIN4_JSON=<file> for another output file)"""
@@ -149,30 +149,30 @@ def linefit(x, y, bs, C):
     return dict(slope=float(bb[1]), slope_ci=[float(v) for v in np.percentile(b2[:, 1], [2.5, 97.5])], zero=float(-bb[0] / bb[1]),
                 zero_se=float(np.std(-b2[:, 0] / b2[:, 1])), chi2=chi, ratio=float(y[-1] / y[0]), ratio_ci=[float(v) for v in np.percentile(bs[:, -1] / bs[:, 0], [2.5, 97.5])])
 KK = ['free', 'n', 'tred_t', 'tred_m', 'iqfree_D_t', 'iqfree_D_m', 'iqfree_ll_t', 'iqfree_ll_m', 'iqfree_len_t', 'iqfree_len_m']
-def platform(j, sfx):            # family draws with the same genomes, fitted on Deigo and on the Mac (columns with the suffix sfx)
+def platform(j, sfx):            # family draws with the same genomes, fitted in two independent runs, A and B (columns with the suffix sfx)
     s = j[(j.n == j['n' + sfx]) & ((j.tred_t - j['tred_t' + sfx]).abs() < 2e-3) & ((j.tred_m - j['tred_m' + sfx]).abs() < 2e-3) & j.free.notna() & j['free' + sfx].notna()]
     d = s.free - s['free' + sfx]; dD = np.r_[(s.iqfree_D_t - s['iqfree_D_t' + sfx]).values, (s.iqfree_D_m - s['iqfree_D_m' + sfx]).values]
     dl = np.r_[(s.iqfree_ll_t - s['iqfree_ll_t' + sfx]).values, (s.iqfree_ll_m - s['iqfree_ll_m' + sfx]).values]; big = np.abs(dD) > 0.5; nan = float('nan')
     return dict(pairs=int(len(s)), mean=float(d.mean()) if len(s) else nan, sd=float(d.std()) if len(s) > 1 else nan, maxabs=float(d.abs().max()) if len(s) else nan, over_05=int((d.abs() > 0.5).sum()),
-                class_fits=int(len(dD)), class_over_05=int(big.sum()), deigo_higher=int((dl[big] > 0.005).sum()), mac_higher=int((dl[big] < -0.005).sum()),
+                class_fits=int(len(dD)), class_over_05=int(big.sum()), runA_higher=int((dl[big] > 0.005).sum()), runB_higher=int((dl[big] < -0.005).sum()),
                 dll_over_05=float(np.abs(dl[big]).mean()) if big.any() else nan, dll_maxabs=float(np.abs(dl).max()) if len(dl) else nan)
-def pfline(q, a='Deigo', b='the Mac'):
+def pfline(q, a='run A', b='run B'):
     return '%d family draws; excess %s - %s mean %+.3f, sd %.2f, max |.| %.2f bits, %d above 0.5 bits; of %d class fits %d differ by more than 0.5 bits (log-likelihood higher for %s in %d, for %s in %d; mean |difference| %.2f)' % (
-        q['pairs'], a, b, q['mean'], q['sd'], q['maxabs'], q['over_05'], q['class_fits'], q['class_over_05'], a, q['deigo_higher'], b, q['mac_higher'], q['dll_over_05'])
+        q['pairs'], a, b, q['mean'], q['sd'], q['maxabs'], q['over_05'], q['class_fits'], q['class_over_05'], a, q['runA_higher'], b, q['runB_higher'], q['dll_over_05'])
 def chkline(lab, chk):
     print('   replay check %s: %d family draws, %d not in the replay, %d with the same genomes (n and RED spanned by both classes), %d without replay' % (lab, chk[0], chk[1], chk[2], chk[3]))
 
-# ---- the windows of the paper (at most 32 genomes per class, IQ-TREE 3.0.1): every draw of win_src.py (eight draws on Deigo), and the two draws fitted on the Mac
+# ---- the windows of the paper (at most 32 genomes per class, IQ-TREE 3.0.1): every draw of win_src.py (eight draws, run A), and the two draws of a second, independent run of the same fits (run B)
 RAWM = {}
 for w in WN:
-    fs = [f for f in glob.glob(paths.OUT2_MAC + '/axisR_s7[12]001_o4_t%s/part_*.tsv' % w) if os.path.getsize(f) > 0]
+    fs = [f for f in glob.glob(paths.OUT2_RUNB + '/axisR_s7[12]001_o4_t%s/part_*.tsv' % w) if os.path.getsize(f) > 0]
     d = pd.concat([pd.read_csv(f, sep='\t') for f in fs], ignore_index=True); RAWM[w] = derive(d[d.cog.notna()].copy())
 RAW = {w: derive(win_src.raw(w).copy()) for w in WN}; SP = tuple(win_src.SEEDS)
 P32 = {w: fam(RAW[w]) for w in WN}; PM = {w: fam(RAWM[w]) for w in WN}; TT = np.array([r['Tt'] for r in WJ['windows']])
 WJ2 = json.load(open(paths.ANALYSIS + '/two_draws_20261203/windows.json')); TT2 = np.array([r['Tt'] for r in WJ2['windows']])     # the two draws 71001 and 72001 (jackknife)
 assert list(WJ.get('seeds', S2)) == list(SP), 'analysis/windows.json is not from the draws of win_src.py: run analysis/windows.py first'
 print('windows of the paper (n <= 32, source %s, draws %s): ' % (win_src.SRC, ', '.join(map(str, SP))) + '; '.join('%s %.2f (%d fam, %d family draws)' % (w, P32[w].free.mean(), len(P32[w]), len(RAW[w])) for w in WN))
-print('the two draws fitted on the Mac (n <= 32): ' + '; '.join('%s %.2f (%d fam)' % (w, PM[w].free.mean(), len(PM[w])) for w in WN))
+print('the two draws of run B (n <= 32): ' + '; '.join('%s %.2f (%d fam)' % (w, PM[w].free.mean(), len(PM[w])) for w in WN))
 ck = [with_draws(RAW[w], lambda s, w=w: ('win_s%d_t%s' % (s, w)) if w != '70_200' else 'hot_o4_s%d' % s) for w in WN]
 if all(c[1][3] == 0 for c in ck):
     Pc = [fam(c[0]) for c in ck]; OUT['replay_check'] = dict(rows=[c[1][0] for c in ck], same=[c[1][2] for c in ck], Tt=[float(P.Tt.mean()) for P in Pc], pred=[float(P['pred_Tg+14'].mean()) for P in Pc])
@@ -187,7 +187,7 @@ for w in WN:
     d = axis_runs(['n14_s%d_t%s' % (s, w) for s in S4])
     if d is not None: N14[w] = with_draws(d, lambda s, w=w: 'n14_s%d_t%s' % (s, w))
 if N14:
-    print('\n== i) windows with at most 14 genomes per class (four orders per phylum, IQ-TREE 3.0.1 on Deigo, draws %s)' % ', '.join(map(str, S4)))
+    print('\n== i) windows with at most 14 genomes per class (four orders per phylum, IQ-TREE 3.0.1, draws %s)' % ', '.join(map(str, S4)))
     P14 = {w: fam(N14[w][0]) for w in N14}; OUT['n14'] = {'windows': {}}
     print('window  fam draws  n/class phyla(t) L   T_t   T_m  | excess mean (95%)       se  median | by draw                 | model | n<=32 all fam | common: n<=14, n<=32, difference (95%) | same draws, paired')
     for w in N14:
@@ -195,14 +195,14 @@ if N14:
         r['n32'] = ci(P32[w].free); r['common'] = dict(fam=int(len(cm)), n14=float(P.free[cm].mean()), n32=float(P32[w].free[cm].mean()), diff=ci(P.free[cm] - P32[w].free[cm]))
         j = d.set_index(['cog', 'seed'])[KK].join(RAW[w].set_index(['cog', 'seed'])[KK], rsuffix='_32', how='inner')
         j['d'] = j.free - j.free_32; pd_ = j.groupby(level=0).d.mean(); r['paired'] = dict(pairs=int(len(j)), fam=int(len(pd_)), diff=ci(pd_)); r['platform'] = platform(j, '_32')
-        jm = d.set_index(['cog', 'seed'])[KK].join(RAWM[w].set_index(['cog', 'seed'])[KK], rsuffix='_mac', how='inner'); r['platform_mac'] = platform(jm, '_mac')
+        jm = d.set_index(['cog', 'seed'])[KK].join(RAWM[w].set_index(['cog', 'seed'])[KK], rsuffix='_runB', how='inner'); r['platform_runB'] = platform(jm, '_runB')
         r['check'] = chk; OUT['n14']['windows'][w] = r
         print('%-7s %4d %.2f %6.1f %5.1f %6.1f %.2f %.2f | %s %.2f %5.2f | %s | %5.2f | %s | %3d: %5.2f %5.2f %s | %4d pairs %s' % (
             w, r['fam'], r['draws'], r['n'], r['npht'], r['L'], r['Tt'], r['Tm'], f3(r['free']), r['se'], r['median'], ' '.join('%5.2f' % v for v in r['by_seed']), r['pred'],
             f3(r['n32']), len(cm), r['common']['n14'], r['common']['n32'], f3(r['common']['diff']), r['paired']['pairs'], f3(r['paired']['diff'])))
     for w in N14:
         chkline(w, N14[w][1]); print('   %s, family draws with the same genomes in the runs with n <= 32: %s' % (w, pfline(OUT['n14']['windows'][w]['platform'], 'n <= 14', 'n <= 32')))
-        print('   %s, the same genomes fitted on the Mac (draws 71001 and 72001): %s' % (w, pfline(OUT['n14']['windows'][w]['platform_mac'])))
+        print('   %s, the same genomes fitted in run B (draws 71001 and 72001): %s' % (w, pfline(OUT['n14']['windows'][w]['platform_runB'])))
     if len(N14) == 5:
         W, y, bs, C = joint(P14); x = np.array([col(P14[w], 'Tt') for w in WN]); x = x if np.isfinite(x).all() else TT
         L14 = linefit(x, y, bs, C); OUT['n14']['line'] = L14; OUT['n14']['line_x'] = [float(v) for v in x]
@@ -229,7 +229,7 @@ for o in (2, 4):
         d = axis_runs(['hot_o%d_v%d_s%d' % (o, v, s) for s in S8])
         if d is not None: HOT[(o, v)] = with_draws(d, lambda s, o=o: 'hot_o%d_s%d' % (o, s))
 if HOT:
-    print('\n== ii) 70 C or above: two or four orders per phylum, IQ-TREE 2.3.6 (v2) or 3.0.1 (v3), on Deigo, draws %s' % ', '.join(map(str, S8)))
+    print('\n== ii) 70 C or above: two or four orders per phylum, IQ-TREE 2.3.6 (v2) or 3.0.1 (v3), draws %s' % ', '.join(map(str, S8)))
     PH_ = {k: fam(HOT[k][0]) for k in HOT}; OUT['hot'] = {'arms': {}}
     print('orders IQ-TREE  fam draws family-draws n/class phyla(t) L   T_t   T_m  | excess mean (95%)       se  median | pairs of draws          | counts | RED fit | len ratio, per RED | model')
     for (o, v) in sorted(HOT):
@@ -260,12 +260,12 @@ if HOT:
                      only2=int(len(only2)), n2=float(a.n[cm].mean()), n4=float(b.n[cm].mean())); OUT['hot']['orders']['v%d' % v] = q
             print('orders, IQ-TREE v%d: %d families in both: two orders %.2f (n %.1f), four orders %.2f (n %.1f), four - two %s; %d families only with four orders: %.2f; only with two: %d' % (
                 v, q['common'], q['o2'], q['n2'], q['o4'], q['n4'], f3(q['diff']), q['only4'], q['only4_mean'], q['only2']))
-    if (4, 3) in HOT:                # four orders, 3.0.1, draws 71001 and 72001: the run on the Mac
-        d = HOT[(4, 3)][0]; d = d[d.seed.isin(S2)]; j = d.set_index(['cog', 'seed'])[KK].join(RAWM['70_200'].set_index(['cog', 'seed'])[KK], rsuffix='_mac', how='outer')
-        both = j[j.free.notna() & j.free_mac.notna()]; e = ci(fam(d).free) if len(d) else [float('nan')] * 3; q = platform(both, '_mac')
-        OUT['hot']['mac'] = dict(deigo_rows=int(j.free.notna().sum()), mac_rows=int(j.free_mac.notna().sum()), both=int(len(both)), platform=q, deigo=e, deigo_fam=int(d.cog.nunique()), mac=ci(PM['70_200'].free), mac_fam=int(len(PM['70_200'])))
-        print('Mac run repeated on Deigo (four orders, 3.0.1, draws 71001 and 72001): %d family draws on Deigo, %d on the Mac, %d in both; the same genomes: %s' % (j.free.notna().sum(), j.free_mac.notna().sum(), len(both), pfline(q)))
-        print('   window: Deigo %s (%d fam), Mac %s (%d fam)' % (f3(e), d.cog.nunique(), f3(OUT['hot']['mac']['mac']), OUT['hot']['mac']['mac_fam']))
+    if (4, 3) in HOT:                # four orders, 3.0.1, draws 71001 and 72001: run B
+        d = HOT[(4, 3)][0]; d = d[d.seed.isin(S2)]; j = d.set_index(['cog', 'seed'])[KK].join(RAWM['70_200'].set_index(['cog', 'seed'])[KK], rsuffix='_runB', how='outer')
+        both = j[j.free.notna() & j.free_runB.notna()]; e = ci(fam(d).free) if len(d) else [float('nan')] * 3; q = platform(both, '_runB')
+        OUT['hot']['runB'] = dict(runA_rows=int(j.free.notna().sum()), runB_rows=int(j.free_runB.notna().sum()), both=int(len(both)), platform=q, runA=e, runA_fam=int(d.cog.nunique()), runB=ci(PM['70_200'].free), runB_fam=int(len(PM['70_200'])))
+        print('run B repeated in run A (four orders, 3.0.1, draws 71001 and 72001): %d family draws in run A, %d in run B, %d in both; the same genomes: %s' % (j.free.notna().sum(), j.free_runB.notna().sum(), len(both), pfline(q)))
+        print('   window: run A %s (%d fam), run B %s (%d fam)' % (f3(e), d.cog.nunique(), f3(OUT['hot']['runB']['runB']), OUT['hot']['runB']['runB_fam']))
         P8 = dict(P32); P8['70_200'] = fam(HOT[(4, 3)][0]); W8, y8, bs8, C8 = joint(P8); x8 = TT.copy(); t8 = col(P8['70_200'], 'Tt'); x8[4] = t8 if np.isfinite(t8) else TT[4]
         L8 = linefit(x8, y8, bs8, C8); bb8, chi8 = gls(x8 - WJ['prop']['Tm'], y8, np.linalg.inv(C8)); OUT['hot']['line8'] = dict(L8, y=[float(v) for v in y8], x=[float(v) for v in x8], prop_slope=float(bb8[0]), prop_chi2=chi8)
         print('line through the windows of the paper (n <= 32, every draw) (%s): slope %.3f bits/K (%.3f to %.3f), zero at %.1f C (se %.1f), chi2 %.1f (3 d.f.); hottest/coolest %.1f (%.1f to %.1f); proportional to (T - %.1f): %.3f bits/K, chi2 %.1f (4 d.f.)' % (
@@ -273,18 +273,18 @@ if HOT:
     old = axis_runs(['old_o2_v2_s7501', 'old_o2_v2_s8501'])
     if old is not None:
         Po = fam(old); OUT['hot']['old'] = dict(fam=int(len(Po)), free=ci(Po.free), n=float(Po.n.mean()))
-        print('earlier run on Deigo (two orders, 2.3.6, draws 7501 and 8501): %s, %d families, n %.1f' % (f3(OUT['hot']['old']['free']), len(Po), Po.n.mean()))
+        print('earlier run (two orders, 2.3.6, draws 7501 and 8501): %s, %d families, n %.1f' % (f3(OUT['hot']['old']['free']), len(Po), Po.n.mean()))
 
-# ---- the two draws fitted on the Mac against the same draws on Deigo (the same genomes, IQ-TREE 3.0.1 on both)
-if win_src.SRC == 'deigo8':
-    OUT['mac_deigo'] = {}; print('\n== the draws 71001 and 72001 on Deigo against the fits of the same draws on the Mac (n <= 32)')
+# ---- the two draws of run B against the same draws of run A (the same genomes, IQ-TREE 3.0.1 on both)
+if win_src.SRC == 'draws8':
+    OUT['runB_runA'] = {}; print('\n== the draws 71001 and 72001 of run A against the fits of the same draws in run B (n <= 32)')
     for w in WN:
-        d = RAW[w][RAW[w].seed.isin(S2)]; j = d.set_index(['cog', 'seed'])[KK].join(RAWM[w].set_index(['cog', 'seed'])[KK], rsuffix='_mac', how='outer')
-        both = j[j.free.notna() & j.free_mac.notna()]; q = platform(both, '_mac')
-        OUT['mac_deigo'][w] = dict(deigo_rows=int(j.free.notna().sum()), mac_rows=int(j.free_mac.notna().sum()), both=int(len(both)), platform=q, deigo=float(fam(d).free.mean()), deigo_fam=int(d.cog.nunique()),
-                                   mac=float(PM[w].free.mean()), mac_fam=int(len(PM[w])))
-        print('%-7s %d family draws on Deigo, %d on the Mac, %d in both; window mean %.2f (Deigo, %d fam) against %.2f (Mac, %d fam); the same genomes: %s' % (
-            w, j.free.notna().sum(), j.free_mac.notna().sum(), len(both), fam(d).free.mean(), d.cog.nunique(), PM[w].free.mean(), len(PM[w]), pfline(q)))
+        d = RAW[w][RAW[w].seed.isin(S2)]; j = d.set_index(['cog', 'seed'])[KK].join(RAWM[w].set_index(['cog', 'seed'])[KK], rsuffix='_runB', how='outer')
+        both = j[j.free.notna() & j.free_runB.notna()]; q = platform(both, '_runB')
+        OUT['runB_runA'][w] = dict(runA_rows=int(j.free.notna().sum()), runB_rows=int(j.free_runB.notna().sum()), both=int(len(both)), platform=q, runA=float(fam(d).free.mean()), runA_fam=int(d.cog.nunique()),
+                                   runB=float(PM[w].free.mean()), runB_fam=int(len(PM[w])))
+        print('%-7s %d family draws in run A, %d in run B, %d in both; window mean %.2f (run A, %d fam) against %.2f (run B, %d fam); the same genomes: %s' % (
+            w, j.free.notna().sum(), j.free_runB.notna().sum(), len(both), fam(d).free.mean(), d.cog.nunique(), PM[w].free.mean(), len(PM[w]), pfline(q)))
 
 # ---- iii) jackknife over phyla for the windows
 rng = np.random.default_rng(3)   # own generator: the intervals of this section do not depend on the data of the sections before it
@@ -294,7 +294,7 @@ for w in WN:
     if ds: d = pd.concat(ds, ignore_index=True); d['seed'] = d.seed.astype(int); JK[w] = d.drop_duplicates(['cog', 'seed'], keep='last')
 def jk_se(v): v = np.asarray(v, float); g_ = len(v); return float(np.sqrt((g_ - 1) / g_ * ((v - v.mean()) ** 2).sum()))
 if JK:
-    print('\n== iii) jackknife over phyla for the windows (four orders, n <= 32, IQ-TREE 3.0.1 on Deigo, draws 71001 and 72001; a phylum is removed from both classes and both are fitted again)')
+    print('\n== iii) jackknife over phyla for the windows (four orders, n <= 32, IQ-TREE 3.0.1, draws 71001 and 72001; a phylum is removed from both classes and both are fitted again)')
     OUT['jack'] = {'windows': {}}; ST = ('dD', 'lr', 'lrr'); WH = {}; REM = {}; NOREM = {}; PRES = {}
     for w in JK:
         d = JK[w]; idx = pd.MultiIndex.from_frame(d[['cog', 'seed']]); wh = pd.DataFrame({'dD': (d.D_t - d.D_m).values, 'lr': np.log(d.len_t / d.len_m).values}, index=idx)
@@ -342,13 +342,13 @@ if JK:
               th - 1.96 * r['se_both'], th + 1.96 * r['se_both'], r['min'], r['max'], nn, nn / max(len(wh), 1), np_, '; '.join('%s %+.2f' % (p, sh[p]) for p in top)))
     for w in JK:
         r = OUT['jack']['windows'][w]; print('   %s tree length ratio per RED %.3f (log: se families %.3f, se phyla %.3f); raw %.3f (se phyla of the log %.3f)' % (w, r['len_ratio_red'], r['se_lrr_fam'], r['se_lrr_phyla'], r['len_ratio'], r['se_lr_phyla']))
-    for w in JK:                     # whole samples against the Mac
+    for w in JK:                     # whole samples against run B
         j = WH[w][['dD']].join(RAWM[w].set_index(['cog', 'seed'])[['free']], how='left'); dd = (j.dD - j.free).dropna()
-        OUT['jack']['windows'][w]['mac'] = dict(both=int(len(dd)), missing=int(j.free.isna().sum()), mean=float(dd.mean()), maxabs=float(dd.abs().max()), mac_rows=int(len(RAWM[w])))
-        print('   %s whole samples, Deigo - Mac: %d family draws (%d on the Mac, %d not on the Mac), mean %+.3f, max |.| %.2f bits' % (w, len(dd), len(RAWM[w]), j.free.isna().sum(), dd.mean(), dd.abs().max()))
+        OUT['jack']['windows'][w]['runB'] = dict(both=int(len(dd)), missing=int(j.free.isna().sum()), mean=float(dd.mean()), maxabs=float(dd.abs().max()), runB_rows=int(len(RAWM[w])))
+        print('   %s whole samples, run A - run B: %d family draws (%d in run B, %d not in run B), mean %+.3f, max |.| %.2f bits' % (w, len(dd), len(RAWM[w]), j.free.isna().sum(), dd.mean(), dd.abs().max()))
         j8 = WH[w][['dD']].join(RAW[w].set_index(['cog', 'seed'])[['free']], how='left'); d8 = (j8.dD - j8.free).dropna()
-        OUT['jack']['windows'][w]['deigo'] = dict(both=int(len(d8)), missing=int(j8.free.isna().sum()), mean=float(d8.mean()), maxabs=float(d8.abs().max()))
-        print('   %s whole samples, jackknife run - window run on Deigo (the same draws): %d family draws (%d not in the window run), mean %+.4f, max |.| %.3f bits' % (w, len(d8), j8.free.isna().sum(), d8.mean(), d8.abs().max()))
+        OUT['jack']['windows'][w]['runA'] = dict(both=int(len(d8)), missing=int(j8.free.isna().sum()), mean=float(d8.mean()), maxabs=float(d8.abs().max()))
+        print('   %s whole samples, jackknife run - window run (the same draws): %d family draws (%d not in the window run), mean %+.4f, max |.| %.3f bits' % (w, len(d8), j8.free.isna().sum(), d8.mean(), d8.abs().max()))
     if len(JK) == 5:
         Pj = {w: WH[w].groupby(level=0).mean().rename(columns={'dD': 'free'}) for w in WN}; W, y, bs, C = joint(Pj); Ci = np.linalg.inv(C); X = np.c_[np.ones(5), TT2]
         Lw = linefit(TT2, y, bs, C); OUT['jack']['line'] = Lw
@@ -377,7 +377,7 @@ for arm in ('meso', 'mesofree', 'mesobal', 'mesomatch'):
     d = axis_runs(['%s_s%d' % (arm, s) for s in S8])
     if d is not None: ME[arm] = with_draws(d, lambda s, arm=arm: '%s_s%d' % (arm, s))
 if ME:
-    print('\n== iv) mesophiles of 33 to 38 C (class t) against mesophiles of 20 to 27 C (class m), four orders, IQ-TREE 3.0.1 on Deigo, draws %s' % ', '.join(map(str, S8)))
+    print('\n== iv) mesophiles of 33 to 38 C (class t) against mesophiles of 20 to 27 C (class m), four orders, IQ-TREE 3.0.1, draws %s' % ', '.join(map(str, S8)))
     OUT['meso'] = {}; c = WJ['control']
     print('arms: meso all genomes; mesofree genomes labeled free-living; mesobal all genomes, the same numbers of orders per phylum and of genomes per order in the two classes; mesomatch as mesobal, of 256 draws of a family the one in which the two classes span the most similar RED')
     print('arm       fam draws family-draws n/class phyla(t,m) L   T_warm T_cool | excess mean (95%)       se  median | pairs of draws          | counts (95%)            | RED fit (95%)           | len ratio, per RED | model Tg+14 (Tg, Tg+25)')

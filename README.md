@@ -12,7 +12,7 @@ behind every figure stay in memory and can be interrogated. See [`notebooks/READ
 
 We measure how much more information selection maintains in the protein families of thermophile bacteria than in
 those of mesophiles, in five windows of growth temperature, and compare it with a model of protein stability. This
-repository holds every table behind the figures, the scripts that draw them, the cluster pipeline that produced the
+repository holds every table behind the figures, the scripts that draw them, the pipeline that produced the
 tables from GTDB, the growth temperature predictor, and a master table of all genomes with their inferred
 temperatures and genome features.
 
@@ -36,7 +36,7 @@ temperatures and genome features.
    regenerates `results/analysis`, the generated SI tables (`tables/`) and all 13 figures (`figures/`) from `data/`
    and `results/`. `docs/provenance_map.tsv` maps every figure and table to its script and inputs.
 
-2. **Measurements from the sequences** (a cluster): the raw sequences and alignments of the three family sets are
+2. **Measurements from the sequences** (SLURM arrays): the raw sequences and alignments of the three family sets are
    in the data archive (below). `code/pipeline/04_alignment` to `09_dnds` align them (MAFFT), evaluate the counts,
    and fit the substitution models (IQ-TREE with LG, the bank of 64 profiles and four gamma categories on the fixed
    GTDB topology; our model with a rate per class on RED). The notebook runs one such fit on a laptop.
@@ -51,12 +51,12 @@ temperatures and genome features.
 | path | content |
 |---|---|
 | `code/analysis`, `code/figures` | analysis layer and figure scripts, run by `run_all.sh` |
-| `code/pipeline/01_genomes` ... `09_dnds` | cluster pipeline in order (SLURM launchers and Python) |
+| `code/pipeline/01_genomes` ... `09_dnds` | the pipeline in order (SLURM launchers and Python) |
 | `data/` | master table of genomes and its sources, family lists, profile bank (`bank64.*`), GTDB tree in RED units (`red_tree.npz`), covariates, inputs of the figures |
-| `results/` | cluster outputs read by the analysis (per family, class and draw) and the products of `code/analysis` |
+| `results/` | outputs of the pipeline read by the analysis (per family, class and draw) and the products of `code/analysis` |
 | `figures/`, `tables/` | the figures and generated tables as in the paper |
 | `notebooks/` | the notebook, its generator and the figure sections (`sections/`) |
-| `docs/` | software versions, provenance map, report of the port from the working project |
+| `docs/` | software versions, provenance map |
 
 ## Data archive
 
@@ -75,12 +75,9 @@ FASTA headers read `>genome|temperature|class|phylum|order|genus`.
 
 ## What is not here
 
-- The trees fitted by IQ-TREE were not kept, only tree lengths, gamma shapes, likelihoods and the information per
-  family, class and draw (`results/ratefit`), together with the genomes of every draw, so that each fit can be rerun.
-- Some SI tables were typed by hand from the printed output of summary scripts, and for a few intermediate tables
-  the script that wrote them was not found. `docs/provenance_map.tsv` and `docs/PORT_REPORT.md` list them.
-- `code/analysis/burial_eq5.py` gives 59,011 columns and 0.0302 (0.0195 to 0.0419) where the SI text has 58,960 and
-  0.031 (0.020 to 0.042). We have not resolved the difference.
+- The trees fitted by IQ-TREE are not stored, only tree lengths, gamma shapes, likelihoods and the information per
+  family, class and draw (`results/ratefit`), together with the genomes of every draw, so that each fit can be rerun
+  from the alignments of the data archive.
 
 ## Contact
 

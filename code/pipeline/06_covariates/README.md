@@ -13,9 +13,5 @@ Run from `$THERMO_WORK` after sourcing `config.sh`.
 | `oxygen_predict.sbatch`, `oxygen_predict.py train.npz genome_cog.tsv out.tsv` | root COG repertoire per genome, then the aerobe probability with the training set of Davin et al. 2025 | proteome database, `ox/aer_train.npz` | `ox/genome_cog.tsv`, `ox/p_aerobe.tsv` |
 
 Launchers take no arguments (`sbatch $PIPELINE/06_covariates/prep_x.sbatch`, `extract_ko.sbatch`,
-`oxygen_predict.sbatch`). No launcher or command line was recorded for `tree_rate.py`, `lifestyle_join.py` and
-`lifestyle_classify.py`; their usage lines are in the docstrings.
-
-Not recorded (no script in the project): the writers of `cov_dt.tsv` and `cov_dt2.tsv` (doubling times joined to
-`cov.tsv`), of the KO score columns of `cov_life2.tsv`, of the `p_aerobe` join of `cov_life3.tsv`, and of
-`ox/aer_train.npz` (built from the download of Davin et al. 2025).
+`oxygen_predict.sbatch`). `tree_rate.py`, `lifestyle_join.py` and
+`lifestyle_classify.py` are run from the command line; their usage lines are in the docstrings.

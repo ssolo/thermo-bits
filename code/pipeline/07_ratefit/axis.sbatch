@@ -1,6 +1,5 @@
 #!/bin/bash
 #SBATCH -t 2:00:00 -c 2 --mem=6G -o logs/%x_%A_%a.txt
-#SBATCH --exclude=deigo011901,deigo011905,deigo011912,deigo011927,deigo011910
 source "${THERMO_BITS_CONFIG:?source code/pipeline/config.sh before submitting}"
 # usage: sbatch -p <partition> --array=0-N -J name axis.sbatch <seed> <cog list> <families per task> [CHRONO|RED] [tm|mm|sf] [slow|mid|fast] [orders per phylum] [lo_hi window of growth temperature] [genome size window] [bank] [lo_hi window of GC content, percent]; resume-safe
 set -uo pipefail

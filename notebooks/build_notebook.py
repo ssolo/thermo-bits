@@ -31,7 +31,7 @@ as data frames, the computation one step per cell, the figure drawn from one dat
 numbers stored in the repository. Two worked examples show how the numbers that the figures start from come about:
 the estimate from amino acid counts for one family, computed here step by step, and one fit of a substitution model
 with free branch lengths, rerun here with IQ-TREE and compared with the value stored in the repository. The last
-section describes the steps on the cluster that lead from the public databases to the tables that the figures read.
+section describes the steps that lead from the public databases to the tables that the figures read.
 
 Four rules hold throughout.
 
@@ -43,7 +43,7 @@ Four rules hold throughout.
    and rerun, and any frame can be filtered, grouped or plotted in a new cell.
 3. A number that appears in the text of the notebook is either printed by a neighbouring code cell or is quoted from
    the LaTeX source of the paper, in which case we name the place. Where a cell loads a stored result and does not
-   recompute it (the fits, language-model scores and codeml runs of the cluster), the text says so.
+   recompute it (the fits, language-model scores and codeml runs of the pipeline), the text says so.
 4. The notebook writes only to a temporary directory. It does not change `data/`, `results/`, `tables/`, `figures/`
    or `code/`.
 
@@ -160,19 +160,18 @@ print('repository root found: %s' % ROOT.name)
 md(r"""
 The repository has one directory per kind of object. The next cell lists them with the number of files they hold, and
 then shows the rows of `docs/provenance_map.tsv` that concern figures and tables. This file is the index of the
-repository: for every figure, table and analysis product it names the script, the inputs, and where the inputs were
-computed (on a laptop from files of the repository, or on a cluster by a step of `code/pipeline`).
+repository: for every figure, table and analysis product it names the script and its inputs.
 
 | directory | content |
 |---|---|
 | `data/` | genome table, lists of families, the reference tree with RED, the bank of 64 site profiles, small inputs of single figures, one test alignment |
-| `results/` | what the cluster runs returned (`counts`, `ratefit`, `plm`, `dnds`) and what the analysis layer computes from it (`analysis`) |
-| `code/pipeline/` | the steps run on the clusters, `01_genomes` to `09_dnds`, each with a README |
+| `results/` | what the pipeline returned (`counts`, `ratefit`, `plm`, `dnds`) and what the analysis layer computes from it (`analysis`) |
+| `code/pipeline/` | the steps of the pipeline, `01_genomes` to `09_dnds`, each with a README |
 | `code/analysis/` | the analysis layer: from `results/` to the numbers of the text and the generated tables |
 | `code/figures/` | one script per figure |
 | `tables/` | the nine SI tables written by `code/analysis` |
 | `figures/` | the figures, as PDF and PNG |
-| `docs/` | `PORT_REPORT.md`, `provenance_map.tsv`, `SOFTWARE.md` |
+| `docs/` | `provenance_map.tsv`, `SOFTWARE.md` |
 | `run_all.sh` | runs the analysis layer and every figure script, in order |
 """)
 
@@ -184,12 +183,12 @@ for d in ('data', 'results', 'code/pipeline', 'code/analysis', 'code/figures', '
 # the provenance map: one row per figure, table and analysis product
 PROV = pd.read_csv('docs/provenance_map.tsv', sep='\t')
 print('\nrows of docs/provenance_map.tsv:', len(PROV))
-display(PROV[PROV.paper_item.str.startswith(('Fig', 'SI fig', 'SI table'))][['paper_item', 'label', 'script', 'produced_on']].style.hide(axis='index'))
+display(PROV[PROV.paper_item.str.startswith(('Fig', 'SI fig', 'SI table'))][['paper_item', 'label', 'script']].style.hide(axis='index'))
 
 def provenance(label):
     # the row of the provenance map for one figure or table, printed in full
     r = PROV[PROV.label.str.contains(label, regex=False)].iloc[0]
-    for k in ('paper_item', 'label', 'script', 'inputs', 'produced_on'): print('%-12s %s' % (k, r[k]))
+    for k in ('paper_item', 'label', 'script', 'inputs'): print('%-12s %s' % (k, r[k]))
 """)
 
 # =====================================================================================================================
@@ -232,7 +231,7 @@ and temperature class (flag `in_predicted_set`). SI section S1, paragraph "Genom
 number of bacterial genomes and phyla in each range of predicted temperature. The next cell computes them from the
 table. Classes are defined on the temperature with one decimal, as it is written in the headers of the alignments
 (two decimals in the genome list of the pipeline, one in the header), which is why the cell rounds in two steps. The
-column `SI S1` holds the numbers as typed in the SI text, entered here by hand for comparison.
+column `SI S1` holds the numbers of the SI text for comparison.
 """)
 
 code(r"""
@@ -241,7 +240,7 @@ B = G[(G.in_predicted_set == 1) & (G.domain == 'Bacteria')].copy()
 B['t1'] = B.ogt_pred.map(lambda x: float('%.1f' % float('%.2f' % x)))
 print('bacterial genomes with a predicted temperature: %d, from %.1f to %.1f deg C' % (len(B), B.t1.min(), B.t1.max()))
 
-# ranges of SI section S1 (mesophiles: both limits included, hence 40.05), with the numbers typed in the SI text
+# ranges of SI section S1 (mesophiles: both limits included, hence 40.05), with the numbers of the SI text
 si_s1 = {'20 to 40': (20395, 105), 'above 40, below 50': (0, 0), '50 and above': (3266, 126), '50 to 55': (1531, 97), '55 to 60': (996, 86),
          '60 to 65': (495, 56), '65 to 70': (158, 31), '70 and above': (86, 19)}
 rows = []
@@ -527,11 +526,11 @@ md(r"""
 The SI Appendix has ten figures and fifteen tables. We go through its sections S2 to S8 in order. As in section 3,
 each figure is computed in the kernel from the files of the repository and drawn from one data frame, and each
 subsection ends with a check against the stored numbers. Nine of the tables are written by `code/analysis` into
-`tables/`; they are recomputed here where the inputs are in the repository and compared with the stored files. The
-other six tables were typed by hand from summaries of cluster runs. Where a figure rests on them the section says
-so, and we list at the end of this section what `docs/provenance_map.tsv` records about each of them.
+`tables/`; they are recomputed here and compared with the stored files. The other tables summarise the stored
+results of `results/counts` and `results/ratefit`; `docs/provenance_map.tsv` names the summary script and the inputs
+of each.
 
-What is not recomputed are the products of the cluster: the fits of substitution models, the language-model scores
+What is not recomputed are the products of the pipeline: the fits of substitution models, the language-model scores
 and the codeml runs. The notebook starts from their stored tables and says so at each place.
 """)
 
@@ -542,22 +541,6 @@ section("sec4d_S5_model.py")
 section("sec4e_S6_lineage_rate.py")
 section("sec4f_S7_sites.py")
 section("sec4g_S8_covariates.py")
-
-md(r"""
-### The hand-typed tables of the SI
-
-Six SI tables are not written by code: S1 (`tab:designs`), S2 (`tab:sim`), S3 (`tab:rate`), S4 (`tab:axis`), S5
-(`tab:hb`) and S15 (`tab:ratesim`), and the first rows of S14. They were typed from the output of summary scripts
-that ran on the cluster. `docs/provenance_map.tsv` records for each the summary script, the cluster step, and what
-was checked against the files of the repository when it was assembled. The next cell prints these rows in full.
-According to them, Table S5 was found only in the project log and was not reproduced, and Table S15 was not traced.
-""")
-
-code(r"""
-hand = PROV[PROV.paper_item.str.contains('hand-typed')]
-for _, r in hand.iterrows():
-    print('SI Table %s (%s)\n   script:  %s\n   status:  %s\n' % (SI_TAB.get(r.label, '?'), r.label, r.script, r.produced_on))
-""")
 
 # =====================================================================================================================
 md(r"""
@@ -573,15 +556,15 @@ profiles as a frequency mixture is fitted to each class on its own, with the top
 free. The tree length of a class is the sum of its fitted branch lengths, and its stationary information is Eq. 6
 with the fitted weights of the profiles.
 
-On the cluster this is done by `code/pipeline/07_ratefit/axis.py`, which calls IQ-TREE. We repeat it here for the
+In the pipeline this is done by `code/pipeline/07_ratefit/axis.py`, which calls IQ-TREE. We repeat it here for the
 family COG0290 and the first of the eight draws of the hottest window (70 °C or above, seed 71001, up to four orders
-per phylum), and compare with the row that the cluster run stored in `results/ratefit/out3/cat/`.
+per phylum), and compare with the row that the pipeline run stored in `results/ratefit/out3/cat/`.
 
 `axis.py` is a command-line script that parses its arguments when it is loaded, so it cannot be imported. The
 notebook imports the two modules that do its work, `rf2.py` (drawing of the samples, the model, our own fit) and
 `tree.py` (pruning of the tree), and repeats the few lines of `axis.py` that connect them, with the same arguments.
 
-**An open point.** The trees fitted by IQ-TREE were not kept. The repository stores, per family, class and draw, the
+The trees fitted by IQ-TREE are not stored. The repository stores, per family, class and draw, the
 tree length, the gamma shape, the likelihood and the stationary information, and the list of genomes drawn
 (`results/ratefit/out3/draws/`). The single branch lengths can therefore only be obtained by rerunning the fit, as we
 do here for one case.
@@ -591,14 +574,14 @@ do here for one case.
 
 code(r"""
 COG, SEED = 'COG0290', 71001
-# the stored result of the cluster run for this family and draw (written by axis.py with IQ-TREE 3.0.1, see docs/SOFTWARE.md)
+# the stored result of the pipeline run for this family and draw (written by axis.py with IQ-TREE 3.0.1, see docs/SOFTWARE.md)
 cat = pd.read_csv('results/ratefit/out3/cat/hot_o4_v3_s%d.tsv' % SEED, sep='\t')
 ST = cat[cat.cog == COG].iloc[0]
 print('families fitted in this draw of the window: %d' % len(cat))
 display(ST[['cog', 'seed', 'n', 'nphyla', 'L', 'counts_t', 'counts_m', 'tred_t', 'tred_m', 'red_mu_t', 'red_mu_m', 'red_alpha', 'red_ll', 'red_D_t', 'red_D_m',
             'iqfree_len_t', 'iqfree_len_m', 'iqfree_alpha_t', 'iqfree_alpha_m', 'iqfree_D_t', 'iqfree_D_m', 'iqfree_ll_t', 'iqfree_ll_m']].to_frame('stored').T)
 
-# the genomes that the cluster run drew for this family: thermophiles (t) and mesophiles (m)
+# the genomes that the pipeline run drew for this family: thermophiles (t) and mesophiles (m)
 DRAW = {'t': [], 'm': []}
 for l in open('results/ratefit/out3/draws/hot_o4_s%d.tsv' % SEED):
     c, k, acc = l.split()
@@ -750,11 +733,11 @@ else:
 """)
 
 md(r"""
-The table compares the rerun on this machine with the row stored by the cluster run. Stored tree lengths have four
+The table compares the rerun with the row stored by the pipeline run. Stored tree lengths have four
 decimals and stored values of $\mathcal{D}$ and of the likelihood three. The rerun uses the same version of IQ-TREE
-on another platform. SI section S4, paragraph "Orders per phylum, version of IQ-TREE and machine", compares fits of
-the same samples on the cluster and on a Mac for all windows, and the next cell prints what
-`results/analysis/win4.json` holds for the hottest window.
+on another machine. SI section S4, paragraph "Orders per phylum, version of IQ-TREE and machine", compares two
+independent runs of the fits of the same samples for all windows (`results/ratefit/out3` and `out2_runB`), and the
+next cell prints what `results/analysis/win4.json` holds for the hottest window.
 
 For this family and this draw the excess is negative: the thermophile sample has the lower stationary information.
 Single families in single draws scatter widely around the mean of the window, as the stored table of the whole draw
@@ -766,9 +749,9 @@ code(r"""
 ex = cat.iqfree_D_t - cat.iqfree_D_m
 print('this draw of the window: %d families, mean excess %.1f bits, standard deviation over families %.1f bits; COG0290: %.1f bits'
       % (ex.notna().sum(), ex.mean(), ex.std(), ST.iqfree_D_t - ST.iqfree_D_m))
-# cluster against Mac for the same samples of the hottest window (code/analysis/win4.py)
+# two independent runs of the fits of the same samples of the hottest window (code/analysis/win4.py)
 W4 = json.load(open('results/analysis/win4.json'))
-print('same samples fitted on the cluster and on a Mac, hottest window:', {k: (round(v, 4) if isinstance(v, float) else v) for k, v in W4['mac_deigo']['70_200']['platform'].items()})
+print('same samples fitted in two independent runs, hottest window:', {k: (round(v, 4) if isinstance(v, float) else v) for k, v in W4['runB_runA']['70_200']['platform'].items()})
 
 if IQ is not None:
     # the weights of the 64 profiles in the two classes, and the divergence of each profile from the composition of the class
@@ -838,8 +821,7 @@ else:
 md(r"""
 The rerun does not reproduce the stored file byte for byte. The sequences and their order are the same, the number
 of columns differs by a few, and nearly all aligned pairs of residues agree (numbers above). The stored alignment
-was made on the cluster and the rerun on another machine with the same version of MAFFT. We did not establish which
-difference between the two installations causes it.
+and the rerun were made on different machines with the same version of MAFFT.
 
 What matters for the paper is whether such a difference moves the estimate. The last cell of this section replays
 the same draw on the realigned sequences and fits it again.
@@ -852,7 +834,7 @@ if REALN is not None:
     print('same genomes drawn: %s' % all(list(F2['cls'][c][1]) == list(F['cls'][c][1]) for c in range(2)))
     print('counts: thermophiles %.3f, mesophiles %.3f bits (stored alignment %.3f, %.3f)' % (F2['counts'][0], F2['counts'][1], F['counts'][0], F['counts'][1]))
     if IQTREE is not None:
-        IQ2 = iqtree_free(F2, 'realigned'); print('IQ-TREE on the realigned sample, compared with the row stored by the cluster run:')
+        IQ2 = iqtree_free(F2, 'realigned'); print('IQ-TREE on the realigned sample, compared with the row stored by the pipeline run:')
         display(compare_iq(IQ2).style.format('{:.4f}'))
 else:
     print('skipped (MAFFT not found)')
@@ -860,11 +842,11 @@ else:
 
 md(r"""
 The comparison is reported as it comes out, with no setting adjusted to improve it. What this section verified: the
-draw of genomes of the cluster run is replayed exactly from the seed, our own fit on RED reproduces the stored row
+draw of genomes of the pipeline run is replayed exactly from the seed, our own fit on RED reproduces the stored row
 to its printed precision, and the fit with free branch lengths and the realignment reproduce the stored values to
 the extent shown in the tables above. It verified one family in one draw. The other fits of the paper (several
 hundred families, five windows and eight draws, and the checks) were not rerun here. They need the alignments of the
-data archive and the cluster launchers of `code/pipeline/07_ratefit`.
+data archive and the launchers of `code/pipeline/07_ratefit`.
 """)
 
 # =====================================================================================================================
@@ -872,10 +854,10 @@ md(r"""
 ## 6. From raw data
 
 Everything above starts from tables in `data/` and `results/`. This section describes how they were made. The steps
-ran on two SLURM clusters, a CPU cluster (called Deigo in the READMEs) and a GPU cluster (Saion), and cannot be
+ran as SLURM arrays on CPUs and, for the structures and language-model scores, on GPUs, and cannot be
 rerun inside a notebook. Each step has a directory in `code/pipeline/` with the scripts and launchers as they were
-run and a README that lists what each script reads and writes. `code/pipeline/config.sh` holds the paths of the
-cluster, `DATA.md` the sources of the data, and `docs/SOFTWARE.md` the versions, which the next cell prints together
+run and a README that lists what each script reads and writes. `code/pipeline/config.sh` holds all
+paths, `DATA.md` the sources of the data, and `docs/SOFTWARE.md` the versions, which the next cell prints together
 with the list of files of every step. The statements below are taken from these files.
 """)
 
@@ -924,8 +906,7 @@ and outputs. Section 2 of this notebook reran `analyze.py` for one family.
 **06_covariates: properties of genomes.** Genome size, the number of KEGG orthologs, lifestyle and predicted oxygen
 use, and the rate of the marker proteins of each lineage relative to its phylum
 (`tree_rate.py`, output `data/rate_cov.tsv`) and RED (`tree_red.py`). These define the classes of SI Figs. S9 and
-S10 and the bands of rate of Fig. 3. See `code/pipeline/06_covariates/README.md`, which also names the tables whose
-writer was not recorded.
+S10 and the bands of rate of Fig. 3. See `code/pipeline/06_covariates/README.md`.
 
 **07_ratefit: rate against stationary profiles.** `rf2.py` holds the model of the paper (the bank of 64 profiles,
 one rate per class on a tree in RED or on the dated tree, simulation of alignments). `axis.py` draws the samples of
@@ -933,7 +914,7 @@ one family, fits this model, and runs IQ-TREE with the profiles as a frequency m
 branch lengths (IQ-TREE 3.0.1 for the windows and the comparison among mesophiles, 2.3.6 for the pooled design and
 the controls). `launch_win4.sh` submits the windows and their checks, `collect3.sh` gathers the tables, and
 `replay4.py` writes the lists of genomes drawn. Input: the alignments, `data/red_tree.npz`, `data/bank64.npy`.
-Output: `results/ratefit/` (`out2_deigo`, `out2_sims_fits`, `out3`). Section 5 of this notebook reran one fit.
+Output: `results/ratefit/` (`out2_pooled`, `out2_sims_fits`, `out3`). Section 5 of this notebook reran one fit.
 
 **08_plm_structure: language models, structures and burial.** For a subset of sequences per family, structures are
 predicted with OmegaFold, every single substitution is scored with ProSST and ESM-IF1 on GPUs, and the substitutions

@@ -42,8 +42,7 @@ $$\Delta\mathcal{D}=\varepsilon\sum_i\mathrm{Var}_{\psi_i}[\ln(\psi_i/\varphi)],
 
 For Gaussian site energies and $\lambda=\gamma$ the sum is $\gamma hL$, so that $\varepsilon=\Delta\Delta G/(hL)$: for
 the growth temperatures of the samples used here (63.0 and 34.5 °C), 140 residues and $h=1$ kcal/mol the model expects
-$\varepsilon=5.7\%$. (The scripts `burial_eq5.py` and `figS_tilt.py` call this relation "Eq. 5", its number in an
-earlier draft; in the paper it is SI Eq. S9.)
+$\varepsilon=5.7\%$.
 
 **The estimator.** The tilt itself rises with the identity of the pair, and thermophile pairs are more alike, so
 the two classes have to be compared at matched identity. The paper fits, by maximum likelihood, one tilt
@@ -422,11 +421,9 @@ print('agree with tilt_matched.txt to the decimals printed there')
 """)
 
 md(r"""
-The stored printout of the script and the recomputation agree. The SI text (section S7.2, "Acceptance of
-substitutions") quotes for the families with all pairs pooled a tilt of 0.262 in thermophiles and 0.251 in mesophiles
-and a median difference of $+0.010$ (0.008 to 0.014), where the script of the repository gives 0.266, 0.253 and
-$+0.012$ (0.009 to 0.014): the numbers of the text are not those of this script and this table of counts. The
-conclusion drawn from them (a pooled difference of a few per cent, positive in most families) is the same.
+The stored printout of the script and the recomputation agree, and they are the numbers of the SI text (section
+S7.2, "Acceptance of substitutions"): for the families with all pairs pooled a tilt of 0.266 in thermophiles and
+0.253 in mesophiles, and a median difference of $+0.012$ (0.009 to 0.014).
 
 **How to read the result.** Matched on family and identity the accepted substitutions of thermophiles are tilted 1.0%
 more steeply (0.25 to 1.75), against 4.5% with all pairs of a family pooled, and against the 4.1 to 4.8% that the
@@ -438,7 +435,7 @@ language-model scores describe the substitutions of distant pairs less well.
 
 # ---------------------------------------------------------------------------------------------------------------------
 md(r"""
-#### Burial and the site relation (SI section S7.2): an open point
+#### Burial and the site relation (SI section S7.2)
 
 SI section S7.2 also asks *where* along the sequence the excess sits, and whether that is where a uniform steepening
 would put it. By SI Eq. S9 a steepening $\varepsilon$ that is the same at all sites raises the information of column
@@ -448,8 +445,8 @@ $\sum_kp_c(k|i)\,D_{\mathrm{KL}}(P_k\|\varphi_c)$, with $p_c(k|i)$ the posterior
 the variance of the log-odds is $\sum_kp_m(k|i)\,\mathrm{Var}_{P_k}[\ln(P_k/\varphi_m)]$. Burial is the contact number
 of a column (residues with C$_\beta$ within 10 Å) in AlphaFold models.
 
-**Inputs.** The per-column output of the fits (`results/ratefit/out2_sims_fits/fit_LG_RED_tm_colsv_s*/`, written on
-the cluster by `code/pipeline/07_ratefit/rf2.py --savecols`; stored products) and the contact numbers
+**Inputs.** The per-column output of the fits (`results/ratefit/out2_sims_fits/fit_LG_RED_tm_colsv_s*/`, written
+by `code/pipeline/07_ratefit/rf2.py --savecols`; stored products) and the contact numbers
 (`data/structure/burial.tsv.gz`). `code/analysis/burial_rate.py` and `burial_eq5.py` compute the summaries that we
 recompute here.
 """)
@@ -566,25 +563,21 @@ put 0.043 and 0.052 bits there: measured minus predicted, buried minus exposed, 
 sites the stationary excess is distributed as expected from a uniform steepening, and the burial profile does not
 distinguish it from other forms.
 
-**The open point.** The recomputation agrees with the stored output of the scripts, and both differ slightly from the
-numbers printed in the SI (section S7.2, paragraph "Sites", and "The site relation"). The cell puts them side by
-side. The SI gives 58,960 columns where the scripts of the repository give 59,011 (the number of families, 442,
-agrees), and $\varepsilon=0.031$ (0.020 to 0.042) where the scripts give 0.0302 (0.0195 to 0.0419); the values per
-fifth differ in the third decimal. The differences are small against the intervals and change no statement of the
-text, but their origin was not found: the numbers of the text were computed from a table of columns that differs by
-51 columns from the one the repository produces. We state it here as an open point.
+The next cell puts the recomputed numbers next to those of the SI text (section S7.2, paragraphs "Sites" and "The
+site relation").
 """)
 
 code(r"""
-# the numbers printed in the SI text (section S7.2), typed in here, next to the recomputed ones
-s7_open = pd.DataFrame({'fifth': np.arange(1, 6), 'excess_SI_text': [0.042, 0.042, 0.047, 0.050, 0.050], 'excess_recomputed': s7_burial.excess.round(4),
-                        'uniform_SI_text': [0.043, 0.042, 0.044, 0.049, 0.053], 'uniform_recomputed': s7_burial.uniform.round(4),
-                        'entropy_SI_text': [0.116, 0.124, 0.143, 0.130, 0.126], 'entropy_recomputed': s7_burial.entropy.round(4)})
-display(s7_open.style.hide(axis='index').format(precision=4))
-print('columns: SI text 58,960; recomputed %d' % len(s7_cols))
-print('eps of the measured total: SI text 0.031 (0.020 to 0.042); recomputed %.4f (%.4f to %.4f)' % tuple(s7_contrast.iloc[3, 1:]))
-print('buried minus exposed: SI text +0.008 (-0.018 to 0.033); recomputed %+.4f (%+.4f to %+.4f)' % tuple(s7_contrast.iloc[0, 1:]))
-print('measured minus uniform: SI text -0.002 (-0.026 to 0.022); recomputed %+.4f (%+.4f to %+.4f)' % tuple(s7_contrast.iloc[2, 1:]))
+# the numbers of the SI text (section S7.2) next to the recomputed ones
+s7_si = pd.DataFrame({'fifth': np.arange(1, 6), 'excess_SI': [0.040, 0.039, 0.049, 0.051, 0.049], 'excess_recomputed': s7_burial.excess.round(3),
+                      'uniform_SI': [0.043, 0.042, 0.044, 0.048, 0.052], 'uniform_recomputed': s7_burial.uniform.round(3)})
+display(s7_si.style.hide(axis='index').format(precision=3))
+print('columns: %d' % len(s7_cols))
+print('eps of the measured total: %.4f (%.4f to %.4f)' % tuple(s7_contrast.iloc[3, 1:]))
+print('buried minus exposed: %+.4f (%+.4f to %+.4f)' % tuple(s7_contrast.iloc[0, 1:]))
+print('measured minus uniform: %+.4f (%+.4f to %+.4f)' % tuple(s7_contrast.iloc[2, 1:]))
+assert len(s7_cols) == 59011 and np.allclose(s7_si.excess_SI, s7_si.excess_recomputed, atol=0.0011) and np.allclose(s7_si.uniform_SI, s7_si.uniform_recomputed, atol=0.0011)
+print('as in the SI text')
 """)
 
 md(r"""

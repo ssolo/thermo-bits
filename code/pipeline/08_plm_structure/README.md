@@ -1,9 +1,9 @@
 # 08_plm_structure: structure-conditioned language model scores, burial, meltome
 
-Two clusters: sequence picking, structure mapping and the acceptance curves on Deigo (`$THERMO_WORK`); folding and
-scoring on Saion GPUs (`$PLM_WORK`, sets in `$PLM_WORK/sets/<set>`; `$PLM_SETS` is the same directory as seen from
-Deigo). Submit after sourcing `config.sh`: Deigo jobs from `$THERMO_WORK` (the acceptance curves from
-`$THERMO_WORK/plm_tilt`), Saion jobs from `$PLM_WORK`.
+Two work directories: sequence picking, structure mapping and the acceptance curves run on CPUs in `$THERMO_WORK`;
+folding and scoring run on GPUs in `$PLM_WORK` (sets in `$PLM_WORK/sets/<set>`; `$PLM_SETS` is the same directory as
+seen from the CPU jobs). Submit after sourcing `config.sh`: CPU jobs from `$THERMO_WORK` (the acceptance curves from
+`$THERMO_WORK/plm_tilt`), GPU jobs from `$PLM_WORK`.
 
 | script | does | reads | writes |
 |---|---|---|---|

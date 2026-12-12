@@ -10,7 +10,7 @@ checks the result against the numbers stored in the repository. The data frames 
 with a prefix of the figure: `f1_`, `f2_`, `f3_`, `s1f_`, `s3_`, `s4_`, ...), and every subsection ends with a list of
 them, so they can be filtered, grouped and plotted in new cells. The scripts of `code/figures` are not called; the
 cells follow them with the same random streams. The fits of substitution models, the language-model scores and the
-codeml runs are products of the cluster: the notebook starts from their stored tables and says so at each place.
+codeml runs are products of the pipeline: the notebook starts from their stored tables and says so at each place.
 
 ## How to run
 
@@ -22,14 +22,14 @@ or open it in Jupyter and run all cells. The notebook finds the root of the repo
 its temporary files to a temporary directory that it removes, and changes nothing in `code/`, `data/`, `results/`
 or `tables/`. It does not write to `figures/` either.
 
-The run takes about a minute and a half on a laptop (Apple M-series), including the reruns below.
+The run takes about a minute and a half on a laptop, including the reruns below.
 
 ## What needs IQ-TREE and MAFFT
 
 Only section 5 uses external programs, and only two parts of it.
 
 - IQ-TREE (`iqtree3` or `iqtree2` on the `PATH` or in `/opt/homebrew/bin`): the fit with free branch lengths of one
-  family (COG0290, one draw of the hottest window), compared with the row stored by the cluster run. The stored
+  family (COG0290, one draw of the hottest window), compared with the row stored by the pipeline run. The stored
   notebook was run with IQ-TREE 3.0.1.
 - MAFFT (`mafft`): the alignment of the same family from `data/example_aln/COG0290.fa`, compared with the stored
   alignment `data/testaln/COG0290.aln`. The stored notebook was run with MAFFT 7.526.

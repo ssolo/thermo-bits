@@ -1,5 +1,5 @@
-"""Fig. 4: information per domain among mesophiles. (a) genome size eighths against all mesophiles, (b) contrasts between
-classes of mesophile genomes. usage: fig4.py <thermophily dir> <out stem>"""
+"""SI Fig. S9 (formerly Fig. 4): information per domain among mesophiles. (a) genome size eighths against all mesophiles, (b) contrasts between
+classes of mesophile genomes. usage: figS2.py <counts dir> <out stem>"""
 import sys
 from figstyle import *
 R, stem = sys.argv[1:3]

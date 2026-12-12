@@ -1,7 +1,7 @@
 # 07_ratefit: substitution rate against stationary profiles (rf2), IQ-TREE fits, simulations
 
-Run on Deigo (`short` and `compute` in parallel; `module load python/3.11.4`, `iqtree2/2.3.6` or `iqtree3/3.0.1` as
-written in each launcher) and, for the scripts named `*_mac.sh`, on a Mac with IQ-TREE 3.0.1.
+Run under SLURM (`module load python/3.11.4`, `iqtree2/2.3.6` or `iqtree3/3.0.1` as written in each launcher); the
+scripts named `*_runB.sh` run the same fits without a scheduler, with IQ-TREE 3.0.1.
 
 ## Run directory
 
@@ -33,7 +33,7 @@ tree (`--time CHRONO`), `Figure3_timetree.nwk` (third party, see `data/THIRD_PAR
 | `simiq.py`, `simiq.sbatch` | estimators on alignments simulated under the fitted model, including IQ-TREE with free branch lengths |
 | `hbsim.py`, `hbsim.sbatch`, `hbsimiq.sbatch` | simulations under mutation-selection dynamics (Halpern and Bruno), refitted |
 | `geneaxis.py`, `geneaxis.sbatch` | species tree against gene trees on the main-design samples |
-| `run_gc_mac.sh`, `run_ref_mac.sh`, `run_tb_mac.sh` | GC bands, their reference, and temperature bands on the Mac (`out2_mac`) |
+| `run_gc_runB.sh`, `run_ref_runB.sh`, `run_tb_runB.sh` | GC bands, their reference, and temperature bands without a scheduler (`out2_runB`) |
 | `*_summ.py` | summaries printed to the terminal: `rf2_summ.py out2`, `axis_summ.py out2 [seeds] [prefix]`, `simiq_summ.py out2/simiq_s<seed>`, `hb_summ.py out2/hbsim_e<eps>_s<seed> ...`, `design_summ.py a.tsv b.tsv`, `gene_summ.py`, `gc_summ.py`, `gc_summ2.py`, `tb_summ.py` |
 
 ## What was submitted
@@ -53,17 +53,16 @@ The launchers are the record of the submissions (each is `bash $PIPELINE/07_rate
 | `launch11.sh` | GC bands (seeds 61001, 62001) |
 | `launch_win4.sh <set> [partition]` | sets `n14`, `hot`, `v2`, `w32`, `jack`, `meso`, `mesofree`, `mesobal`, `mesomatch` -> `out3/` |
 
-No launcher was recorded for these run directories, which are in `results/ratefit`: `axisR_s{7201,8201}_mm`,
-`axisR_s{7301,8301}_sf`, `axisR_s{7401,8401}_r{slow,mid,fast}_o4`, `axisR_s{7601,8601}_ls` (submitted with
-`axis.sbatch` and the positional arguments of its usage line), `fit_LG_RED_tm_cols*_s{51001,52001}` and the `simiq`
-runs. Also not recorded: the command that wrote `bank64.npy` (the K = 64 bank; `bank.py` as in `launch2.sh` with K 64),
-and the scripts that wrote `chrono_tips.tsv`, `cogs_all.txt` and `lg.dat`.
+The run directories `axisR_s{7201,8201}_mm`, `axisR_s{7301,8301}_sf`, `axisR_s{7401,8401}_r{slow,mid,fast}_o4` and
+`axisR_s{7601,8601}_ls` of `results/ratefit` were submitted with `axis.sbatch` and the positional arguments of its
+usage line. `bank64.npy` is the K = 64 bank (`bank.py` as in `launch2.sh` with K 64). The inputs `chrono_tips.tsv`,
+`cogs_all.txt` and `lg.dat` are in `data/`.
 
 ## Differences from the scripts as run
 
-Paths only: cluster paths became the variables of `config.sh`; scripts are called as `$PIPELINE/07_ratefit/<name>`
+Paths only: absolute paths became the variables of `config.sh`; scripts are called as `$PIPELINE/07_ratefit/<name>`
 instead of from the run directory; fixed inputs are read from `$THERMO_BITS_DATA`; `#SBATCH -o` paths are relative to
-the submit directory (`logs/`); the Mac scripts `cd "$THERMO_WORK/ratefit"` instead of their own directory. The default
+the submit directory (`logs/`); the `*_runB.sh` scripts `cd "$THERMO_WORK/ratefit"` instead of their own directory. The default
 rate table of `rf2.py` (`../rate/cov_rate.tsv`) is `data/rate_cov.tsv`, the same file.
 
 ## Known limitation
